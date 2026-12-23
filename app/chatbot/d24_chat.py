@@ -1,5 +1,7 @@
 """Record-scoped extraction and deterministic controls for D2.4 answers."""
 
+import re
+
 import streamlit as st
 
 from app.chatbot.chat_navigation import (
@@ -111,11 +113,53 @@ def _record_conversation(conversations, record_id):
     return conversations.setdefault(record_id, {"turns": [], "pending": {}, "notice": ""})
 
 
-def _submit_record_turn(adapter, record_id, scope, target, conversation, message, *, initial=False):
+def _prior_confirmed_context(scope, target):
+    state = st.session_state
+    bridge = state.get("questionnaire_bridge")
+    context = {}
+    if bridge and scope in {"dataset", "function", "gmlp"}:
+        product = bridge.get_questionnaire_answers("D2.1")
+        product_fields = {"PIP-001"}
+        if scope != "gmlp":
+            product_fields.update(("PIP-002", "PIP-003", "PIP-004"))
+        if scope == "dataset" or (scope == "function" and (target or "").startswith(("DEP-029", "DEP-032"))):
+            product_fields.update(("PIP-006", "PIP-006-OTHER", "PIP-011", "PIP-012", "PIP-013", "PIP-014", "PIP-016"))
+        if scope == "function":
+            product_fields.add("PIP-023")
+        context["product"] = {field: value for field, value in product.items() if field in product_fields}
+    if bridge and scope == "function":
+        function = bridge.get_questionnaire_answers("D2.2")
+        function_fields = {
+            "AIF-004", "AIF-005", "AIF-005-DETAILS", "AIF-006", "AIF-008",
+            "AIF-010", "AIF-016", "AIF-016-DETAILS", "AIF-017",
+        }
+        context["ai_function"] = {field: value for field, value in function.items() if field in function_fields}
+    algorithms = state.get("d23_adapter")
+    if algorithms and scope == "function":
+        # Send only confirmed record identities, with a bound for large profiles.
+        context["algorithms"] = [
+            {"name": algorithm["name"][:200], "version": algorithm["version"][:100]}
+            for identity in algorithms.algorithm_ids[:10]
+            for algorithm in [algorithms.get_algorithm(identity)]
+        ]
+    return {
+        section: {
+            field: value[:800] if isinstance(value, str) else [item[:200] for item in value[:20]]
+            for field, value in answers.items()
+        } if isinstance(answers, dict) else answers
+        for section, answers in context.items() if answers
+    }
+
+
+def _submit_record_turn(adapter, record_id, scope, target, conversation, message, *, initial=False,
+                        retry_source=None):
     turns = conversation["turns"]
-    source_id = str(len(turns) + 1)
-    previous = tuple(turns[-6:])
-    turns.append(message)
+    source_id = retry_source or str(len(turns) + 1)
+    turn_index = int(source_id) - 1
+    previous = tuple(turns[max(0, turn_index - 6):turn_index])
+    if retry_source is None:
+        turns.append(message)
+    conversation.pop("retry_turn", None)
     conversation["notice_target"] = None if initial else target
     conversation["pending"] = {}
     labels = {}
@@ -132,10 +176,18 @@ def _submit_record_turn(adapter, record_id, scope, target, conversation, message
                 confirmed=adapter.get_answers(record_id),
                 other_labels=tuple(label for other_id, name in labels.items() if other_id != record_id
                                    for label in (other_id, name)),
-                previous=previous,
+                previous=previous, prior_context=_prior_confirmed_context(scope, target),
             )
-    except Exception:
-        conversation["notice"] = "Gemini could not process this message. You can continue with the manual controls."
+    except Exception as error:
+        status = getattr(error, "code", None) or getattr(error, "status_code", None)
+        if str(status) in {"429", "500", "502", "503", "504"} or isinstance(error, (TimeoutError, ConnectionError)):
+            conversation["retry_turn"] = {
+                "source": source_id, "target": target, "initial": initial,
+                "revision": st.session_state.d24_revisions.get(record_id, 0),
+            }
+            conversation["notice"] = "Gemini is temporarily unavailable. Your response is saved in this conversation."
+        else:
+            conversation["notice"] = "Gemini could not extract answers from this response. You can clarify or use the manual controls."
     else:
         conversation["pending"] = suggestions
         _reconcile_suggestions(adapter, record_id, conversation)
@@ -275,6 +327,47 @@ def d24_progress_status(adapter):
     return f"{record_count} · {len(gaps)} {'gap' if len(gaps) == 1 else 'gaps'}"
 
 
+_DOCUMENT_CODE = re.compile(
+    r"^\s*(?:document\s+|report\s+)?"
+    r"(?P<code>[A-Z][A-Z0-9]*(?:[-_][A-Z0-9]+)*[-_]\d+[A-Z0-9]*)"
+    r"(?=$|[\s,;:.)])", re.IGNORECASE,
+)
+
+_DOCUMENT_REFERENCE_FIELDS = {
+    "dataset": ("DEP-001.source_documentation", "Dataset source documentation"),
+    "function": ("DEP-021-report", "Performance report"),
+    "gmlp": ("DEP-036-document", "GMLP documentation"),
+}
+
+
+def _consistency_advisories(adapter, scope, answers):
+    if scope == "function" and answers.get("DEP-028") == ["Literature only"] and any(
+        field.startswith(("DEP-029-", "DEP-030-")) for field in answers
+    ):
+        yield (
+            "Evidence consistency advisory: Literature only is selected and clinical-study "
+            "population or results answers are still recorded. Review whether they describe "
+            "published literature or a device-specific study."
+        )
+
+    if scope in _DOCUMENT_REFERENCE_FIELDS:
+        field, label = _DOCUMENT_REFERENCE_FIELDS[scope]
+        match = _DOCUMENT_CODE.match(answers.get(field, ""))
+        if match:
+            code = match["code"]
+            registered = {
+                document_id.strip().casefold()
+                for record in adapter.record_ids("document")
+                if (document_id := adapter.get_answers(record).get("document_id"))
+            }
+            if code.casefold() not in registered:
+                yield (
+                    f"Document reference advisory: {label} cites {code}, which has no matching "
+                    "registered document ID. Check the reference or register the document later. "
+                    "This advisory is separate from regulatory validation."
+                )
+
+
 def _render_record(adapter, record_id, scope, tools):
     active = adapter.active_fields(record_id)
     answers = adapter.get_answers(record_id)
@@ -290,6 +383,8 @@ def _render_record(adapter, record_id, scope, tools):
 
     label, name_field = _RECORDS.get(scope, ("Profile-wide GMLP", None))
     st.caption(answers.get(name_field, label))
+    for advisory in _consistency_advisories(adapter, scope, answers):
+        st.warning(advisory)
     _render_record_turns(record_id, conversation)
     same_target = target is not None and conversation.get("notice_target") == target
     if conversation["notice"] and (same_target or conversation.get("notice_target") is None):
@@ -319,6 +414,16 @@ def _render_record(adapter, record_id, scope, tools):
         question = f"Do you need to document another {label.lower()}? Say yes to add one or no to move on."
         with st.chat_message("assistant"):
             st.write(question)
+    retry = conversation.get("retry_turn")
+    if retry and retry["target"] == target and retry["revision"] == revision:
+        navigation = st.session_state.get("ux_navigation_revision", 0)
+        if st.button("Retry last response", key=f"d24-retry-{navigation}-{record_id}-{retry['source']}"):
+            _submit_record_turn(
+                adapter, record_id, scope, target, conversation,
+                conversation["turns"][int(retry["source"]) - 1],
+                initial=retry["initial"], retry_source=retry["source"],
+            )
+            st.rerun()
     _render_extraction(adapter, record_id, scope, target, conversation, boundary=boundary, question=question)
 
     with tools:

@@ -16,19 +16,57 @@ def proposal(value, quote, **extra):
 
 
 class D24EvidenceTests(unittest.TestCase):
-    def extract(self, message, candidates, *, scope="function", previous=(), other_labels=(), target=None, calls=1):
+    def extract(self, message, candidates, *, scope="function", previous=(), other_labels=(),
+                target=None, calls=1, prior_context=None, record_label=None, **response_fields):
         adapter = D24AnswerAdapter()
         record_id = adapter.GMLP if scope == "gmlp" else adapter.create_record(scope)
-        response = {"record_id": record_id, "scope": scope, "source_id": "1", "candidates": candidates}
+        response = {"record_id": record_id, "scope": scope, "source_id": "1",
+                    "candidates": candidates, **response_fields}
         with patch.object(chat_llm, "_request_extraction", return_value=response) as request:
             result = chat_llm.extract_d24_candidates(
-                message, record_id=record_id, scope=scope, record_label=record_id,
+                message, record_id=record_id, scope=scope, record_label=record_label or record_id,
                 source_id="1", fields=adapter.field_variants(record_id),
                 active_fields=adapter.active_fields(record_id), target_field=target,
-                confirmed={}, other_labels=other_labels, previous=previous,
+                confirmed={}, other_labels=other_labels, previous=previous, prior_context=prior_context,
             )
         self.assertEqual(request.call_count, calls)
         return result
+
+    def test_collection_design_paraphrase_requires_verbatim_field_specific_evidence(self):
+        quote = "We used images that were already collected before the study."
+        for value, source, valid in (
+            ("Retrospective", quote, True),
+            ("Prospective", quote, False),
+            ("Retrospective", "Images were collected before the study.", False),
+            ("Retrospective", "", False),
+            ("Invalid", quote, False),
+        ):
+            with self.subTest(value=value, source=source):
+                accepted, _ = self.extract(quote, {"DEP-003": proposal(value, source)}, scope="dataset")
+                self.assertEqual("DEP-003" in accepted, valid)
+
+    def test_ambiguous_design_keeps_independent_suggestions(self):
+        design = "We used either already collected or newly collected images."
+        location = "Collected in Ontario in 2022."
+        for clarification in ("", "Were both methods used for this dataset?"):
+            accepted, notice = self.extract(f"{design} {location}", {
+                "DEP-003": proposal("Retrospective", design),
+                "DEP-002": proposal(location, location),
+            }, scope="dataset", clarification=clarification)
+            self.assertEqual(list(accepted), ["DEP-002"])
+            self.assertTrue(notice)
+
+    def test_earlier_context_cannot_supply_quotes_and_conflict_is_field_scoped(self):
+        use = "This is for screening children."
+        version = "Evaluated version 2.0."
+        accepted, notice = self.extract(f"{use} {version}", {
+            "DEP-032-details": proposal(use, use),
+            "DEP-019-versions": proposal("2.0", version),
+            "DEP-021-report": proposal("Prior report", "Prior report"),
+        }, prior_context={"product": {"PIP-012": "Adults only. Prior report"}},
+            context_conflicts={"DEP-032-details": use, "DEP-019-versions": "Fabricated quote"})
+        self.assertEqual(list(accepted), ["DEP-019-versions"])
+        self.assertIn("confirmed profile", notice)
 
     def test_rejects_invalid_values_fabricated_evidence_and_unquoted_metrics(self):
         message = "The dataset was Mixed. Sample size: 100 patients."
@@ -71,6 +109,20 @@ class D24EvidenceTests(unittest.TestCase):
             {"DEP-003": proposal("Mixed", "Mixed")}, scope="dataset", other_labels=("Holdout collection",), calls=0,
         )
         self.assertEqual(accepted, {})
+        self.assertIn("selected record", clarification)
+
+    def test_mixed_record_turn_preserves_only_independently_attributable_claim(self):
+        message = (
+            "We used Cohort 3 as the external comparator. "
+            "This training dataset used images already collected before the study. It contains 700 scans."
+        )
+        accepted, clarification = self.extract(message, {
+            "DEP-003": proposal("Retrospective", "This training dataset used images already collected before the study."),
+            "DEP-005": proposal("700 scans", "It contains 700 scans."),
+            "DEP-015-details": proposal("Cohort 3", "We used Cohort 3 as the external comparator."),
+        }, scope="dataset", record_label="RetinaGuard Training Dataset")
+        self.assertEqual(list(accepted), ["DEP-003"])
+        self.assertEqual(accepted["DEP-003"]["quote"], "This training dataset used images already collected before the study.")
         self.assertIn("selected record", clarification)
 
     def test_measurement_disambiguation_cases(self):
@@ -260,11 +312,87 @@ class D24ExtractionWorkflowTests(unittest.TestCase):
         for failure in (TimeoutError("timeout"), "{not valid"):
             self.failure = failure
             self.submit(record, "A new message.", {})
-            self.assertTrue(any("could not process" in item.value for item in self.app.info))
+            expected = "temporarily unavailable" if isinstance(failure, TimeoutError) else "could not extract"
+            self.assertTrue(any(expected in item.value for item in self.app.info))
             self.assertEqual(self.adapter.selected_record_id, record)
             self.assertEqual(self.adapter.get_answers(record), {"DEP-001.dataset_name_version": "Confirmed dataset"})
             self.assertTrue(any(button.label == "Confirm D2.4 answer" for button in self.app.button))
         self.assertEqual(len(self.requests), 2)
+
+    def test_context_request_uses_only_relevant_confirmed_profile_fields(self):
+        bridge = self.state.questionnaire_bridge
+        bridge.save_answer("PIP-001", "RetinaGuard 1.0")
+        bridge.save_answer("PIP-012", "Adults with diabetes")
+        bridge.save_answer("AIF-004", "Analyzes retinal images")
+        bridge.save_answer("AIF-009", "Prior output guide")
+        self.state.d23_adapter.add_algorithm("RetinaGuard Detection", "1.0")
+        self.scope("function")
+        record = self.add("Add ai function / version")
+        self.submit(record, "Evaluated version 1.0.", {})
+        context = self.requests[-1]["prior_confirmed_context"]
+        self.assertEqual(context["product"]["PIP-001"], "RetinaGuard 1.0")
+        self.assertEqual(context["ai_function"], {"AIF-004": "Analyzes retinal images"})
+        self.assertEqual(context["algorithms"], [{"name": "RetinaGuard Detection", "version": "1.0"}])
+        self.assertEqual(self.adapter.get_answers(record), {})
+
+    def test_503_retry_preserves_turn_and_does_not_cross_record(self):
+        first = self.add("Add dataset")
+        self.failure = RuntimeError("Service unavailable")
+        self.failure.code = 503
+        message = "We used images that were already collected before the study."
+        self.submit(first, message, {})
+        retry = next(button for button in self.app.button if button.label == "Retry last response")
+        self.assertIn(first, retry.key)
+        first_request = self.requests[-1]
+        second = self.add("Add dataset")
+        self.assertNotEqual(first, second)
+        self.assertFalse(any(button.label == "Retry last response" for button in self.app.button))
+        self.assertEqual(len(self.requests), 1)
+        self.app.selectbox(key="d24-picker-dataset").set_value(first).run()
+        self.failure = None
+        self.response = {"DEP-003": proposal("Retrospective", message)}
+        self.click("Retry last response")
+        self.assertEqual(self.requests[-1], first_request)
+        self.assertEqual(self.state.d24_conversations[first]["turns"], [message])
+        self.assertEqual(self.adapter.get_answers(first), {})
+        self.assertEqual(self.adapter.get_answers(second), {})
+        self.review_button("DEP-003").click().run()
+        self.assertEqual(self.adapter.get_answers(first), {"DEP-003": "Retrospective"})
+        self.assertEqual(self.adapter.get_answers(second), {})
+
+    def test_literature_advisory_retains_confirmed_study_results(self):
+        self.scope("function")
+        record = self.add("Add ai function / version")
+        self.adapter.save_answer(record, "DEP-028", ["Reader study"])
+        self.adapter.save_answer(record, "DEP-030-results", "Fictional RetinaGuard reader study results.")
+        self.app.run()
+        self.assertFalse(any("Evidence consistency advisory" in item.value for item in self.app.warning))
+        self.adapter.save_answer(record, "DEP-028", ["Literature only"])
+        self.app.run()
+        self.assertTrue(any("Evidence consistency advisory" in item.value for item in self.app.warning))
+        self.assertEqual(self.adapter.get_answers(record)["DEP-030-results"], "Fictional RetinaGuard reader study results.")
+        self.adapter.save_answer(record, "DEP-028", ["Reader study"])
+        self.app.run()
+        self.assertFalse(any("Evidence consistency advisory" in item.value for item in self.app.warning))
+
+    def test_document_advisory_is_nonblocking_and_clears_for_registered_or_corrected_id(self):
+        self.scope("function")
+        record = self.add("Add ai function / version")
+        self.adapter.save_answer(record, "DEP-021-report", "RG-EVAL-002 v1, section 4")
+        self.app.run()
+        self.assertTrue(any("Document reference advisory" in item.value for item in self.app.warning))
+        self.assertFalse(any(i["field_id"] == "DEP-021-report" for i in self.adapter.validate_record(record)))
+        self.scope("document")
+        doc = self.add("Add supporting document")
+        self.adapter.save_answer(doc, "document_id", "rg-eval-002")
+        self.scope("function")
+        self.assertFalse(any("Document reference advisory" in item.value for item in self.app.warning))
+        self.adapter.save_answer(record, "DEP-021-report", "RG-EVAL-009")
+        self.app.run()
+        self.assertTrue(any("RG-EVAL-009" in item.value for item in self.app.warning))
+        self.adapter.save_answer(record, "DEP-021-report", "RG-EVAL-002, section 5")
+        self.app.run()
+        self.assertFalse(any("Document reference advisory" in item.value for item in self.app.warning))
 
     def test_later_conflicting_turn_clears_unconfirmed_suggestion(self):
         record = self.add("Add dataset")
