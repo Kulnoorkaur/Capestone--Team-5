@@ -76,8 +76,10 @@ def validate_risk_documentation(profile):
                 "type": "conditional",
             })
 
+    data_types = profile.get("CYB-002")
     if (
-        "Other" in profile.get("CYB-002", [])
+        isinstance(data_types, list)
+        and "Other" in data_types
         and is_missing(profile.get("CYB-002-OTHER"))
     ):
         issues.append({
