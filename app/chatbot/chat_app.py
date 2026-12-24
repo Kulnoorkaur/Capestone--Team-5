@@ -511,6 +511,7 @@ def reset_application():
         "d25_mode",
         "d25_adapter",
         "d25_revision",
+        "d25_conversation",
         "ux_resume_algorithm",
         "ux_select_algorithm",
         "ux_resume_dataset",
@@ -539,6 +540,12 @@ def reset_application():
     initialize_session()
 
 
+def invalidate_d25_proposals():
+    conversation = st.session_state.get("d25_conversation")
+    if conversation is not None:
+        conversation.update(pending={}, retry=None, notice="")
+
+
 def apply_legacy_profile(candidate):
     """Replace the two legacy sections after validation and explicit confirmation."""
     st.session_state.retryable_turn = None
@@ -552,6 +559,7 @@ def apply_legacy_profile(candidate):
     st.session_state.d23_mode = False
     st.session_state.d24_mode = False
     st.session_state.d25_mode = False
+    invalidate_d25_proposals()
     st.session_state.needs_next_question = True
     st.session_state.clarification_needed = False
     st.session_state.editor_version += 1
@@ -597,6 +605,7 @@ def apply_combined_profile(profile: CombinedProfile):
             )},
         ],
     )
+    invalidate_d25_proposals()
     state.pop("d23_active_algorithm_id", None)
     state.pop("d23-algorithm-picker", None)
     for key in ("ux_d23_add", "ux_d23_entered", "ux_d23_proposal", "ux_d23_introductions", "ux_resume_algorithm", "ux_select_algorithm"):

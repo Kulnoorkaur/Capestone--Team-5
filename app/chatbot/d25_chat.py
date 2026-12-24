@@ -1,8 +1,127 @@
-"""Manual conversational review and confirmation for D2.5."""
+"""Conversational extraction and explicit confirmation for D2.5."""
 
 import streamlit as st
 
+from app.chatbot.chat_llm import extract_d25_candidates
 from app.chatbot.d25_adapter import D25AnswerAdapter
+
+
+def _answer_widget(field, value, key):
+    if field.kind == "text":
+        return st.text_area("Draft answer", value=value or "", key=key)
+    if field.kind == "select":
+        index = field.options.index(value) if value in field.options else None
+        return st.selectbox("Draft answer", field.options, index=index, key=key)
+    return st.multiselect("Draft answer", field.options, default=value or [], key=key)
+
+
+def _review_impact(field_id, draft, fields, answers):
+    if any(child.parent == field_id and child.field_id in answers
+           and not child.active({**answers, field_id: draft}) for child in fields.values()):
+        st.caption("Confirming this change removes follow-up answers that no longer apply.")
+
+
+def _submit(adapter, conversation, turn):
+    conversation.update(pending={}, retry=None, notice="")
+    try:
+        pending, notice = extract_d25_candidates(
+            turn["message"], source_id=turn["source"], target_field=turn["target"], adapter=adapter,
+            product_context=turn["product_context"],
+        )
+    except Exception as error:
+        status = getattr(error, "code", None) or getattr(error, "status_code", None)
+        if str(status) in {"429", "500", "502", "503", "504"} or isinstance(error, (TimeoutError, ConnectionError)):
+            conversation["retry"] = turn
+            conversation["notice"] = "Gemini is temporarily unavailable. Your response is saved in this conversation."
+        else:
+            conversation["notice"] = "Gemini could not extract answers. Your response is saved and manual entry is available."
+    else:
+        conversation["pending"] = pending
+        conversation["notice"] = notice or ("" if pending else "No supported Risk Documentation answers were found.")
+
+
+def _reconcile(adapter, conversation, *, excluded=()):
+    """Keep a child only while its parent is confirmed or pending with a trigger."""
+    prospective = adapter.get_answers()
+    kept = {}
+    for field_id, field in adapter.field_definitions().items():
+        candidate = conversation["pending"].get(field_id)
+        if candidate and field_id not in excluded and field.active(prospective):
+            prospective[field_id] = candidate["value"]
+            kept[field_id] = candidate
+    conversation["pending"] = kept
+
+
+def _render_conversation(adapter, selected, fields, answers, revision):
+    state = st.session_state
+    navigation = state.get("ux_navigation_revision", 0)
+    context = (navigation, revision, selected)
+    bridge = state.get("questionnaire_bridge")
+    confirmed = bridge.get_questionnaire_answers("D2.1") if bridge else {}
+    product_context = {key: confirmed[key][:500] for key in ("PIP-001", "PIP-002")
+                       if isinstance(confirmed.get(key), str)}
+    conversation = state.setdefault("d25_conversation", {"turns": [], "pending": {}, "retry": None, "notice": ""})
+    for turn in conversation["turns"]:
+        with st.chat_message("user"):
+            st.text(turn["message"])
+            for field_id, decision in turn.get("decisions", {}).items():
+                st.caption(f"{field_id} · {decision}")
+    if conversation["notice"]:
+        st.info(conversation["notice"])
+    retry = conversation["retry"]
+    if retry and (retry["context"] != context or retry["product_context"] != product_context):
+        conversation["retry"] = retry = None
+    if retry and st.button(
+        "Retry last Risk Documentation response", key=f"d25-retry-{navigation}-{revision}-{retry['source']}",
+    ):
+        _submit(adapter, conversation, retry)
+        st.rerun()
+
+    pending = conversation["pending"]
+    for field_id, candidate in pending.items():
+        field = fields.get(field_id)
+        if field is None or (field.parent in pending):
+            continue
+        key = f"d25-proposal-{navigation}-{revision}-{candidate['source_id']}-{field_id}"
+        with st.expander(f"Proposed answer · {field.label}", expanded=True):
+            st.write("Proposed value", candidate["value"])
+            st.caption(f"Manufacturer quote · turn {candidate['source_id']}")
+            st.text(candidate["quote"])
+            if field_id in answers:
+                st.warning("This proposal differs from your confirmed answer. Confirm explicitly to replace it.")
+                st.write("Confirmed answer", answers[field_id])
+            draft = _answer_widget(field, candidate["value"], key)
+            edited = draft != candidate["value"]
+            if edited:
+                st.caption("User correction. The manufacturer quote supports the original proposal.")
+            _review_impact(field_id, draft, fields, answers)
+            confirm, reject = st.columns(2)
+            if confirm.button("Confirm proposal", key=f"{key}-confirm"):
+                try:
+                    adapter.save_answer(field_id, draft)
+                except ValueError as error:
+                    st.error(str(error))
+                else:
+                    candidate_turn = conversation["turns"][int(candidate["source_id"]) - 1]
+                    candidate_turn.setdefault("decisions", {})[field_id] = (
+                        "User correction confirmed" if edited else "Proposal confirmed"
+                    )
+                    _reconcile(adapter, conversation, excluded=(field_id,))
+                    conversation["retry"] = None
+                    state.d25_revision = revision + 1
+                    st.rerun()
+            if reject.button("Reject proposal", key=f"{key}-reject"):
+                _reconcile(adapter, conversation, excluded=(field_id,))
+                st.rerun()
+    if any(field_id not in fields or fields[field_id].parent in pending for field_id in pending):
+        st.caption("Follow-up proposals are available after you confirm the applicable parent answer.")
+    message = st.chat_input("Describe your Risk Documentation", max_chars=8000, key="d25-message")
+    if message:
+        turn = {"source": str(len(conversation["turns"]) + 1), "message": message,
+                "target": selected, "context": context, "product_context": product_context}
+        conversation["turns"].append(turn)
+        _submit(adapter, conversation, turn)
+        st.rerun()
 
 
 def render_d25_chat(*, tools):
@@ -42,27 +161,22 @@ def render_d25_chat(*, tools):
             st.caption("Unanswered. Confirm the draft to record it.")
 
     key = f"d25-review-{selected}-{revision}"
-    current = answers.get(selected)
-    if field.kind == "text":
-        draft = st.text_area("Draft answer", value=current or "", key=key)
-    elif field.kind == "select":
-        index = field.options.index(current) if current in field.options else None
-        draft = st.selectbox("Draft answer", field.options, index=index, key=key)
-    else:
-        draft = st.multiselect("Draft answer", field.options, default=current or [], key=key)
-
-    if any(child.parent == selected and child.field_id in answers
-           and not child.active({**answers, selected: draft}) for child in fields.values()):
-        st.caption("Confirming this change removes follow-up answers that no longer apply.")
+    draft = _answer_widget(field, answers.get(selected), key)
+    _review_impact(selected, draft, fields, answers)
     if st.button("Confirm Risk Documentation answer", key=f"{key}-confirm"):
         try:
             adapter.save_answer(selected, draft)
         except ValueError as error:
             st.error(str(error))
         else:
+            if "d25_conversation" in state:
+                conversation = state.d25_conversation
+                _reconcile(adapter, conversation, excluded=(selected,))
+                conversation["retry"] = None
             state.d25_revision = revision + 1
             st.rerun()
 
+    _render_conversation(adapter, selected, fields, answers, revision)
     st.caption(f"Risk Documentation progress · {len(answers)}/{len(fields)} applicable answers recorded")
     findings = adapter.validate()
     with st.expander(f"Risk Documentation validation findings · {len(findings)}"):

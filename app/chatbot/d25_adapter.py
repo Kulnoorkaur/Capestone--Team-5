@@ -14,6 +14,9 @@ class D25AnswerAdapter:
     def active_fields(self):
         return {field.field_id: field for field in self._fields if field.active(self._answers)}
 
+    def field_definitions(self):
+        return {field.field_id: field for field in self._fields}
+
     def get_answers(self):
         return deepcopy(self._answers)
 
@@ -21,6 +24,13 @@ class D25AnswerAdapter:
         field = self.active_fields().get(field_id)
         if field is None:
             raise ValueError("Unknown or inactive D2.5 field.")
+        self.check_value(field, value)
+        updated = {**self._answers, field_id: deepcopy(value)}
+        self._answers = {item.field_id: updated[item.field_id] for item in self._fields
+                         if item.field_id in updated and item.active(updated)}
+
+    @staticmethod
+    def check_value(field, value):
         if field.kind == "text":
             if not isinstance(value, str) or not value.strip() or value == "Select an option":
                 raise ValueError("Enter an answer before confirming.")
@@ -33,9 +43,6 @@ class D25AnswerAdapter:
             or len(value) != len(set(value))
         ):
             raise ValueError("Select one or more distinct allowed answers before confirming.")
-        updated = {**self._answers, field_id: deepcopy(value)}
-        self._answers = {item.field_id: updated[item.field_id] for item in self._fields
-                         if item.field_id in updated and item.active(updated)}
 
     def validate(self):
         return validate_risk_documentation(self._answers)
