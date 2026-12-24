@@ -130,7 +130,7 @@ def render_d25_chat(*, tools):
         state.d25_adapter = D25AnswerAdapter()
     adapter = state.d25_adapter
     st.subheader("D2.5 — Risk Documentation")
-    st.caption("Confirmed D2.5 answers are available in this session. Profile backups currently cover D2.1–D2.4.")
+    st.caption("Version 3 profile backups include confirmed Risk Documentation answers.")
     answers = adapter.get_answers()
     fields = adapter.active_fields()
     revision = state.get("d25_revision", 0)

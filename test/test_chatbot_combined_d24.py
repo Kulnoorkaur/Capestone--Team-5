@@ -251,7 +251,7 @@ class D24CombinedProfileStreamlitTests(unittest.TestCase):
             with patch.object(st, "download_button", wraps=st.download_button) as downloads:
                 fresh.run()
             exported = next(call.kwargs["data"] for call in downloads.call_args_list
-                            if call.args[0] == "Download Profile")
+                            if call.args[0] == "Download Profile v2 (D2.1–D2.4)")
         self.assertEqual(json.loads(exported), json.loads(raw))
 
     def test_v2_preview_atomic_failure_and_explicit_restore_clear_old_review(self):
@@ -300,7 +300,7 @@ class D24CombinedProfileStreamlitTests(unittest.TestCase):
         with patch.object(st, "download_button", wraps=st.download_button) as downloads:
             self.app.run()
         exported = next(call.kwargs["data"] for call in downloads.call_args_list
-                        if call.args[0] == "Download Profile")
+                        if call.args[0] == "Download Profile v2 (D2.1–D2.4)")
         self.assertEqual(json.loads(exported), json.loads(raw))
         for excluded in ("Old confidential quote", "Old chat turn", "Old model explanation", "source_id", "timestamp"):
             self.assertNotIn(excluded, exported)

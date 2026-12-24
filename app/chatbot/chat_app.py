@@ -577,6 +577,8 @@ def apply_combined_profile(profile: CombinedProfile):
     """Replace confirmed stores only after the entire upload has validated."""
     state = st.session_state
     restored_sections = "D2.1–D2.3" if profile.dataset_evidence is None else "D2.1–D2.4"
+    if profile.risk_documentation is not None:
+        restored_sections = "D2.1–D2.5"
     keep_d24_open = profile.dataset_evidence is None and state.get("d24_mode", False)
     state.update(
         questionnaire_bridge=profile.bridge,
@@ -623,10 +625,24 @@ def apply_combined_profile(profile: CombinedProfile):
         for key in list(state):
             if key.startswith("d24-"):
                 state.pop(key, None)
+    if profile.risk_documentation is not None:
+        state.d25_adapter = profile.risk_documentation
+        state.d25_revision = state.get("d25_revision", 0) + 1
+        state.pop("d25_conversation", None)
+        saved_drafts.pop("D2.5", None)
+        for key in list(state):
+            if key.startswith("d25-"):
+                state.pop(key, None)
 
 
 def render_combined_restore(profile):
-    st.write("Complete Chat Buddy profile" if profile.dataset_evidence is not None else "Chat Buddy profile · D2.1–D2.3")
+    risk = profile.risk_documentation
+    if risk is not None:
+        st.write("Chat Buddy profile v3 · D2.1–D2.5")
+    elif profile.dataset_evidence is not None:
+        st.write("Chat Buddy profile v2 · D2.1–D2.4")
+    else:
+        st.write("Chat Buddy profile · D2.1–D2.3")
     for questionnaire, label in (("D2.1", "Product profile"), ("D2.2", "AI function")):
         answers = profile.bridge.get_questionnaire_answers(questionnaire)
         st.caption(f"{questionnaire} — {label} · {len(answers)} confirmed answers")
@@ -651,10 +667,24 @@ def render_combined_restore(profile):
             f"{len(dataset_evidence.record_ids('document'))} documents"
         )
         st.caption(f"D2.4 validation findings: {len(dataset_evidence.validate())}.")
-        st.warning(
-            "Version 2 replaces your confirmed D2.1–D2.4 answers and clears "
-            "pending suggestions, drafts, and conversation history for those sections."
-        )
+        if risk is None:
+            st.warning(
+                "Version 2 replaces your confirmed D2.1–D2.4 answers and clears "
+                "pending suggestions, drafts, and conversation history for those sections."
+            )
+    if risk is None:
+        st.caption("This backup does not include D2.5. Your confirmed Risk Documentation answers will be preserved.")
+    else:
+        answers = risk.get_answers()
+        st.caption(f"D2.5 — Risk Documentation · {len(answers)} confirmed answers")
+        st.json(answers, expanded=False)
+        findings = risk.validate()
+        st.caption(f"D2.5 validation findings: {len(findings)}.")
+        if findings:
+            st.dataframe(findings, hide_index=True)
+        st.warning("Version 3 replaces your confirmed D2.1–D2.5 answers and clears drafts and pending suggestions.")
+        if not answers:
+            st.warning("This backup contains an empty D2.5 section. Restoring it clears your confirmed D2.5 answers.")
     st.caption("Backups preserve confirmed answers and document references. Chat quotations and history are session-only.")
     if st.button("Restore combined profile"):
         apply_combined_profile(profile)
@@ -696,7 +726,7 @@ with st.sidebar:
     dataset_error = None
     try:
         datasets = st.session_state.get("d24_adapter") or D24AnswerAdapter()
-        backup = dump_combined_profile(bridge, algorithms, dataset_evidence=datasets)
+        backup_v2 = dump_combined_profile(bridge, algorithms, dataset_evidence=datasets)
         answered, total = d24_response_progress(datasets)
     except D24CompatibilityError as error:
         dataset_error = error
@@ -709,6 +739,7 @@ with st.sidebar:
     try:
         risk = st.session_state.get("d25_adapter") or D25AnswerAdapter()
     except D25MetadataError:
+        risk = None
         risk_status = "Questionnaire metadata unavailable"
     else:
         risk_recorded, risk_total = len(risk.get_answers()), len(risk.active_fields())
@@ -723,12 +754,20 @@ with st.sidebar:
     st.subheader("Your Regulatory Profile")
     if dataset_error is not None:
         st.warning(f"Complete profile download is unavailable. {dataset_error}")
+    elif risk is None:
+        st.warning("The D2.1–D2.5 download is unavailable because Risk Documentation metadata could not be read.")
     else:
         st.download_button(
-            "Download Profile", data=backup, file_name="chat_buddy_confirmed_profile_v2.json",
-            mime="application/json", help="Download the combined D2.1–D2.4 confirmed profile.",
+            "Download Profile v3 (D2.1–D2.5)",
+            data=dump_combined_profile(bridge, algorithms, dataset_evidence=datasets, risk_documentation=risk),
+            file_name="chat_buddy_confirmed_profile_v3.json", mime="application/json",
         )
     with st.expander("Other download formats"):
+        if dataset_error is None:
+            st.download_button(
+                "Download Profile v2 (D2.1–D2.4)", data=backup_v2,
+                file_name="chat_buddy_confirmed_profile_v2.json", mime="application/json",
+            )
         st.download_button(
             "Download combined D2.1–D2.3 JSON", data=dump_combined_profile(bridge, algorithms),
             file_name="chat_buddy_confirmed_profile_v1.json", mime="application/json",
@@ -752,7 +791,7 @@ with st.sidebar:
                     render_combined_restore(profile)
             else:
                 st.write(f"Legacy D2.1/D2.2 profile · {len(profile.answers)} confirmed answers")
-                st.warning("Restoring replaces D2.1/D2.2 answers. Existing algorithm and dataset records are preserved.")
+                st.warning("Restoring replaces D2.1/D2.2 answers. Existing D2.3–D2.5 answers are preserved.")
                 if st.button("Restore from JSON"):
                     apply_legacy_profile(profile)
                     st.rerun()

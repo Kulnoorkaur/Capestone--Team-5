@@ -6,6 +6,8 @@ import json
 from app.chatbot.d23_adapter import D23AnswerAdapter, FIELDS_BY_ID
 from app.chatbot.d24_adapter import D24AnswerAdapter
 from app.chatbot.d24_metadata import D24CompatibilityError
+from app.chatbot.d25_adapter import D25AnswerAdapter
+from app.chatbot.d25_metadata import D25MetadataError
 from app.chatbot.questionnaire_bridge import (
     CONDITIONAL_FIELDS,
     QUESTIONNAIRE_FIELDS,
@@ -15,6 +17,7 @@ from app.chatbot.questionnaire_bridge import (
 COMBINED_SCHEMA = "chat-buddy-confirmed-profile"
 COMBINED_VERSION = 1
 COMBINED_D24_VERSION = 2
+COMBINED_D25_VERSION = 3
 _D24_COLLECTIONS = {"datasets": "dataset", "ai_function_versions": "function", "evidence_documents": "document"}
 
 
@@ -29,6 +32,7 @@ class CombinedProfile:
     bridge: QuestionnaireBridge
     algorithms: D23AnswerAdapter
     dataset_evidence: D24AnswerAdapter | None = None
+    risk_documentation: D25AnswerAdapter | None = None
 
 
 def _unique_object(pairs):
@@ -97,8 +101,11 @@ def dump_combined_profile(
     algorithms: D23AnswerAdapter | None = None,
     *,
     dataset_evidence: D24AnswerAdapter | None = None,
+    risk_documentation: D25AnswerAdapter | None = None,
 ) -> str:
-    """Write v1 by default, or v2 with a D2.4 adapter (which may be empty)."""
+    """Write v1, v2 with D2.4, or v3 with both D2.4 and D2.5 adapters."""
+    if risk_documentation is not None and dataset_evidence is None:
+        raise ValueError("Version 3 requires both D2.4 and D2.5 sections.")
     records = []
     if algorithms is not None:
         for algorithm_id in algorithms.algorithm_ids:
@@ -120,13 +127,18 @@ def dump_combined_profile(
         dataset_evidence.check_compatibility()
         profile["version"] = COMBINED_D24_VERSION
         profile["dataset_evidence"] = _dump_d24(dataset_evidence)
+    if risk_documentation is not None:
+        profile["version"] = COMBINED_D25_VERSION
+        profile["risk_documentation"] = risk_documentation.get_answers()
     return json.dumps(profile, indent=2, ensure_ascii=False, sort_keys=True)
 
 
-def load_combined_profile(raw: str | bytes, *, allow_d24: bool = False) -> CombinedProfile:
-    """Validate fresh stores. Chat Buddy opts into v2; v1-only consumers stay unchanged."""
+def load_combined_profile(
+    raw: str | bytes, *, allow_d24: bool = False, allow_d25: bool = False,
+) -> CombinedProfile:
+    """Validate fresh stores, with explicit opt-in to newer section formats."""
     profile = _read_json(raw)
-    return _load_combined(profile, allow_d24=allow_d24)
+    return _load_combined(profile, allow_d24=allow_d24, allow_d25=allow_d25)
 
 
 def load_profile_upload(raw: bytes) -> QuestionnaireBridge | CombinedProfile:
@@ -135,22 +147,28 @@ def load_profile_upload(raw: bytes) -> QuestionnaireBridge | CombinedProfile:
         raise ProfileImportError("File exceeds 1 MB.")
     profile = _read_json(raw)
     if isinstance(profile, dict) and profile.keys() & {
-        "schema", "version", "product", "ai_function", "algorithms", "dataset_evidence",
+        "schema", "version", "product", "ai_function", "algorithms", "dataset_evidence", "risk_documentation",
     }:
-        return _load_combined(profile, allow_d24=True)
+        return _load_combined(profile, allow_d24=True, allow_d25=True)
     return _load_bridge(profile)
 
 
-def _load_combined(profile, *, allow_d24):
+def _load_combined(profile, *, allow_d24, allow_d25):
     if not isinstance(profile, dict) or profile.get("schema") != COMBINED_SCHEMA:
         raise ProfileImportError("Expected a Chat Buddy combined profile.")
     version = profile.get("version")
-    versions = (COMBINED_VERSION, COMBINED_D24_VERSION) if allow_d24 else (COMBINED_VERSION,)
+    versions = {COMBINED_VERSION}
+    if allow_d24:
+        versions.add(COMBINED_D24_VERSION)
+    if allow_d25:
+        versions.add(COMBINED_D25_VERSION)
     if type(version) is not int or version not in versions:
         raise ProfileImportError(f"Unsupported combined profile version: {version!r}.")
     keys = {"schema", "version", "product", "ai_function", "algorithms"}
-    if version == COMBINED_D24_VERSION:
+    if version in (COMBINED_D24_VERSION, COMBINED_D25_VERSION):
         keys.add("dataset_evidence")
+    if version == COMBINED_D25_VERSION:
+        keys.add("risk_documentation")
     if profile.keys() != keys:
         raise ProfileImportError(f"Expected exactly these version {version} sections: {', '.join(sorted(keys))}.")
     product = profile["product"]
@@ -173,8 +191,30 @@ def _load_combined(profile, *, allow_d24):
             _load_algorithm(algorithms, record)
         except ValueError as error:
             raise ProfileImportError(f"Algorithm record {index}: {error}") from error
-    dataset_evidence = _load_d24(profile["dataset_evidence"]) if version == COMBINED_D24_VERSION else None
-    return CombinedProfile(bridge, algorithms, dataset_evidence)
+    dataset_evidence = _load_d24(profile["dataset_evidence"]) if "dataset_evidence" in profile else None
+    risk_documentation = _load_d25(profile["risk_documentation"]) if "risk_documentation" in profile else None
+    return CombinedProfile(bridge, algorithms, dataset_evidence, risk_documentation)
+
+
+def _load_d25(answers):
+    if not isinstance(answers, dict):
+        raise ProfileImportError("D2.5 risk_documentation must be a confirmed answers object.")
+    try:
+        adapter = D25AnswerAdapter()
+    except D25MetadataError as error:
+        raise ProfileImportError(str(error)) from error
+    fields = adapter.field_definitions()
+    unknown = answers.keys() - fields.keys()
+    if unknown:
+        raise ProfileImportError(f"Unknown D2.5 field IDs: {', '.join(sorted(unknown))}.")
+    # Schema order puts each parent before its conditional follow-up.
+    for field_id in fields:
+        if field_id in answers:
+            try:
+                adapter.save_answer(field_id, answers[field_id])
+            except ValueError as error:
+                raise ProfileImportError(f"D2.5 {field_id}: {error}") from error
+    return adapter
 
 
 def _dump_d24(adapter):
