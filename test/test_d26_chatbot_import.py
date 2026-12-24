@@ -378,3 +378,88 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
         self.app.checkbox(key="d26-retained-inputs-ack").check().run()
         self.assertEqual(self.evaluate()["dataset_evidence"], manual["dataset_evidence"])
+
+    def test_repeatable_node_inputs_are_exact_and_record_scoped(self):
+        bridge = QuestionnaireBridge()
+        algorithms = D23AnswerAdapter()
+        first = algorithms.add_algorithm("RetinaGuard detector", "1.0")
+        second = algorithms.add_algorithm("RetinaGuard comparator", "1.0")
+        datasets = D24AnswerAdapter()
+        first_dataset = datasets.create_record("dataset")
+        datasets.save_answer(first_dataset, "DEP-001.dataset_name_version", "RetinaGuard development data")
+        second_dataset = datasets.create_record("dataset")
+        datasets.save_answer(second_dataset, "DEP-001.role", ["External test"])
+        first_eval = datasets.create_record("function")
+        datasets.save_answer(first_eval, "DEP-019-versions", "1.0")
+        second_eval = datasets.create_record("function")
+        datasets.save_answer(second_eval, "DEP-019-release", "Yes")
+        datasets.save_answer(second_eval, "DEP-019-versions", "1.1")
+        datasets.save_answer(second_eval, "DEP-020-metrics", ["Sensitivity"])
+        # Retain DEP-019-release in evaluation 2 while removing its version.
+        export = json.loads(dump_combined_profile(bridge, algorithms, dataset_evidence=datasets))
+        del export["dataset_evidence"]["ai_function_versions"][1]["answers"]["DEP-019-versions"]
+
+        def assess_current():
+            current = json.loads(dump_combined_profile(bridge, algorithms, dataset_evidence=datasets))
+            current["dataset_evidence"] = export["dataset_evidence"]
+            self.upload(current)
+            self.click("Use this profile")
+            self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+            self.evaluate()
+            result = self.app.session_state["d26-results"]
+            return {issue["issue_id"]: issue for issue in result["issue_log"]}
+
+        issues = assess_current()
+        for field, record in (("DEP-001", "Dataset 2"), ("DEP-019", "Evaluation 2"),
+                              ("DEP-020", "Evaluation 1")):
+            self.assertIn(record, issues[f"FDA-D26-03-{field}-GAP"]["reason"])
+        gap = issues["FDA-D26-04-ACC-013-GAP"]["reason"]
+        self.assertIn("Algorithm 1", gap)
+        self.assertIn("Algorithm 2", gap)
+
+        algorithms.save_answer(first, "ACC-013", "No")
+        issues = assess_current()
+        self.assertIn("Algorithm 2", issues["FDA-D26-04-ACC-013-GAP"]["reason"])
+        self.assertNotIn("Algorithm 1", issues["FDA-D26-04-ACC-013-GAP"]["reason"])
+        self.assertNotIn("FDA-D26-04-ACC-019-GAP", issues)
+
+        algorithms.save_answer(second, "ACC-013", "Yes")
+        issues = assess_current()
+        self.assertNotIn("FDA-D26-04-ACC-013-GAP", issues)
+        self.assertIn("Algorithm 2", issues["FDA-D26-04-ACC-019-GAP"]["reason"])
+        self.assertNotIn("Algorithm 1", issues["FDA-D26-04-ACC-019-GAP"]["reason"])
+        difference = issues["FDA-D26-04-ACC-013-DIFFERS"]["reason"]
+        self.assertIn("RetinaGuard detector", difference)
+        self.assertIn("RetinaGuard comparator", difference)
+
+    def test_risk_advisories_and_assessment_freshness(self):
+        authorized = "Authorized / cleared / approved in at least one jurisdiction"
+        next(w for w in self.app.selectbox if "regulatory status of the product" in w.label).select(authorized)
+        next(w for w in self.app.selectbox if "cybersecurity risk assessment" in w.label).select("Unknown")
+        self.app.run()
+        before = self.evaluate()
+        issues = self.app.session_state["d26-results"]["issue_log"]
+        advisories = {item["issue_id"] for item in issues if item["framework"] == "D2.5 advisory"}
+        self.assertTrue({"D26-D25-DOC-004-DETAILS-conditional", "D26-D25-CYB-001-uncertain",
+                         "D26-D25-RCD-002-missing"} <= advisories)
+        frameworks = copy.deepcopy(self.app.session_state["d26-results"]["frameworks"])
+
+        detail = next(w for w in self.app.text_area if "authorization reference" in w.label)
+        detail.set_value("Fictional authorization reference for RetinaGuard").run()
+        self.assertTrue(any("Assessment is outdated" in w.value for w in self.app.warning))
+        self.assertFalse(self.app.get("download_button"))
+        self.assertEqual(self.app.session_state["d26-profile"], before)
+        after = self.evaluate()
+        self.assertEqual(after["risk_documentation"]["DOC-004-DETAILS"],
+                         "Fictional authorization reference for RetinaGuard")
+        self.assertEqual(self.app.session_state["d26-results"]["frameworks"], frameworks)
+        self.assertFalse(any("Assessment is outdated" in w.value for w in self.app.warning))
+
+        self.upload({"PIP-001": "Fictional RetinaGuard AI, v1"})
+        self.assertTrue(self.app.get("download_button"))
+        self.click("Use this profile")
+        self.assert_results_cleared()
+        self.assertTrue(any("Assessment is outdated" in w.value for w in self.app.warning))
+        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.assertEqual(self.evaluate()["product"]["PIP-001"], "Fictional RetinaGuard AI, v1")
+        self.assertFalse(any("Assessment is outdated" in w.value for w in self.app.warning))

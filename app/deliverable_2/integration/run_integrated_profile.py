@@ -9,6 +9,7 @@ Conservative planning aid ONLY, not regulatory advice/classification/clearance.
 """
 from __future__ import annotations
 import csv
+from copy import deepcopy
 import io
 import json
 import re
@@ -32,6 +33,7 @@ from app.deliverable_2.questionnaires.Dataset_and_evidence import render_dataset
 from app.deliverable_2.questionnaires.risk_documentation import render_risk_documentation, FIELD_LABELS as RISK_LABELS
 from app.deliverable_2.validation.run_ai_function import validate_ai_function
 from app.deliverable_3.product_validation import validate_profile
+from app.deliverable_3.risk_validation import validate_risk_documentation
 
 from app.deliverable_2.questionnaires.algorithm_change_control import (
     FIELDS as ACC_FIELDS, GROUPS as ACC_GROUPS, FRAMEWORKS as ACC_FRAMEWORKS,
@@ -88,54 +90,80 @@ def absent(value):
     return False
 
 
-def collected_values(obj, fid):
-    """Find a field inside all D2.1–D2.5 records, including nested D2.4 data.
+# Tree mappings use D2.4 section IDs for some owner fields with more specific keys.
+DEP_NODE_INPUTS = {
+    "DEP-001": ("datasets", "Dataset", ("DEP-001", "dataset_name_version")),
+    "DEP-007": ("datasets", "Dataset", ("DEP-007",)),
+    "DEP-014": ("datasets", "Dataset", ("DEP-014",)),
+    "DEP-019": ("ai_function_versions", "Evaluation", ("DEP-019-versions",)),
+    "DEP-020": ("ai_function_versions", "Evaluation", ("DEP-020-metrics",)),
+    "DEP-025": ("ai_function_versions", "Evaluation", ("DEP-025",)),
+    "DEP-027": ("ai_function_versions", "Evaluation", ("DEP-027",)),
+    "DEP-035": ("evidence_documents", "Evidence document", ("document_id",)),
+}
+SINGLE_RECORD_SECTIONS = {
+    "PIP": "product", "AIF": "ai_function", "INT": "integration",
+    "RCD": "risk_documentation", "CYB": "risk_documentation",
+    "UID": "risk_documentation", "DOC": "risk_documentation",
+}
+# Differences in these selections affect a node that summarizes the change strategy.
+CHANGE_SELECTIONS = {"ACC-008", "ACC-013", "ACC-017", "ACC-019"}
 
-    D2.3 stores {value,details,evidence} wrappers per algorithm; unwrap them.
-    """
-    matches = []
-    def walk(x):
-        if isinstance(x, dict):
-            for key, value in x.items():
-                if key == fid or (fid.startswith("DEP-") and key.startswith(fid + "-")):
-                    if isinstance(value, dict) and "value" in value:
-                        matches.append(value["value"])
-                    else:
-                        matches.append(value)
-                if isinstance(value, (dict, list)):
-                    walk(value)
-        elif isinstance(x, list):
-            for value in x:
-                walk(value)
-    walk(obj)
-    return matches
+
+def field_entries(profile, fid):
+    """Yield record labels and exact node inputs, including unanswered entries."""
+    if fid.startswith("ACC-"):
+        algorithms = profile.get("algorithms", [])
+        if not algorithms:
+            if any(field["id"] == fid and not field["when"] for field in ACC_FIELDS):
+                yield "algorithm register", None
+        for index, model in enumerate(algorithms, 1):
+            answers = model.get("answers", {})
+            if acc_is_active(fid, answers):
+                label = model.get("record_name") or model.get("algorithm_id")
+                record = f"Algorithm {index} ({label})" if label else f"Algorithm {index}"
+                yield record, (answers.get(fid) or {}).get("value")
+        return
+
+    if fid in DEP_NODE_INPUTS:
+        section, label, path = DEP_NODE_INPUTS[fid]
+        records = profile.get("dataset_evidence", {}).get(section, [])
+        if not records:
+            yield f"{label.lower()} register", None
+        for index, record in enumerate(records, 1):
+            if fid == "DEP-025" and record.get("DEP-025-trigger") != "Yes":
+                continue
+            value = record
+            for key in path:
+                value = value.get(key) if isinstance(value, dict) else None
+            yield f"{label} {index}", value
+        return
+
+    section = SINGLE_RECORD_SECTIONS[fid.split("-", 1)[0]]
+    yield None, profile.get(section, {}).get(fid)
 
 
 def one(profile, fid):
-    values = collected_values(profile, fid)
-    return values[0] if values else None
+    entries = list(field_entries(profile, fid))
+    return entries[0][1] if entries and all(value == entries[0][1] for _, value in entries) else None
 
 
-def required_for_record(profile, fid):
-    # A D2.3 conditional question is required only if its trigger is met.
-    if fid.startswith("ACC-"):
-        models = profile.get("algorithms", [])
-        return any(fid in m.get("answers", {}) for m in models)
-    if fid == "DEP-025":
-        return one(profile, "AIF-005") == "Yes"
-    return True
+def missing_field_entries(profile, fields):
+    return {
+        fid: records for fid in fields
+        if (records := [record for record, value in field_entries(profile, fid) if absent(value)])
+    }
 
 
-def missing_fields(profile, fields):
-    missing = []
+def differing_change_entries(profile, fields):
+    differences = {}
     for fid in fields:
-        if not required_for_record(profile, fid):
-            continue
-        vals = collected_values(profile, fid)
-        # For multiple algorithm/dataset records, even one missing answer matters.
-        if not vals or any(absent(v) for v in vals):
-            missing.append(fid)
-    return missing
+        if fid in CHANGE_SELECTIONS:
+            supplied = [(record, value) for record, value in field_entries(profile, fid)
+                        if isinstance(value, str) and not absent(value)]
+            if len({value for _, value in supplied}) > 1:
+                differences[fid] = supplied
+    return differences
 
 
 # Documented trees: each node has source requirement IDs, profile inputs,
@@ -357,15 +385,20 @@ def additional_issues(profile):
         issues.append({"issue_id": "D26-" + tag, "framework": "All four",
                        "fields": ", ".join(fields), "reason": why, "action": action})
     # D2.3 itself performs detailed ACC-008/009 and ACC-020 checks.
-    if one(profile, "AIF-005") == "Yes" and absent(one(profile, "DEP-025")):
-        add("GENERATED-IMAGE-EVIDENCE", ["AIF-005", "DEP-025"],
-            "Image generation/modification is claimed but supporting evidence is absent.",
-            "Record generated-image performance evidence and limitations in D2.4.")
+    if one(profile, "AIF-005") == "Yes":
+        evaluations = profile.get("dataset_evidence", {}).get("ai_function_versions", [])
+        if not evaluations or any(
+            evaluation.get("DEP-025-trigger") != "No" and absent(evaluation.get("DEP-025"))
+            for evaluation in evaluations
+        ):
+            add("GENERATED-IMAGE-EVIDENCE", ["AIF-005", "DEP-025"],
+                "Image generation/modification is claimed but supporting evidence is absent.",
+                "Record generated-image performance evidence and limitations in D2.4.")
     datasets = (profile.get("dataset_evidence") or {}).get("datasets", [])
     if not datasets:
         add("DATASET-EMPTY", ["DEP-001"], "No dataset record found.",
             "Complete at least one dataset inventory; identify dataset role and version.")
-    if one(profile, "ACC-017") in ("Yes", "Sometimes"):
+    if any(value in ("Yes", "Sometimes") for _, value in field_entries(profile, "ACC-017")):
         add("CHANGE-INTENDED-USE", ["ACC-017", "PIP-002", "AIF-010"],
             "A planned model change may change intended use, population, outputs or claims.",
             "Update D2.1/D2.2 and reassess each framework separately.")
@@ -380,8 +413,8 @@ def suggested_branch(profile, framework, rule):
     # without device-specific assessment. We flag the preliminary fact pattern.
     if rid in {"HC-D26-04", "FDA-D26-04", "MDR-D26-05", "AIA-D26-05"}:
         if one(profile, "ACC-013") == "Yes":
-            return "Planned change identified — review change significance/PCCP in this framework: " + branches[0]
-        return "No planned change reported — verify version/lifecycle: " + branches[0]
+            return "Planned change identified — review the documented change alternatives for this framework."
+        return "No planned change reported — verify version and lifecycle documentation."
     if rid in {"HC-D26-01", "FDA-D26-01"}:
         image_inputs = one(profile, "AIF-001")
         if isinstance(image_inputs, list) and "Medical images" in image_inputs:
@@ -395,10 +428,18 @@ def assess(profile, requirements, matrix_warnings, matrix_questions):
     global_issues = d23_flags(profile) + additional_issues(profile)
     results = {}
     issue_rows = list(global_issues)
+    issue_rows.extend(
+        {"issue_id": f"D26-D25-{finding['field_id']}-{finding['type']}",
+         "framework": "D2.5 advisory", "fields": finding["field_id"],
+         "reason": finding["issue"],
+         "action": "Review the D2.5 answer. This advisory does not determine a node outcome."}
+        for finding in validate_risk_documentation(profile.get("risk_documentation", {}))
+    )
     for fw, rules in TREES.items():
         output = []
         for rule in rules:
-            missing = missing_fields(profile, rule["field_ids"])
+            missing = missing_field_entries(profile, rule["field_ids"])
+            differences = differing_change_entries(profile, rule["field_ids"])
             mapped = [requirements.get(rid) for rid in rule["requirement_ids"]]
             missing_reqs = [rid for rid, record in zip(rule["requirement_ids"], mapped)
                             if not record]
@@ -407,18 +448,25 @@ def assess(profile, requirements, matrix_warnings, matrix_questions):
                                               or not record.get("Exact Section / Article / Clause"))]
             linked_issues = [x for x in global_issues
                              if set(re.findall(r"[A-Z]{3}-\d{3}", x["fields"])) & set(rule["field_ids"])]
-            problems = bool(missing or missing_reqs or missing_sources or linked_issues or matrix_warnings)
+            problems = bool(missing or differences or missing_reqs or missing_sources or linked_issues or matrix_warnings)
             if problems:
                 outcome = "MANUAL REGULATORY REVIEW REQUIRED"
                 branch = rule["branches"][-1]  # tree's unresolved branch
             else:
                 outcome = "PROVISIONAL FACT PATTERN — QUALIFIED REVIEW REQUIRED"
                 branch = suggested_branch(profile, fw, rule)
-            for fid in missing:
+            for fid, records in missing.items():
+                scope = f" Affected records: {', '.join(record for record in records if record)}." if any(records) else ""
                 issue_rows.append({"issue_id": f"{rule['rule_id']}-{fid}-GAP",
                                    "framework": fw, "fields": fid,
-                                   "reason": "Missing or Unknown fact for this decision node.",
+                                   "reason": "Missing or Unknown fact for this decision node." + scope,
                                    "action": "Enter accurate fact, explanation and product evidence."})
+            for fid, entries in differences.items():
+                inputs = "; ".join(f"{record}: {value}" for record, value in entries)
+                issue_rows.append({"issue_id": f"{rule['rule_id']}-{fid}-DIFFERS",
+                                   "framework": fw, "fields": fid,
+                                   "reason": f"Recorded selections differ across algorithms: {inputs}.",
+                                   "action": "Review each algorithm separately before choosing a product-level branch."})
             for rid in missing_reqs + missing_sources:
                 issue_rows.append({"issue_id": f"{rule['rule_id']}-{rid}-SOURCE",
                                    "framework": fw, "fields": "",
@@ -428,7 +476,7 @@ def assess(profile, requirements, matrix_warnings, matrix_questions):
                            "status": outcome, "selected_branch": branch,
                            "all_documented_branches": rule["branches"],
                            "field_ids": rule["field_ids"], "requirement_ids": rule["requirement_ids"],
-                           "gate_ids": rule["gate_ids"], "missing_fields": missing,
+                           "gate_ids": rule["gate_ids"], "missing_fields": list(missing),
                            "sources": [{"id": rid,
                                         "source": (r or {}).get("Primary Source ID(s)"),
                                         "pinpoint": (r or {}).get("Exact Section / Article / Clause"),
@@ -501,6 +549,8 @@ def render_algorithm_answers():
 
 
 def clear_assessment():
+    if "d26-results" in st.session_state:
+        st.session_state["d26-source-changed"] = True
     for key in ("d26-profile", "d26-results", "d26-retained-inputs-ack"):
         st.session_state.pop(key, None)
 
@@ -725,18 +775,24 @@ with pages[6]:
             "I confirm the retained inputs describe the same product and version as the imported profile.",
             key="d26-retained-inputs-ack",
         )
+    evaluation_product = imported_profile["product"] if imported_profile is not None else product
+    evaluation_ai_function = imported_profile["ai_function"] if imported_profile is not None else ai_function
+    profile = {"schema_version": "D2.6-V1", "product": evaluation_product,
+               "ai_function": evaluation_ai_function, "algorithms": algorithms,
+               "dataset_evidence": datasets, "risk_documentation": risk,
+               "integration": integration}
     if st.button("Evaluate integrated profile", type="primary", disabled=not can_evaluate) and can_evaluate:
-        evaluation_product = imported_profile["product"] if imported_profile is not None else product
-        evaluation_ai_function = imported_profile["ai_function"] if imported_profile is not None else ai_function
-        profile = {"schema_version": "D2.6-V1", "product": evaluation_product,
-                   "ai_function": evaluation_ai_function, "algorithms": algorithms,
-                   "dataset_evidence": datasets, "risk_documentation": risk,
-                   "integration": integration}
-        st.session_state["d26-profile"] = profile
-        st.session_state["d26-results"] = assess(profile, requirements, matrix_warnings,
-                                                  matrix_questions)
+        snapshot = deepcopy(profile)
+        st.session_state["d26-profile"] = snapshot
+        st.session_state["d26-results"] = assess(snapshot, requirements, matrix_warnings, matrix_questions)
+        st.session_state.pop("d26-source-changed", None)
     result = st.session_state.get("d26-results")
-    if result:
+    stale = st.session_state.get("d26-source-changed", False) or (
+        result is not None and st.session_state.get("d26-profile") != profile
+    )
+    if stale:
+        st.warning("Assessment is outdated. Evaluate the current profile to view and download results.")
+    elif result:
         if use_imported_datasets:
             with st.expander("D2.4 validation findings for the assessed profile"):
                 findings = imported_profile["dataset_findings"]
