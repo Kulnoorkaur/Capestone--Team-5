@@ -11,9 +11,11 @@ from streamlit.testing.v1 import AppTest
 from app.chatbot import chat_llm
 from app.chatbot.d23_adapter import D23AnswerAdapter
 from app.chatbot.d24_adapter import D24AnswerAdapter
+from app.chatbot.d25_adapter import D25AnswerAdapter
 from app.chatbot.profile_io import dump_combined_profile
 from app.chatbot.questionnaire_bridge import QuestionnaireBridge
 from app.deliverable_2.questionnaires.algorithm_change_control import LOCKED, build_record
+from app.deliverable_3.risk_validation import validate_risk_documentation
 
 
 ENTRY_POINT = Path(__file__).resolve().parents[1] / (
@@ -463,3 +465,106 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.app.checkbox(key="d26-retained-inputs-ack").check().run()
         self.assertEqual(self.evaluate()["product"]["PIP-001"], "Fictional RetinaGuard AI, v1")
         self.assertFalse(any("Assessment is outdated" in w.value for w in self.app.warning))
+
+    def test_version_three_assesses_only_selected_risk_answers(self):
+        bridge = QuestionnaireBridge()
+        bridge.save_answer("PIP-001", "Fictional RetinaGuard AI, v1")
+        risk = D25AnswerAdapter()
+        for field, value in {
+            "CYB-001": "Unknown",
+            "CYB-002": ["Medical images", "Other"],
+            "CYB-002-OTHER": "Calibration metadata",
+            "DOC-004": "Authorized / cleared / approved in at least one jurisdiction",
+            "DOC-005": "Fictional evidence register §4",
+        }.items():
+            risk.save_answer(field, value)
+        expected = risk.get_answers()
+        hazards = "Identify known or anticipated product-related risks or hazards."
+        next(w for w in self.app.text_area if w.label == hazards).set_value("Manual missed review").run()
+        manual = self.evaluate()
+        raw = dump_combined_profile(bridge, dataset_evidence=D24AnswerAdapter(), risk_documentation=risk)
+        self.upload(raw)
+        self.assertIn(expected, [json.loads(item.value) for item in self.app.json])
+        self.assertEqual(self.app.session_state["d26-profile"], manual)
+        self.assertTrue(self.app.get("download_button"))
+        self.assertFalse(any("D2.5 answers" in button.label for button in self.app.button))
+        self.click("Use this profile")
+        self.assert_results_cleared()
+        self.assertTrue(self.button("Evaluate integrated profile").disabled)
+        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        imported = self.evaluate()
+        self.assertEqual(imported["risk_documentation"], expected)
+        self.assertEqual(imported.keys(), manual.keys())
+        expected_advisories = {
+            (f"D26-D25-{finding['field_id']}-{finding['type']}", finding["issue"])
+            for finding in validate_risk_documentation(expected)
+        }
+        self.assertTrue(any("DOC-004-DETAILS-conditional" in item[0] for item in expected_advisories))
+        self.assertEqual({
+            (row["issue_id"], row["reason"]) for row in self.app.session_state["d26-results"]["issue_log"]
+            if row["framework"] == "D2.5 advisory"
+        }, expected_advisories)
+
+        next(w for w in self.app.text_area if w.label == hazards).set_value("Updated manual draft").run()
+        self.assertTrue(self.app.get("download_button"))
+        self.assertEqual(self.app.session_state["d26-profile"], imported)
+        self.click("Use manual D2.5 answers")
+        self.assert_results_cleared()
+        self.assertFalse(self.app.checkbox(key="d26-retained-inputs-ack").value)
+        self.assertTrue(self.app.session_state["d26-use-chatbot-dataset_evidence"])
+        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.assertEqual(self.evaluate()["risk_documentation"]["RCD-002"], "Updated manual draft")
+        next(w for w in self.app.text_area if w.label == hazards).set_value("Active manual edit").run()
+        self.assertTrue(any("Assessment is outdated" in item.value for item in self.app.warning))
+        self.assertFalse(self.app.get("download_button"))
+        self.click("Use imported D2.5 answers")
+        self.assertTrue(self.button("Evaluate integrated profile").disabled)
+        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.assertEqual(self.evaluate(), imported)
+
+        self.click("Use manual answers")
+        self.assert_results_cleared()
+        self.assertTrue(self.button("Evaluate integrated profile").disabled)
+        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        mixed = self.evaluate()
+        self.assertEqual(mixed["product"], manual["product"])
+        self.assertEqual(mixed["risk_documentation"], expected)
+
+    def test_version_three_invalid_uploads_and_empty_section(self):
+        bridge = QuestionnaireBridge()
+        bridge.save_answer("PIP-001", "Fictional RetinaGuard AI, v1")
+        datasets = D24AnswerAdapter()
+        empty = dump_combined_profile(bridge, dataset_evidence=datasets, risk_documentation=D25AnswerAdapter())
+        self.upload(empty)
+        self.assertTrue(any("section is empty" in item.value for item in self.app.info))
+        self.click("Use this profile")
+        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        current = self.evaluate()
+        self.assertEqual(current["risk_documentation"], {})
+        cases = (
+            ({"CYB-999": "Yes"}, "CYB-999"),
+            ({"DOC-005": ["Reference"]}, "DOC-005"),
+            ({"CYB-001": "Maybe"}, "CYB-001"),
+            ({"CYB-002": ["Other", "Other"]}, "CYB-002"),
+            ({"CYB-002": ["Medical images"], "CYB-002-OTHER": "Inactive"}, "CYB-002-OTHER"),
+        )
+        for answers, diagnostic in cases:
+            with self.subTest(answers=answers):
+                self.upload({**json.loads(empty), "risk_documentation": answers})
+                self.assertTrue(any(diagnostic in error.value for error in self.app.error))
+                self.assertFalse(any(button.label == "Use this profile" for button in self.app.button))
+                self.assertEqual(self.app.session_state["d26-profile"], current)
+                self.assertEqual(self.app.session_state["d26-chatbot-profile"]["risk_documentation"], {})
+                self.assertTrue(self.app.get("download_button"))
+        for raw in (
+            dump_combined_profile(bridge, dataset_evidence=datasets),
+            dump_combined_profile(bridge),
+            '{"PIP-001":"Legacy fictional profile"}',
+        ):
+            with self.subTest(raw=raw[:45]):
+                self.upload(raw)
+                self.click("Use this profile")
+                self.assert_results_cleared()
+                self.assertNotIn("risk_documentation", self.app.session_state["d26-chatbot-profile"])
+                self.assertFalse(any("D2.5 answers" in button.label for button in self.app.button))
+                self.assertTrue(self.button("Evaluate integrated profile").disabled)

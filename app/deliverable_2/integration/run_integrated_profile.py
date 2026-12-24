@@ -572,7 +572,7 @@ def load_chatbot_import(raw):
     if not isinstance(envelope, dict) or not {"schema", "version", "algorithms"} & envelope.keys():
         return load_confirmed_profile(raw)
 
-    profile = load_combined_profile(raw, allow_d24=True)
+    profile = load_combined_profile(raw, allow_d24=True, allow_d25=True)
     algorithms = []
     for algorithm_id in profile.algorithms.algorithm_ids:
         identity = profile.algorithms.get_algorithm(algorithm_id)
@@ -589,6 +589,8 @@ def load_chatbot_import(raw):
     if profile.dataset_evidence is not None:
         imported["dataset_evidence"] = profile.dataset_evidence.native_profile()
         imported["dataset_findings"] = profile.dataset_evidence.validate()
+    if profile.risk_documentation is not None:
+        imported["risk_documentation"] = profile.risk_documentation.get_answers()
     return imported
 
 
@@ -641,6 +643,25 @@ def render_import_preview(profile):
                 st.dataframe(profile["dataset_findings"], hide_index=True)
             else:
                 st.caption("No findings from the D2.4 questionnaire validator.")
+    if "risk_documentation" in profile:
+        with st.expander("D2.5 Risk Documentation", expanded=True):
+            risk = profile["risk_documentation"]
+            render_imported_risk(risk)
+            findings = validate_risk_documentation(risk)
+            if findings:
+                st.caption("D2.5 validation advisories. You can still use this profile.")
+                st.dataframe(findings, hide_index=True)
+            else:
+                st.caption("No findings from the D2.5 questionnaire validator.")
+    else:
+        st.caption("This file does not include D2.5 Risk Documentation. The assessment will use manual D2.5 answers.")
+
+
+def render_imported_risk(answers):
+    st.caption(f"{len(answers)} confirmed Risk Documentation answers.")
+    if not answers:
+        st.info("This profile includes D2.5, but the section is empty.")
+    st.json(answers, expanded=False)
 
 
 def render_section_source(profile, section, label):
@@ -655,11 +676,13 @@ def render_section_source(profile, section, label):
     st.caption(f"Evaluation uses {'imported' if use_imported else 'manual'} {label}.")
 
 
-def retained_sections(*, use_algorithms, use_datasets):
-    return ", ".join(
-        section for section, imported in (("D2.3", use_algorithms), ("D2.4", use_datasets), ("D2.5", False))
-        if not imported
-    )
+def retained_inputs(*, use_algorithms, use_datasets, use_risk, use_product=True):
+    manual = ([] if use_product else ["D2.1", "D2.2"]) + [
+        section for section, imported in (
+            ("D2.3", use_algorithms), ("D2.4", use_datasets), ("D2.5", use_risk),
+        ) if not imported
+    ]
+    return ", ".join(manual) + " and integration inputs" if manual else "integration inputs"
 
 
 def render_chatbot_import():
@@ -672,15 +695,17 @@ def render_chatbot_import():
             st.error(str(error))
         else:
             render_import_preview(preview)
-            retained = retained_sections(
+            retained = retained_inputs(
                 use_algorithms="algorithms" in preview, use_datasets="dataset_evidence" in preview,
+                use_risk="risk_documentation" in preview,
             )
             st.info(
-                f"Existing {retained} and integration inputs will be retained for assessment. "
+                f"Existing {retained} will be retained for assessment. "
                 "They must describe the same product and version as this profile."
             )
             if st.button("Use this profile"):
                 st.session_state["d26-chatbot-profile"] = preview
+                st.session_state["d26-use-chatbot-risk_documentation"] = "risk_documentation" in preview
                 select_answer_source(True)
 
     accepted = st.session_state.get("d26-chatbot-profile")
@@ -741,7 +766,20 @@ with pages[3]:
     if use_imported_datasets:
         datasets = imported_profile["dataset_evidence"]
 with pages[4]:
+    accepted = st.session_state.get("d26-chatbot-profile", {})
+    has_imported_risk = "risk_documentation" in accepted
+    use_imported_risk = has_imported_risk and st.session_state.get("d26-use-chatbot-risk_documentation", False)
+    if has_imported_risk:
+        render_section_source(accepted, "risk_documentation", "D2.5 answers")
+        with st.expander("Accepted Chat Buddy D2.5 answers", expanded=use_imported_risk):
+            render_imported_risk(accepted["risk_documentation"])
+    else:
+        st.caption("Evaluation uses manual D2.5 answers.")
+    if use_imported_risk:
+        st.info("The controls below retain your manual D2.5 drafts.")
     risk = render_risk_documentation()
+    if use_imported_risk:
+        risk = accepted["risk_documentation"]
 with pages[5]:
     st.header("D2.6 — Proposed integration-only questions")
     st.caption("These five fields fill the market/pathway-scope gaps. They are not substitutes "
@@ -765,10 +803,15 @@ with pages[6]:
     st.write("Run only after answering the relevant fields. Unknown/contradictory inputs "
              "are routed to manual regulatory review; no automatic legal classification is issued.")
     can_evaluate = True
-    if imported_profile is not None:
-        retained = retained_sections(use_algorithms=use_imported_algorithms, use_datasets=use_imported_datasets)
+    if imported_profile is not None or use_imported_risk:
+        retained = retained_inputs(
+            use_algorithms=use_imported_algorithms, use_datasets=use_imported_datasets,
+            use_risk=use_imported_risk, use_product=imported_profile is not None,
+        )
+        identity = accepted["product"].get("PIP-001", "Not provided")
+        st.text(f"Imported product and version: {identity}")
         st.warning(
-            f"{retained} and integration inputs are retained from this session. "
+            f"Retained inputs from this session: {retained}. "
             "Check that they apply to the imported product and version before evaluating."
         )
         can_evaluate = st.checkbox(
