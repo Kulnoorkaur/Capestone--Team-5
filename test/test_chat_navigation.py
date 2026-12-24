@@ -7,6 +7,7 @@ from streamlit.testing.v1 import AppTest
 from app.chatbot import chat_llm
 from app.chatbot.d23_adapter import D23AnswerAdapter
 from app.chatbot.d24_adapter import D24AnswerAdapter
+from app.chatbot.d25_adapter import D25AnswerAdapter
 from app.chatbot.questionnaire_bridge import QUESTIONNAIRE_FIELDS
 from app.deliverable_2.questionnaires.algorithm_change_control import FIELDS, FRAMEWORKS
 
@@ -87,7 +88,7 @@ class ChatNavigationTests(unittest.TestCase):
         self.assertTrue(any(f"{24 + len(conditional)}/{24 + len(conditional)} recorded" in row for row in rows))
         self.assertTrue(any("D2.3" in row and "1/" in row and "gaps to review" in row for row in rows))
         self.assertTrue(any("D2.4" in row and "1 record" in row and "gaps" in row for row in rows))
-        self.assertTrue(any("D2.5" in row and "Unavailable" in row for row in rows))
+        self.assertTrue(any("D2.5" in row and "0/25 recorded" in row for row in rows))
 
     def test_overall_progress_from_empty_through_multiple_record_completion(self):
         def progress():
@@ -115,6 +116,8 @@ class ChatNavigationTests(unittest.TestCase):
         self.app.run()
         applicable = (product_total + first_total + len(algorithms.active_field_ids(second))
                       + sum(len(datasets.active_fields(record)) for record in [*records, datasets.GMLP]))
+        risk = D25AnswerAdapter()
+        applicable += len(risk.active_fields())
         fraction = (product_total + first_total + 1) / applicable
         self.assertEqual(progress().value, int(fraction * 100))
         self.assertEqual(progress().text, f"Overall questionnaire progress · {int(fraction * 100)}%")
@@ -133,9 +136,16 @@ class ChatNavigationTests(unittest.TestCase):
                     value = definition.options[0]
                 datasets.save_answer(record, field, value)
         self.app.run()
+        self.assertLess(progress().value, 100)
+        for field_id, field in risk.active_fields().items():
+            value = (field.options[-1] if field.kind == "select" else
+                     [field.options[-1]] if field.kind == "multiselect" else "Confirmed risk example")
+            risk.save_answer(field_id, value)
+        self.state.d25_adapter = risk
+        self.app.run()
         self.assertEqual(progress().value, 100)
         self.assertEqual(progress().text, "Overall questionnaire progress · 100%")
-        self.assertTrue(any("D2.5" in item.value and "Unavailable" in item.value for item in self.app.sidebar.markdown))
+        self.assertTrue(any("D2.5" in item.value and "25/25 recorded" in item.value for item in self.app.sidebar.markdown))
 
     def test_sidebar_upload_recognizes_legacy_and_waits_for_confirmation(self):
         bridge = self.state.questionnaire_bridge

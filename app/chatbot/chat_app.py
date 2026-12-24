@@ -28,6 +28,9 @@ from app.chatbot.d23_chat import d23_response_progress, d23_section_gaps, render
 from app.chatbot.d24_adapter import D24AnswerAdapter
 from app.chatbot.d24_chat import d24_progress_status, d24_response_progress, render_d24_chat
 from app.chatbot.d24_metadata import D24CompatibilityError
+from app.chatbot.d25_adapter import D25AnswerAdapter
+from app.chatbot.d25_chat import render_d25_chat
+from app.chatbot.d25_metadata import D25MetadataError
 from app.chatbot.profile_io import (
     CombinedProfile,
     ProfileImportError,
@@ -505,6 +508,9 @@ def reset_application():
         "d24_revisions",
         "d24_conversations",
         "d24_active_scope",
+        "d25_mode",
+        "d25_adapter",
+        "d25_revision",
         "ux_resume_algorithm",
         "ux_select_algorithm",
         "ux_resume_dataset",
@@ -527,6 +533,9 @@ def reset_application():
             None,
         )
 
+    for key in list(st.session_state):
+        if key.startswith("d25-review-"):
+            st.session_state.pop(key)
     initialize_session()
 
 
@@ -542,6 +551,7 @@ def apply_legacy_profile(candidate):
     st.session_state.questionnaire_complete = False
     st.session_state.d23_mode = False
     st.session_state.d24_mode = False
+    st.session_state.d25_mode = False
     st.session_state.needs_next_question = True
     st.session_state.clarification_needed = False
     st.session_state.editor_version += 1
@@ -576,6 +586,7 @@ def apply_combined_profile(profile: CombinedProfile):
         review_batch_version=state.review_batch_version + 1,
         d23_mode=keep_d24_open,
         d24_mode=keep_d24_open,
+        d25_mode=False,
         d23_adapter=profile.algorithms,
         d23_answer_revision=state.get("d23_answer_revision", 0) + 1,
         d23_conversations={},
@@ -686,7 +697,16 @@ with st.sidebar:
         overall_total += total
         dataset_status = d24_progress_status(datasets)
     st.write(f"**D2.4 — Dataset and Evidence** · {dataset_status}")
-    st.write("**D2.5 — Risk Documentation** · Unavailable")
+    try:
+        risk = st.session_state.get("d25_adapter") or D25AnswerAdapter()
+    except D25MetadataError:
+        risk_status = "Questionnaire metadata unavailable"
+    else:
+        risk_recorded, risk_total = len(risk.get_answers()), len(risk.active_fields())
+        overall_recorded += risk_recorded
+        overall_total += risk_total
+        risk_status = f"{risk_recorded}/{risk_total} recorded"
+    st.write(f"**D2.5 — Risk Documentation** · {risk_status}")
     overall = overall_recorded * 100 // overall_total if overall_total else 0
     st.progress(overall, text=f"Overall questionnaire progress · {overall}%")
     st.caption("Counts currently applicable questions. Documentation gaps are tracked separately.")
@@ -1062,8 +1082,10 @@ def resume_d21_d22():
 
 def navigate_to(section):
     state = st.session_state
-    current = "D2.4" if state.get("d24_mode") else "D2.3" if state.get("d23_mode") else "D2.1/D2.2"
-    prefix = {"D2.1/D2.2": "review_", "D2.3": "d23-review-", "D2.4": "d24-review-"}[current]
+    current = next((name for name, key in (("D2.5", "d25_mode"), ("D2.4", "d24_mode"), ("D2.3", "d23_mode"))
+                    if state.get(key)), "D2.1/D2.2")
+    prefix = {"D2.1/D2.2": "review_", "D2.3": "d23-review-", "D2.4": "d24-review-",
+              "D2.5": "d25-review-"}[current]
     drafts = state.setdefault("ux_review_widget_drafts", {})
     # Streamlit drops widget values when their section is hidden. Preserve inputs,
     # never the confirmation buttons that act on them.
@@ -1074,9 +1096,10 @@ def navigate_to(section):
     state.update(drafts.pop(section, {}))
     state.ux_navigation_revision = state.get("ux_navigation_revision", 0) + 1
     state.pop("d23_show_manual", None)
-    state.d23_mode = section in ("D2.3", "D2.4")
+    state.d23_mode = section in ("D2.3", "D2.4", "D2.5")
     state.d24_mode = section == "D2.4"
-    if section == "D2.3" or current in ("D2.3", "D2.4"):
+    state.d25_mode = section == "D2.5"
+    if section == "D2.3" or current in ("D2.3", "D2.4", "D2.5"):
         state.ux_d23_entered = True
     if section == "D2.1/D2.2":
         # Returning to the transcript should not run carryover extraction.
@@ -1091,13 +1114,21 @@ with chat_tab:
             and not d21_d22_gaps()):
         navigate_to("D2.3")
     navigation_revision = st.session_state.get("ux_navigation_revision", 0)
-    if st.session_state.get("d24_mode", False):
+    if st.session_state.get("d25_mode", False):
+        with manual_tab:
+            if st.button("Back to D2.4", key=f"section-back-d25-{navigation_revision}"):
+                navigate_to("D2.4")
+        try:
+            render_d25_chat(tools=manual_tab)
+        except D25MetadataError as error:
+            st.error(str(error))
+    elif st.session_state.get("d24_mode", False):
         with manual_tab:
             if st.button("Back to D2.3", key=f"section-back-d24-{navigation_revision}"):
                 navigate_to("D2.3")
         render_profile_transcript()
         render_d23_history()
-        render_d24_chat(tools=manual_tab)
+        render_d24_chat(tools=manual_tab, continue_to_risk=lambda: navigate_to("D2.5"))
     elif st.session_state.get("d23_mode", False):
         with manual_tab:
             if st.button("Back to D2.1 and D2.2", key=f"section-back-d23-{navigation_revision}"):

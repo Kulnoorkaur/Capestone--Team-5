@@ -491,7 +491,7 @@ def _render_scope_actions(adapter, kind, record_id, labels, at_boundary):
                 st.rerun()
 
 
-def render_d24_chat(*, tools):
+def render_d24_chat(*, tools, continue_to_risk=None):
     state = st.session_state
     try:
         if "d24_adapter" not in state:
@@ -573,8 +573,10 @@ def render_d24_chat(*, tools):
         _render_scope_actions(adapter, kind, record_id, labels, at_boundary)
         gaps = _required_findings(adapter.validate())
         target = _resume_target(adapter, kind, record_id) if gaps else None
-        render_section_footer(
+        if render_section_footer(
             "D2.4", [f"{issue['record']} · {issue['issue']}" for issue in gaps],
             context=f"d24-{state.get('ux_navigation_revision', 0)}-{kind}-{record_id}-{state.d24_revisions.get(record_id, 0)}",
             resume=(lambda: state.update(ux_resume_dataset=target)) if target else None,
-        )
+            next_section="D2.5 Risk Documentation" if continue_to_risk else None,
+        ):
+            continue_to_risk()
