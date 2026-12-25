@@ -31,6 +31,44 @@ def export(stores):
 
 
 class D25BackupTests(unittest.TestCase):
+    def test_algorithm_references_use_owner_ids_across_combined_versions(self):
+        bridge, algorithms, datasets, risk = make_backup()
+        bridge.save_answer("AIF-004", "Retinal input processing")
+        bridge.save_answer("AIF-006", ["Label"])
+        first, second = algorithms.algorithm_ids
+        algorithms.save_answer(first, "ACC-002", "AIF-004, AIF-006")
+        algorithms.save_answer(second, "ACC-002", "AIF-004")
+        for kwargs in ({}, {"dataset_evidence": datasets},
+                       {"dataset_evidence": datasets, "risk_documentation": risk}):
+            raw = dump_combined_profile(bridge, algorithms, **kwargs)
+            payload = json.loads(raw)
+            with self.subTest(version=payload["version"]):
+                loaded = load_profile_upload(raw.encode())
+                self.assertEqual(loaded.algorithms.get_algorithm(second)["answers"]["ACC-002"]["value"], "AIF-004")
+                # A known questionnaire ID can be referenced before it is answered.
+                del payload["ai_function"]["AIF-004"]
+                self.assertEqual(load_profile_upload(json.dumps(payload).encode()).algorithms.algorithm_ids, (first, second))
+                answers = payload["algorithms"][1]["answers"]
+                target = answers["ACC-002"]
+                for value in ("AIF-019-DETAILS", "AIF-004 and AIF-006", "AIF-004; AIF-006"):
+                    target["value"] = value
+                    loaded = load_profile_upload(json.dumps(payload).encode())
+                    self.assertEqual(loaded.algorithms.get_algorithm(second)["answers"]["ACC-002"]["value"], value)
+                for value, message in (
+                    ("AIF-999", "unresolved.*AIF-999"),
+                    ("AIF-004, AIF-999", "unresolved.*AIF-999"),
+                    ("AIF-XYZ", "malformed.*AIF-XYZ"),
+                    ("AIF-004, AIF-XYZ", "malformed.*AIF-XYZ"),
+                    ("AIF-004, invalid", "malformed.*invalid"),
+                    ("", "Expected non-empty text"),
+                ):
+                    with self.subTest(value=value), self.assertRaisesRegex(ProfileImportError, f"ACC-002.*{message}"):
+                        target["value"] = value
+                        load_profile_upload(json.dumps(payload).encode())
+                del answers["ACC-002"]
+                self.assertNotIn("ACC-002", load_profile_upload(json.dumps(payload).encode())
+                                 .algorithms.get_algorithm(second)["answers"])
+
     def test_complete_partial_and_empty_round_trip(self):
         stores = make_backup()
         risk = stores[-1]

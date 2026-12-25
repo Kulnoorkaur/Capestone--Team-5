@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import json
+import re
 
 from app.chatbot.d23_adapter import D23AnswerAdapter, FIELDS_BY_ID
 from app.chatbot.d24_adapter import D24AnswerAdapter
@@ -196,6 +197,26 @@ def _load_combined(profile, *, allow_d24, allow_d25):
     return CombinedProfile(bridge, algorithms, dataset_evidence, risk_documentation)
 
 
+def _validate_algorithm_function_references(value, name, algorithm_id):
+    # All combined versions carry a possibly partial D2.2 answer map. Resolve
+    # IDs against the questionnaire contract so a valid unanswered target can
+    # still be restored. The owner gives base IDs as examples without defining
+    # a policy for follow-ups. Preserve Chat Buddy's existing support for them.
+    fields = set(QUESTIONNAIRE_FIELDS["D2.2"]) | {
+        field_id for field_id, (parent_id, _) in CONDITIONAL_FIELDS.items()
+        if parent_id in QUESTIONNAIRE_FIELDS["D2.2"]
+    }
+    # Keep the separators already supported by Chat Buddy and check the
+    # complete tokens, including any text that is not a well-formed ID.
+    for token in re.split(r"[,;]|\band\b", value):
+        reference = token.strip()
+        if reference not in fields:
+            problem = "unresolved" if re.fullmatch(r"AIF-\d{3}(?:-[A-Z]+)?", reference) else "malformed"
+            raise ProfileImportError(
+                f"ACC-002 in {name} ({algorithm_id}): {problem} D2.2 reference {reference!r}."
+            )
+
+
 def _load_d25(answers):
     if not isinstance(answers, dict):
         raise ProfileImportError("D2.5 risk_documentation must be a confirmed answers object.")
@@ -309,4 +330,7 @@ def _load_algorithm(algorithms, record):
         answer = answers[field_id]
         if not isinstance(answer, dict) or answer.keys() != {"value", "details", "evidence"}:
             raise ProfileImportError(f"{field_id}: Expected value, details, and evidence.")
+        value = answer["value"]
+        if field_id == "ACC-002" and isinstance(value, str) and value.strip():
+            _validate_algorithm_function_references(value, record["name"], algorithm_id)
         algorithms.save_answer(algorithm_id, field_id, **answer)

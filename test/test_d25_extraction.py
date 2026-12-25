@@ -44,6 +44,65 @@ class D25ExtractionTests(unittest.TestCase):
         self.assertEqual(candidates["RCD-007"]["value"], planned)
         self.assertEqual(candidates["CYB-002"]["quote"], multiselect)
 
+    def test_conflicting_cyber_statuses_withhold_only_the_disputed_field(self):
+        completed = "Our cybersecurity risk assessment was completed."
+        underway = "Our cybersecurity risk assessment is in progress."
+        not_started = "Our cybersecurity risk assessment has not yet started."
+        not_completed = "We have not completed our cybersecurity risk assessment."
+        hazard = "Delayed review may postpone referral."
+        for first, second, status in (
+            (completed, underway, "Yes"),
+            (completed, not_started, "Yes"),
+            (completed, not_completed, "Yes"),
+            (underway, not_started, "In progress"),
+            (not_started, underway, "No"),
+        ):
+            with self.subTest(first=first, second=second, status=status):
+                accepted, notice = self.extract(f"{first} {second} {hazard}", {
+                    "CYB-001": proposal(status, first), "RCD-002": proposal(hazard),
+                }, target="CYB-001")
+                self.assertEqual(set(accepted), {"RCD-002"})
+                self.assertEqual(accepted["RCD-002"]["quote"], hazard)
+                self.assertIn("conflicting cybersecurity risk assessment statuses", notice)
+
+    def test_cyber_status_transition_correction_and_compatible_negation(self):
+        for prior, current, value in (
+            ("Our cybersecurity risk assessment was previously in progress.",
+             "Our cybersecurity risk assessment is now completed.", "Yes"),
+            ("I previously said it was in progress,", "it is completed now.", "Yes"),
+            ("Our cybersecurity risk assessment was in progress.",
+             "Correction: it is complete now.", "Yes"),
+            ("Our cybersecurity risk assessment is not completed.",
+             "Our cybersecurity risk assessment is in progress.", "In progress"),
+        ):
+            with self.subTest(prior=prior, current=current):
+                joiner = " but " if prior.endswith(",") else " "
+                accepted, notice = self.extract(f"{prior}{joiner}{current}", {
+                    "CYB-001": proposal(value, current),
+                }, target="CYB-001")
+                self.assertEqual(accepted["CYB-001"]["value"], value)
+                self.assertEqual(accepted["CYB-001"]["quote"], current)
+                self.assertEqual(notice, "")
+
+        completed = "Our cybersecurity risk assessment was completed."
+        accepted, _ = self.extract(completed, {
+            "CYB-001": proposal("Yes", "Our cybersecurity risk assessment"),
+        }, target="CYB-001")
+        self.assertEqual(accepted, {})
+
+        current = "now completed."
+        accepted, _ = self.extract(
+            f"Our cybersecurity assessment was previously in progress, {current}",
+            {"CYB-001": proposal("Yes", current)}, target="CYB-001",
+        )
+        self.assertEqual(accepted["CYB-001"]["quote"], current)
+
+        underway = "our cybersecurity risk assessment is in progress."
+        accepted, _ = self.extract(f"{completed.rstrip('.')} and {underway}", {
+            "CYB-001": proposal("In progress", underway),
+        }, target="CYB-001")
+        self.assertEqual(accepted, {})
+
     def test_unknown_negative_and_ambiguous_statuses(self):
         technical = "Technical documentation is in progress."
         risk = "We might have a risk-management process."
@@ -175,6 +234,25 @@ class D25ReviewTests(unittest.TestCase):
     def click(self, label):
         next(button for button in self.app.button if button.label == label).click().run()
         self.assertFalse(self.app.exception)
+
+    def test_conflicting_cyber_status_preserves_confirmed_value_and_hazard_review(self):
+        adapter = self.app.session_state.d25_adapter
+        adapter.save_answer("CYB-001", "Unknown")
+        completed = "Our cybersecurity risk assessment was completed."
+        underway = "Our cybersecurity risk assessment is in progress."
+        hazard = "Delayed review may postpone referral."
+        with patch.object(chat_llm, "_request_extraction", return_value={
+            "source_id": "1", "candidates": {
+                "CYB-001": proposal("Yes", completed), "RCD-002": proposal(hazard),
+            },
+        }) as request:
+            self.submit(f"{completed} {underway} {hazard}")
+            request.assert_called_once()
+        self.assertEqual(adapter.get_answers(), {"CYB-001": "Unknown"})
+        self.assertEqual(set(self.app.session_state.d25_conversation["pending"]), {"RCD-002"})
+        self.assertTrue(any("conflicting cybersecurity risk assessment statuses" in w.value for w in self.app.info))
+        self.click("Confirm proposal")
+        self.assertEqual(adapter.get_answers(), {"CYB-001": "Unknown", "RCD-002": hazard})
 
     def conditional_draft(self):
         state = self.app.session_state

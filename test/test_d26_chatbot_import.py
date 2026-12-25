@@ -545,6 +545,18 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.acknowledgment().check().run()
         current = self.evaluate()
         self.assertEqual(current["risk_documentation"], {})
+        invalid_reference = json.loads(empty)
+        invalid_reference["algorithms"] = [{
+            "algorithm_id": "invalid-model", "name": "Fictional model", "version": "1.0",
+            "answers": {"ACC-002": {"value": "AIF-004, AIF-XYZ", "details": "", "evidence": ""}},
+        }]
+        self.upload(invalid_reference)
+        self.assertTrue(any(all(word in error.value for word in ("ACC-002", "invalid-model", "AIF-XYZ"))
+                            for error in self.app.error))
+        self.assertFalse(any(button.label == "Use this profile" for button in self.app.button))
+        self.assertEqual(self.app.session_state["d26-profile"], current)
+        self.assertTrue(self.acknowledgment().value)
+        self.assertEqual(len(self.app.get("download_button")), 4)
         cases = (
             ({"CYB-999": "Yes"}, "CYB-999"),
             ({"DOC-005": ["Reference"]}, "DOC-005"),

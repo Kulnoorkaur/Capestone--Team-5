@@ -1514,7 +1514,6 @@ def _d24_valid_value(field, value):
 
 _D25_STATUS_SUBJECT = {
     "RCD-001": r"risk.management process",
-    "CYB-001": r"cybersecurity (?:risk )?assessment",
     "CYB-003": r"connect\w*|network|cloud|external system",
     "UID-001": r"instructions for use|user instructions|\bIFU\b",
     "DOC-001": r"technical documentation",
@@ -1552,6 +1551,17 @@ _D25_ASSESSMENT_FUTURE = re.compile(
     r"\b(?:expect(?:s|ed)?|scheduled|next (?:month|week|year)|yet to|"
     r"to be (?:completed|performed|conducted))\b", re.I,
 )
+_D25_CYBER_HISTORY = re.compile(
+    r"\b(?:previously|formerly|initially|at first|used to)\b", re.I,
+)
+_D25_CYBER_PAST_DATE = re.compile(r"\b(?:yesterday|last (?:week|month|year))\b", re.I)
+_D25_CYBER_CURRENT = re.compile(r"\b(?:now|currently|as of today)\b", re.I)
+_D25_CYBER_CORRECTION = re.compile(r"\b(?:correction|to clarify|I meant|I misspoke)\b", re.I)
+_D25_CYBER_STATUS_LINK = re.compile(
+    rf"\s*,?\s+\b(?:and|but|then)\b\s+(?=(?:it\b|(?:is|was|has been)\s+|"
+    rf"(?:(?:the|our)\s+)?{_D25_CYBER_ASSESSMENT}\b))"
+    r"|,\s*(?=(?:now|currently)\s+(?:complet\w+|in progress|underway)\b)", re.I,
+)
 
 
 def _d25_data_option_supported(option, quote, clauses, direct):
@@ -1588,10 +1598,80 @@ def _d25_cyber_assessment_supported(option, quote, context):
             quote.rstrip(" .!?"), re.I,
         ))
     return bool(re.search(
-        rf"\b{assessment}\s+(?:is\s+)?(?:in progress|underway|being (?:performed|conducted)|has (?:begun|started))\b"
+        rf"\b{assessment}\s+(?:(?:is|was)\s+)?(?:in progress|underway|being (?:performed|conducted)|has (?:begun|started))\b"
         rf"|\b(?:started|began|are performing|are conducting)\s+(?:(?:a|our|the|its)\s+)?{assessment}\b",
         quote, re.I,
     ))
+
+
+def _d25_cyber_status_claims(clauses, *, targeted, previous_subject=False):
+    """Identify current, explicit CYB-001 statuses and retain their source clauses."""
+    claims = []
+    for sentence in clauses:
+        for clause in _D25_CYBER_STATUS_LINK.split(sentence):
+            historical = bool(_D25_CYBER_HISTORY.search(clause))
+            current = bool(_D25_CYBER_CURRENT.search(clause))
+            correction = bool(_D25_CYBER_CORRECTION.search(clause))
+            subject = bool(re.search(_D25_CYBER_ASSESSMENT, clause, re.I))
+            normalized = _D25_CYBER_HISTORY.sub("", _D25_CYBER_CURRENT.sub("", clause))
+            normalized = _D25_CYBER_PAST_DATE.sub("", normalized)
+            normalized = re.sub(r"\b(has|have|was|is)n['’]t\b", r"\1 not", normalized, flags=re.I)
+            normalized = " ".join(normalized.split())
+            normalized = re.sub(r"^(?:correction|to clarify|I meant)[:, ]+", "", normalized, flags=re.I)
+            if not subject and (previous_subject or (targeted and (historical or current or correction))):
+                # Resolve adjacent statements like “it is now complete”, and
+                # explicit status corrections in a reply to the CYB-001 question.
+                normalized, replaced = re.subn(
+                    r"(?:^|\bsaid\s+)it(?=\s+(?:is|was|has)\b)",
+                    "cybersecurity risk assessment", normalized, count=1, flags=re.I,
+                )
+                if not replaced and previous_subject and re.match(r"^(?:is|was|has been)\s", normalized, re.I):
+                    normalized = f"cybersecurity risk assessment {normalized}"
+                    replaced = 1
+                if not replaced and current and re.fullmatch(r"complete|completed|in progress|underway", normalized, re.I):
+                    normalized = f"cybersecurity risk assessment is {normalized}"
+                    replaced = 1
+                subject = bool(replaced)
+            previous_subject = subject
+            if (not subject or _D24_SPECULATIVE.search(re.sub(r"\bnot yet\b", "not", clause, flags=re.I))
+                    or _D25_AMBIGUOUS.search(clause)):
+                continue
+            assessment = _D25_CYBER_ASSESSMENT
+            if re.search(
+                rf"\bno\s+{assessment}\s+(?:was|has been)\s+(?:started|performed|conducted)\b"
+                rf"|\b{assessment}\s+(?:(?:is|was|has)\s+)?(?:not|never)\s+(?:yet\s+)?(?:been\s+)?(?:started|begun|performed|conducted)\b"
+                rf"|\b(?:not|never)\s+(?:yet\s+)?(?:started|begun|performed|conducted)\s+(?:(?:a|our|the|its)\s+)?{assessment}\b",
+                normalized, re.I,
+            ):
+                status = "not-started"
+            elif re.search(
+                rf"\bno\s+{assessment}\s+(?:was|has been)\s+completed\b"
+                rf"|\b{assessment}\s+(?:(?:is|was|has)\s+)?(?:not|never)\s+(?:yet\s+)?(?:been\s+)?complet(?:e|ed)\b"
+                rf"|\b(?:not|never)\s+(?:yet\s+)?completed\s+(?:(?:a|our|the|its)\s+)?{assessment}\b",
+                normalized, re.I,
+            ):
+                status = "not-completed"
+            elif _d25_cyber_assessment_supported("Yes", normalized, normalized):
+                status = "Yes"
+            elif _d25_cyber_assessment_supported("In progress", normalized, normalized):
+                status = "In progress"
+            else:
+                continue
+            # A dated completed assessment is still evidence of completion.
+            if not current and (historical or (status != "Yes" and _D25_CYBER_PAST_DATE.search(clause))):
+                continue
+            if correction:
+                claims.clear()
+            claims.append((status, clause))
+    return claims
+
+
+def _d25_cyber_conflict(claims):
+    statuses = {status for status, _ in claims}
+    return (
+        ("Yes" in statuses and len(statuses) > 1)
+        or {"In progress", "not-started"} <= statuses
+    )
 
 
 def _d25_option_supported(field, option, quote, context, direct):
@@ -1620,8 +1700,6 @@ def _d25_option_supported(field, option, quote, context, direct):
             _d24_contains(quote, option) or re.search(r"\b(?:submission|application)\b", quote, re.I)
             and (incomplete or re.search(r"\b(?:submitted|filed)\b", quote, re.I))
         )
-    if field_id == "CYB-001" and option in {"Yes", "In progress"}:
-        return _d25_cyber_assessment_supported(option, quote, context)
     if field_id in _D25_STATUS_SUBJECT:
         if not re.search(_D25_STATUS_SUBJECT[field_id], quote, re.I):
             return False
@@ -1686,6 +1764,7 @@ supports its activating parent. Conflicts with confirmed answers require user re
     proposed = {}
     prospective = dict(confirmed)
     withheld = False
+    cyber_conflict = False
     message_clauses = _D25_CLAIM_BOUNDARY.split(message)
     for field_id, field in fields.items():
         candidate = candidates.get(field_id)
@@ -1725,11 +1804,37 @@ supports its activating parent. Conflicts with confirmed answers require user re
             withheld |= selections != value
             value = selections
             supported = bool(value)
+        elif field_id == "CYB-001":
+            claims = _d25_cyber_status_claims(message_clauses, targeted=target_field == field_id)
+            cyber_conflict = _d25_cyber_conflict(claims)
+            direct = target_field == field_id and message.strip().strip(".!").casefold() == value.casefold()
+            quoted_statuses = {
+                status for status, _ in _d25_cyber_status_claims(
+                    _D25_CLAIM_BOUNDARY.split(quote), targeted=False, previous_subject=True,
+                )
+            }
+            if value == "No":
+                # An incomplete assessment may have begun. Require a supported
+                # negative claim and no affirmative progress claim.
+                supported = direct or (
+                    not any(status in {"Yes", "In progress"} for status, _ in claims)
+                    and any(status in ({"not-started", "not-completed"} & quoted_statuses)
+                            and _d24_cites_clause(quote, clause)
+                            for status, clause in claims)
+                )
+            elif value in {"Yes", "In progress"}:
+                supported = direct or any(
+                    status == value and status in quoted_statuses and _d24_cites_clause(quote, clause)
+                    for status, clause in claims
+                )
+            else:
+                supported = direct or _d24_contains(quote, value)
+            supported = supported and not cyber_conflict
         else:
             direct = field_id == target_field and message.strip().strip(".!").casefold() == value.casefold()
             # Evaluate scope-sensitive statuses in the cited clause. An unrelated
             # plan or negative fact elsewhere in a long quote cannot negate it.
-            contexts = (clauses or [quote]) if field_id in {"CYB-001", "DOC-004"} else [context]
+            contexts = (clauses or [quote]) if field_id == "DOC-004" else [context]
             supported = any(
                 not re.search(r"\b(?:might|could|would)\b", clause, re.I)
                 and _d25_option_supported(
@@ -1743,7 +1848,7 @@ supports its activating parent. Conflicts with confirmed answers require user re
                 supported = not any(
                     _d25_option_supported(field, opposite, clause, clause, False)
                     for clause in boundaries
-                    if (field_id == "CYB-001" or clause not in clauses) and not _D25_AMBIGUOUS.search(clause)
+                    if clause not in clauses and not _D25_AMBIGUOUS.search(clause)
                 )
         if not supported:
             withheld = True
@@ -1751,7 +1856,12 @@ supports its activating parent. Conflicts with confirmed answers require user re
         prospective[field_id] = value
         if value != confirmed.get(field_id):
             proposed[field_id] = {"value": value, "quote": quote, "source_id": source_id}
-    if withheld and not clarification.strip():
+    if cyber_conflict:
+        clarification = (
+            "The response gives conflicting cybersecurity risk assessment statuses. "
+            "Has the assessment been completed, is it in progress, or has it not started?"
+        ) + (f" {clarification.strip()}" if clarification.strip() else "")
+    elif withheld and not clarification.strip():
         clarification = "Please clarify the details that could not be tied to this response."
     return proposed, clarification.strip()
 
