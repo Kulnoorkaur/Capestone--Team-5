@@ -22,7 +22,7 @@ def _review_impact(field_id, draft, fields, answers):
 
 
 def _submit(adapter, conversation, turn):
-    conversation.update(pending={}, retry=None, notice="")
+    conversation.update(pending={}, drafts={}, retry=None, notice="")
     try:
         pending, notice = extract_d25_candidates(
             turn["message"], source_id=turn["source"], target_field=turn["target"], adapter=adapter,
@@ -50,6 +50,15 @@ def _reconcile(adapter, conversation, *, excluded=()):
             prospective[field_id] = candidate["value"]
             kept[field_id] = candidate
     conversation["pending"] = kept
+    drafts = conversation.setdefault("drafts", {})
+    for identity in drafts.keys() - {(candidate["source_id"], field_id) for field_id, candidate in kept.items()}:
+        del drafts[identity]
+
+
+def _superseded_fields(field_id, fields, *, parent_value_changed):
+    if not parent_value_changed:
+        return (field_id,)
+    return (field_id, *(child.field_id for child in fields.values() if child.parent == field_id))
 
 
 def _render_conversation(adapter, selected, fields, answers, revision):
@@ -78,10 +87,12 @@ def _render_conversation(adapter, selected, fields, answers, revision):
         st.rerun()
 
     pending = conversation["pending"]
+    drafts = conversation.setdefault("drafts", {})
     for field_id, candidate in pending.items():
         field = fields.get(field_id)
         if field is None or (field.parent in pending):
             continue
+        identity = (candidate["source_id"], field_id)
         key = f"d25-proposal-{navigation}-{revision}-{candidate['source_id']}-{field_id}"
         with st.expander(f"Proposed answer · {field.label}", expanded=True):
             st.write("Proposed value", candidate["value"])
@@ -90,8 +101,12 @@ def _render_conversation(adapter, selected, fields, answers, revision):
             if field_id in answers:
                 st.warning("This proposal differs from your confirmed answer. Confirm explicitly to replace it.")
                 st.write("Confirmed answer", answers[field_id])
-            draft = _answer_widget(field, candidate["value"], key)
+            draft = _answer_widget(field, drafts.get(identity, candidate["value"]), key)
             edited = draft != candidate["value"]
+            if edited:
+                drafts[identity] = draft
+            else:
+                drafts.pop(identity, None)
             if edited:
                 st.caption("User correction. The manufacturer quote supports the original proposal.")
             _review_impact(field_id, draft, fields, answers)
@@ -106,7 +121,9 @@ def _render_conversation(adapter, selected, fields, answers, revision):
                     candidate_turn.setdefault("decisions", {})[field_id] = (
                         "User correction confirmed" if edited else "Proposal confirmed"
                     )
-                    _reconcile(adapter, conversation, excluded=(field_id,))
+                    _reconcile(adapter, conversation, excluded=_superseded_fields(
+                        field_id, adapter.field_definitions(), parent_value_changed=edited,
+                    ))
                     conversation["retry"] = None
                     state.d25_revision = revision + 1
                     st.rerun()
@@ -171,7 +188,9 @@ def render_d25_chat(*, tools):
         else:
             if "d25_conversation" in state:
                 conversation = state.d25_conversation
-                _reconcile(adapter, conversation, excluded=(selected,))
+                _reconcile(adapter, conversation, excluded=_superseded_fields(
+                    selected, adapter.field_definitions(), parent_value_changed=draft != answers.get(selected),
+                ))
                 conversation["retry"] = None
             state.d25_revision = revision + 1
             st.rerun()
@@ -184,3 +203,10 @@ def render_d25_chat(*, tools):
             st.dataframe(findings, hide_index=True)
         else:
             st.caption("No findings from the shared D2.5 completeness validator.")
+    st.markdown(
+        "**Continue to D2.6**\n\n"
+        "Review and confirm your applicable answers, then download **Profile v3 (D2.1–D2.5)** "
+        "from the sidebar. Open the **D2.6 Preliminary Regulatory Readiness Assessment** app, "
+        "upload the downloaded profile, and review the imported information before generating "
+        "the preliminary assessment."
+    )

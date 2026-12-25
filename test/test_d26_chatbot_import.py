@@ -38,6 +38,10 @@ class D26ChatBuddyImportTests(unittest.TestCase):
     def button(self, label):
         return next(button for button in self.app.button if button.label == label)
 
+    def acknowledgment(self):
+        return next(widget for widget in self.app.checkbox
+                    if (widget.key or "").startswith("d26-retained-inputs-ack-"))
+
     def click(self, label):
         self.button(label).click().run()
         self.assert_no_app_errors()
@@ -131,7 +135,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.click("Use this profile")
         self.assert_results_cleared()
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         imported = self.evaluate()
         self.assertEqual(imported["product"], product)
         self.assertEqual(imported["ai_function"], ai_function)
@@ -143,7 +147,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.assertTrue(self.app.get("download_button"))
         self.click("Use this profile")
         self.assert_results_cleared()
-        self.assertFalse(self.app.checkbox(key="d26-retained-inputs-ack").value)
+        self.assertFalse(self.acknowledgment().value)
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
 
         self.click("Use manual answers")
@@ -195,7 +199,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.click("Use this profile")
         self.assert_results_cleared()
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         imported = self.evaluate()
         self.assertEqual(imported.keys(), manual.keys())
         self.assertEqual(imported["schema_version"], "D2.6-V1")
@@ -235,21 +239,21 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.click("Use manual D2.3 records")
         self.assert_results_cleared()
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         self.assertEqual(self.evaluate(), {**imported, "algorithms": manual["algorithms"]})
         self.click("Use imported D2.3 records")
         self.assert_results_cleared()
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
         self.upload({**combined, "algorithms": [second]})
         self.click("Use this profile")
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         self.assertEqual(self.evaluate()["algorithms"], [partial])
         self.upload({"PIP-001": "Legacy product"})
         self.click("Use this profile")
         self.assert_results_cleared()
         self.assertNotIn("Use imported D2.3 records", [button.label for button in self.app.button])
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         self.assertEqual(self.evaluate()["algorithms"], manual["algorithms"])
 
     def test_version_two_import_projects_native_d24_and_preserves_source_isolation(self):
@@ -297,7 +301,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.click("Use this profile")
         self.assert_results_cleared()
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         imported = self.evaluate()
         imported_results = copy.deepcopy(self.app.session_state["d26-results"])
         self.assertEqual(imported.keys(), manual.keys())
@@ -351,14 +355,14 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.assert_results_cleared()
         self.assertTrue(self.app.session_state["d26-use-chatbot-dataset_evidence"])
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         self.assertEqual(self.evaluate(), {**imported, "algorithms": manual["algorithms"]})
 
         self.click("Use manual D2.4 records")
         self.assert_results_cleared()
         self.assertFalse(self.app.session_state["d26-use-chatbot-algorithms"])
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         self.assertEqual(self.evaluate(), {
             **imported, "algorithms": manual["algorithms"], "dataset_evidence": manual["dataset_evidence"],
         })
@@ -366,7 +370,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.assert_results_cleared()
         self.assertFalse(self.app.session_state["d26-use-chatbot-dataset_evidence"])
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         manual_d24 = self.evaluate()
         self.assertEqual(manual_d24, {**imported, "dataset_evidence": manual["dataset_evidence"]})
         self.assertEqual(self.app.text_input(key="document-0-id").value, "Manual evidence draft")
@@ -378,7 +382,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.assert_results_cleared()
         self.assertFalse(any("D2.4 records" in button.label for button in self.app.button))
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         self.assertEqual(self.evaluate()["dataset_evidence"], manual["dataset_evidence"])
 
     def test_repeatable_node_inputs_are_exact_and_record_scoped(self):
@@ -406,7 +410,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
             current["dataset_evidence"] = export["dataset_evidence"]
             self.upload(current)
             self.click("Use this profile")
-            self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+            self.acknowledgment().check().run()
             self.evaluate()
             result = self.app.session_state["d26-results"]
             return {issue["issue_id"]: issue for issue in result["issue_log"]}
@@ -462,7 +466,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.click("Use this profile")
         self.assert_results_cleared()
         self.assertTrue(any("Assessment is outdated" in w.value for w in self.app.warning))
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         self.assertEqual(self.evaluate()["product"]["PIP-001"], "Fictional RetinaGuard AI, v1")
         self.assertFalse(any("Assessment is outdated" in w.value for w in self.app.warning))
 
@@ -491,7 +495,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.click("Use this profile")
         self.assert_results_cleared()
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         imported = self.evaluate()
         self.assertEqual(imported["risk_documentation"], expected)
         self.assertEqual(imported.keys(), manual.keys())
@@ -510,22 +514,22 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.assertEqual(self.app.session_state["d26-profile"], imported)
         self.click("Use manual D2.5 answers")
         self.assert_results_cleared()
-        self.assertFalse(self.app.checkbox(key="d26-retained-inputs-ack").value)
+        self.assertFalse(self.acknowledgment().value)
         self.assertTrue(self.app.session_state["d26-use-chatbot-dataset_evidence"])
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         self.assertEqual(self.evaluate()["risk_documentation"]["RCD-002"], "Updated manual draft")
         next(w for w in self.app.text_area if w.label == hazards).set_value("Active manual edit").run()
         self.assertTrue(any("Assessment is outdated" in item.value for item in self.app.warning))
         self.assertFalse(self.app.get("download_button"))
         self.click("Use imported D2.5 answers")
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         self.assertEqual(self.evaluate(), imported)
 
         self.click("Use manual answers")
         self.assert_results_cleared()
         self.assertTrue(self.button("Evaluate integrated profile").disabled)
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         mixed = self.evaluate()
         self.assertEqual(mixed["product"], manual["product"])
         self.assertEqual(mixed["risk_documentation"], expected)
@@ -538,7 +542,7 @@ class D26ChatBuddyImportTests(unittest.TestCase):
         self.upload(empty)
         self.assertTrue(any("section is empty" in item.value for item in self.app.info))
         self.click("Use this profile")
-        self.app.checkbox(key="d26-retained-inputs-ack").check().run()
+        self.acknowledgment().check().run()
         current = self.evaluate()
         self.assertEqual(current["risk_documentation"], {})
         cases = (
@@ -568,3 +572,32 @@ class D26ChatBuddyImportTests(unittest.TestCase):
                 self.assertNotIn("risk_documentation", self.app.session_state["d26-chatbot-profile"])
                 self.assertFalse(any("D2.5 answers" in button.label for button in self.app.button))
                 self.assertTrue(self.button("Evaluate integrated profile").disabled)
+
+    def test_mixed_profile_identity_and_version_edits_require_new_acknowledgment(self):
+        bridge = QuestionnaireBridge()
+        bridge.save_answer("PIP-001", "Fictional RetinaGuard AI, Version 1")
+        risk = D25AnswerAdapter()
+        risk.save_answer("CYB-001", "Unknown")
+        self.upload(dump_combined_profile(bridge, dataset_evidence=D24AnswerAdapter(), risk_documentation=risk))
+        self.click("Use this profile")
+        self.acknowledgment().check().run()
+        accepted_key = self.acknowledgment().key
+        self.click("Use manual answers")
+        self.assertNotEqual(self.acknowledgment().key, accepted_key)
+        self.assertFalse(self.acknowledgment().value)
+        self.app.text_input(key="PIP-001").set_value("Fictional RetinaGuard AI, Version 1").run()
+        self.acknowledgment().check().run()
+        self.evaluate()
+
+        for identity in ("Fictional RetinaGuard AI, Version 2", "Fictional other product, Version 2"):
+            with self.subTest(identity=identity):
+                old_key = self.acknowledgment().key
+                self.app.text_input(key="PIP-001").set_value(identity).run()
+                self.assertNotEqual(old_key, self.acknowledgment().key)
+                self.assertFalse(self.acknowledgment().value)
+                self.assertTrue(self.button("Evaluate integrated profile").disabled)
+                self.assertFalse(self.app.get("download_button"))
+                self.acknowledgment().check().run()
+                evaluated = self.evaluate()
+                self.assertEqual(evaluated["product"]["PIP-001"], identity)
+                self.assertEqual(evaluated["risk_documentation"], risk.get_answers())

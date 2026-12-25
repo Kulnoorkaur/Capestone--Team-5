@@ -551,8 +551,20 @@ def render_algorithm_answers():
 def clear_assessment():
     if "d26-results" in st.session_state:
         st.session_state["d26-source-changed"] = True
-    for key in ("d26-profile", "d26-results", "d26-retained-inputs-ack"):
+    for key in ("d26-profile", "d26-results", "d26-ack-context"):
         st.session_state.pop(key, None)
+
+
+def render_product_acknowledgment(context):
+    state = st.session_state
+    if state.get("d26-ack-context") != context:
+        state["d26-ack-context"] = context
+        state["d26-ack-revision"] = state.get("d26-ack-revision", 0) + 1
+    # A fresh widget identity prevents the browser from retaining the old check.
+    return st.checkbox(
+        "I confirm the retained inputs describe the same product and version as the imported profile.",
+        key=f"d26-retained-inputs-ack-{state['d26-ack-revision']}",
+    )
 
 
 def select_answer_source(use_import):
@@ -802,6 +814,8 @@ with pages[6]:
     st.header("D2.6 — Four framework-specific decision trees")
     st.write("Run only after answering the relevant fields. Unknown/contradictory inputs "
              "are routed to manual regulatory review; no automatic legal classification is issued.")
+    evaluation_product = imported_profile["product"] if imported_profile is not None else product
+    evaluation_ai_function = imported_profile["ai_function"] if imported_profile is not None else ai_function
     can_evaluate = True
     if imported_profile is not None or use_imported_risk:
         retained = retained_inputs(
@@ -810,16 +824,18 @@ with pages[6]:
         )
         identity = accepted["product"].get("PIP-001", "Not provided")
         st.text(f"Imported product and version: {identity}")
+        if imported_profile is None:
+            st.text(f"Active manual product and version: {evaluation_product.get('PIP-001') or 'Not provided'}")
         st.warning(
             f"Retained inputs from this session: {retained}. "
             "Check that they apply to the imported product and version before evaluating."
         )
-        can_evaluate = st.checkbox(
-            "I confirm the retained inputs describe the same product and version as the imported profile.",
-            key="d26-retained-inputs-ack",
-        )
-    evaluation_product = imported_profile["product"] if imported_profile is not None else product
-    evaluation_ai_function = imported_profile["ai_function"] if imported_profile is not None else ai_function
+        # Accepting a profile or changing sources clears this context even if
+        # the new profile has the same identity or identical answers.
+        can_evaluate = render_product_acknowledgment((
+            evaluation_product.get("PIP-001"), identity, imported_profile is not None,
+            use_imported_algorithms, use_imported_datasets, use_imported_risk,
+        ))
     profile = {"schema_version": "D2.6-V1", "product": evaluation_product,
                "ai_function": evaluation_ai_function, "algorithms": algorithms,
                "dataset_evidence": datasets, "risk_documentation": risk,

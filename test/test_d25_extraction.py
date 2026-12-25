@@ -1,6 +1,8 @@
+import json
 import unittest
 from unittest.mock import patch
 
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from app.chatbot import chat_llm
@@ -173,6 +175,62 @@ class D25ReviewTests(unittest.TestCase):
     def click(self, label):
         next(button for button in self.app.button if button.label == label).click().run()
         self.assertFalse(self.app.exception)
+
+    def conditional_draft(self):
+        state = self.app.session_state
+        state.d25_adapter.save_answer("CYB-002", ["Medical images", "Other"])
+        quote = "The other data are fictional image quality scores."
+        with patch.object(chat_llm, "_request_extraction", return_value={
+            "source_id": "1", "candidates": {"CYB-002-OTHER": proposal(quote)},
+        }):
+            self.submit(quote)
+        self.proposal_draft().set_value("Manufacturer-edited quality indices").run()
+        return quote
+
+    def proposal_draft(self):
+        return next(w for w in self.app.text_area if (w.key or "").startswith("d25-proposal-"))
+
+    def test_conditional_draft_survives_navigation_and_is_excluded_from_backup(self):
+        quote = self.conditional_draft()
+        previous_key = self.proposal_draft().key
+        self.click("Back to D2.4")
+        self.click("Continue with gaps")
+        self.click("Confirm continue with gaps")
+        self.assertNotEqual(self.proposal_draft().key, previous_key)
+        self.assertEqual(self.proposal_draft().value, "Manufacturer-edited quality indices")
+        self.assertTrue(any(quote in element.value for element in self.app.text))
+        self.assertTrue(any("User correction" in c.value for c in self.app.caption))
+        with patch.object(st, "download_button", wraps=st.download_button) as downloads:
+            self.app.run()
+        raw = next(call.kwargs["data"] for call in downloads.call_args_list
+                   if call.args[0] == "Download Profile v3 (D2.1–D2.5)")
+        self.assertEqual(json.loads(raw)["risk_documentation"], {"CYB-002": ["Medical images", "Other"]})
+        self.assertTrue(any("D2.6 Preliminary Regulatory Readiness Assessment" in w.value for w in self.app.markdown))
+        self.click("Confirm proposal")
+        state = self.app.session_state
+        self.assertEqual(state.d25_adapter.get_answers()["CYB-002-OTHER"], "Manufacturer-edited quality indices")
+        self.assertEqual(state.d25_conversation["drafts"], {})
+
+    def test_rejection_discards_edited_conditional_draft(self):
+        self.conditional_draft()
+        self.click("Reject proposal")
+        state = self.app.session_state
+        self.assertEqual(state.d25_conversation["drafts"], {})
+        self.assertEqual(state.d25_conversation["pending"], {})
+        self.assertNotIn("CYB-002-OTHER", state.d25_adapter.get_answers())
+
+    def test_manual_parent_edit_invalidates_pending_child_even_if_still_applicable(self):
+        self.conditional_draft()
+        state = self.app.session_state
+        revision = state.get("d25_revision", 0)
+        self.app.selectbox(key=f"d25-review-question-{revision}").select("CYB-002").run()
+        self.app.multiselect(key=f"d25-review-CYB-002-{revision}").set_value(["Other"]).run()
+        self.click("Confirm Risk Documentation answer")
+        self.assertEqual(state.d25_adapter.get_answers(), {"CYB-002": ["Other"]})
+        self.assertIn("CYB-002-OTHER", state.d25_adapter.active_fields())
+        self.assertEqual(state.d25_conversation["pending"], {})
+        self.assertEqual(state.d25_conversation["drafts"], {})
+        self.assertFalse(any(b.label == "Confirm proposal" for b in self.app.button))
 
     def test_parent_then_child_review_edit_conflict_and_reject(self):
         state = self.app.session_state

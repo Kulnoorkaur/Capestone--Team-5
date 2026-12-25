@@ -543,7 +543,7 @@ def reset_application():
 def invalidate_d25_proposals():
     conversation = st.session_state.get("d25_conversation")
     if conversation is not None:
-        conversation.update(pending={}, retry=None, notice="")
+        conversation.update(pending={}, drafts={}, retry=None, notice="")
 
 
 def apply_legacy_profile(candidate):
