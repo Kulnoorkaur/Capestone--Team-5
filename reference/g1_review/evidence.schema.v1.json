@@ -1,0 +1,422 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "origin": {
+      "enum": [
+        "manufacturer_assertion",
+        "supporting_document",
+        "regulatory_source"
+      ]
+    },
+    "manufacturer_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "product_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "product_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "software_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "profile_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^G(?:[1-9]|10)-C\\d{2}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "gate_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^G(?:[1-9]|10)-E\\d{2}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "submitted_on": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "format": "date"
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "statement",
+        "location"
+      ]
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "access": {
+          "enum": [
+            "uploaded",
+            "referenced"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "type",
+        "version",
+        "location",
+        "access"
+      ]
+    },
+    "regulatory_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "source_id",
+        "location"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "unreviewed",
+            "verified",
+            "conflicting",
+            "insufficient"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "format": "date"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unreviewed"
+              }
+            }
+          },
+          "then": {
+            "maxProperties": 1
+          },
+          "else": {
+            "required": [
+              "date",
+              "findings"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "identity"
+                ]
+              },
+              {
+                "required": [
+                  "role"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "criterion_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^G(?:[1-9]|10)-C\\d{2}$"
+          },
+          "reviewer_role": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "date": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "format": "date"
+          },
+          "finding": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "criterion_id",
+          "reviewer_role",
+          "date",
+          "finding"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "missing",
+              "conflicting"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "kind",
+          "description"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "reassessment_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "origin",
+    "manufacturer_record_id",
+    "product_id",
+    "product_version",
+    "software_version",
+    "profile_fields",
+    "criteria",
+    "gate_evidence_ids",
+    "submitted_on",
+    "review",
+    "criterion_assessments",
+    "issues",
+    "reassessment_requirements"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage-gate evidence record v1",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "const": "manufacturer_assertion"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "assertion"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "document"
+              ]
+            },
+            {
+              "required": [
+                "regulatory_source"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "const": "supporting_document"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "document"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "assertion"
+              ]
+            },
+            {
+              "required": [
+                "regulatory_source"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "const": "regulatory_source"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "regulatory_source"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "assertion"
+              ]
+            },
+            {
+              "required": [
+                "document"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

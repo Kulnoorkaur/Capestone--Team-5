@@ -1,0 +1,1826 @@
+{
+  "schema_version": 1,
+  "gate_id": "G1",
+  "approval_status": "draft_for_reviewer",
+  "source_document": {
+    "path": "reference/stage_gates/Gate 1 Product Definition and Intended UseConsolidated.docx",
+    "sha256": "3a69e4838693789ece6cf987480fbc590e2bbe93b2a872c6f16ec256bcbf8a68",
+    "version": "Working draft v0.1"
+  },
+  "candidate_requirement_ids": [
+    "AIA-APP-01",
+    "FDA-APP-01",
+    "FDA-APP-02",
+    "HC-CLS-01",
+    "HC-CLS-02",
+    "MDR-CLS-02",
+    "MDR-QUA-01"
+  ],
+  "source_mapping_status": "candidate_context_not_verified",
+  "evidence_definitions": {
+    "G1-E01": {
+      "document_type": "Product identification",
+      "minimum_support": "Product description/specification with name, version and principal functions",
+      "proposed_status": "Required"
+    },
+    "G1-E02": {
+      "document_type": "Intended-use statement",
+      "minimum_support": "Documented clinical or medical purpose",
+      "proposed_status": "Required"
+    },
+    "G1-E03": {
+      "document_type": "Intended users",
+      "minimum_support": "User groups and intended operators",
+      "proposed_status": "Required"
+    },
+    "G1-E04": {
+      "document_type": "Target patient population",
+      "minimum_support": "Population, clinical indications and relevant exclusions",
+      "proposed_status": "Required"
+    },
+    "G1-E05": {
+      "document_type": "Clinical setting",
+      "minimum_support": "Healthcare environment and context of use",
+      "proposed_status": "Required"
+    },
+    "G1-E06": {
+      "document_type": "Product functionality",
+      "minimum_support": "Imaging inputs, AI functions and intended outputs",
+      "proposed_status": "Required"
+    },
+    "G1-E07": {
+      "document_type": "Clinical workflow",
+      "minimum_support": "Diagram or written description of use and decision interactions",
+      "proposed_status": "Required"
+    },
+    "G1-E08": {
+      "document_type": "Supporting user information",
+      "minimum_support": "Available IFU, labeling or user-facing descriptions",
+      "proposed_status": "Conditional"
+    },
+    "G1-E09": {
+      "document_type": "Additional product documentation",
+      "minimum_support": "Technical/interface records needed to resolve ambiguity",
+      "proposed_status": "Conditional"
+    }
+  },
+  "manual_review_triggers": {
+    "G1-MR01": [
+      "Missing product identification",
+      "G1-C01",
+      "Clarify product/version"
+    ],
+    "G1-MR02": [
+      "Ambiguous intended purpose",
+      "G1-C02",
+      "Revise intended-use description"
+    ],
+    "G1-MR03": [
+      "Unclear intended users",
+      "G1-C03",
+      "Clarify user groups and roles"
+    ],
+    "G1-MR04": [
+      "Indeterminate patient population",
+      "G1-C04",
+      "Clarify population and limits"
+    ],
+    "G1-MR05": [
+      "Unclear clinical setting",
+      "G1-C05",
+      "Clarify healthcare context"
+    ],
+    "G1-MR06": [
+      "Unclear AI functionality",
+      "G1-C06",
+      "Describe imaging inputs, functions, outputs"
+    ],
+    "G1-MR07": [
+      "Ambiguous clinical workflow",
+      "G1-C07",
+      "Clarify user interaction and clinical action"
+    ],
+    "G1-MR08": [
+      "Conflicting product information",
+      "G1-C08",
+      "Reconcile conflicting records"
+    ],
+    "G1-MR09": [
+      "Insufficient documentation",
+      "G1-C09",
+      "Supply identifiable support"
+    ],
+    "G1-MR10": [
+      "Uncertain regulatory interpretation",
+      "Applicable",
+      "Verify source/mapping; expert review"
+    ],
+    "G1-MR11": [
+      "Unresolved conditional information",
+      "Applicable",
+      "Clarify conditional field"
+    ],
+    "G1-MR12": [
+      "Uncertain criterion applicability",
+      "Applicable",
+      "Review and document applicability"
+    ]
+  },
+  "remediation_actions": {
+    "G1-RA01": [
+      "G1-C01",
+      "Clarify identity/version",
+      "Updated specification"
+    ],
+    "G1-RA02": [
+      "G1-C02",
+      "Revise intended-use statement",
+      "Updated intended-use document"
+    ],
+    "G1-RA03": [
+      "G1-C03",
+      "Identify intended users",
+      "Updated user description"
+    ],
+    "G1-RA04": [
+      "G1-C04",
+      "Define patient population/limits",
+      "Updated indication/population description"
+    ],
+    "G1-RA05": [
+      "G1-C05",
+      "Clarify clinical setting",
+      "Updated setting/workflow description"
+    ],
+    "G1-RA06": [
+      "G1-C06",
+      "Clarify AI inputs/functions/outputs",
+      "Updated functional specification"
+    ],
+    "G1-RA07": [
+      "G1-C07",
+      "Document workflow and oversight",
+      "Updated diagram or written workflow"
+    ],
+    "G1-RA08": [
+      "G1-C08",
+      "Reconcile inconsistencies",
+      "Corrected profile and documents"
+    ],
+    "G1-RA09": [
+      "G1-C09",
+      "Provide missing support",
+      "Updated evidence records"
+    ]
+  },
+  "output_definitions": {
+    "G1-O01": [
+      "Gate identification"
+    ],
+    "G1-O02": [
+      "Product identification/version"
+    ],
+    "G1-O03": [
+      "Assessment metadata"
+    ],
+    "G1-O04": [
+      "Profile reference"
+    ],
+    "G1-O05": [
+      "Criterion results"
+    ],
+    "G1-O06": [
+      "Regulatory source/requirement traceability"
+    ],
+    "G1-O07": [
+      "Evidence references/status"
+    ],
+    "G1-O08": [
+      "Manual-review triggers"
+    ],
+    "G1-O09": [
+      "Confirmed deficiencies"
+    ],
+    "G1-O10": [
+      "Remediation actions/status"
+    ],
+    "G1-O11": [
+      "Overall gate outcome"
+    ],
+    "G1-O12": [
+      "Progression status"
+    ],
+    "G1-O13": [
+      "Review/approval record"
+    ],
+    "G1-O14": [
+      "Reassessment history"
+    ]
+  },
+  "dependencies": [
+    {
+      "from": "G1",
+      "to": "G2",
+      "kind": "progression",
+      "basis": "G1 §8.2 and G2 §1: G1 Go is the specified prerequisite.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G1",
+      "to": "G3",
+      "kind": "supporting",
+      "basis": "G3 §12 evidence handoff from G1.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G1",
+      "to": "G4",
+      "kind": "supporting",
+      "basis": "G4 §12 evidence handoff from G1.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G1",
+      "to": "G5",
+      "kind": "supporting",
+      "basis": "G5 §12 evidence handoff from G1.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G1",
+      "to": "G6",
+      "kind": "supporting",
+      "basis": "G6 §12 evidence handoff from G1.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G1",
+      "to": "G7",
+      "kind": "supporting",
+      "basis": "G7 §12 evidence handoff from G1.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G1",
+      "to": "G8",
+      "kind": "supporting",
+      "basis": "G8 §12 evidence handoff from G1.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G1",
+      "to": "G9",
+      "kind": "supporting",
+      "basis": "G9 §12 evidence handoff from G1.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G1",
+      "to": "G10",
+      "kind": "supporting",
+      "basis": "G10 §12 evidence handoff from G1.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G6",
+      "to": "G1",
+      "kind": "reassessment",
+      "basis": "G6 §12 sends claim changes to G1.",
+      "approval_status": "proposed"
+    },
+    {
+      "from": "G8",
+      "to": "G1",
+      "kind": "reassessment",
+      "basis": "G8 §12 revisits G1 when product claims change.",
+      "approval_status": "proposed"
+    }
+  ],
+  "unresolved_owner_decisions": [
+    "Approve the exact mandatory path sets and criterion-specific evidence sufficiency.",
+    "Decide whether to include AIF-001 as an additional direct input for G1-C06.",
+    "Reconcile broad G1-C07 references and the AIF-015/AIF-016 coverage in named input lists.",
+    "Approve when IFU and interface records are required and who can approve exceptions.",
+    "Approve source binding, mixed-case precedence, and the G1 to G2 progression policy.",
+    "Confirm the G1 owner and approve the reviewer workflow.",
+    "Decide how MDR-CLS-02 should be shown as gate-wide context; its D2.6 node is not tagged G1.",
+    "Confirm canonical product/software version identities separately from the combined display text in PIP-001."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "G1-C01",
+      "label": "Product identification",
+      "original_inputs": "PIP-001–006",
+      "original_satisfied_when": "Product and version are identifiable.",
+      "input_paths": [
+        {
+          "path": "product.PIP-001",
+          "role": "candidate_base_input"
+        }
+      ],
+      "record_roles": [
+        "product_profile"
+      ],
+      "baseline_evidence_ids": [
+        "G1-E01"
+      ],
+      "review_evidence_ids": [
+        "G1-E01"
+      ],
+      "conditional_evidence_ids": [
+        "G1-E08",
+        "G1-E09"
+      ],
+      "version_linkage": "Compare the document edition and its product/software version with the selected assessment snapshot.",
+      "reviewer_confirmation": "Product and version are identifiable.",
+      "context_links": [],
+      "missing_information": "Keep the gap visible and request attributable, versioned support. Do not infer a finding.",
+      "contradiction_handling": "Retain competing evidence and refer the inconsistency to a reviewer.",
+      "manual_review_trigger_ids": [
+        "G1-MR01",
+        "G1-MR08",
+        "G1-MR10",
+        "G1-MR11",
+        "G1-MR12"
+      ],
+      "remediation_action_ids": [
+        "G1-RA01",
+        "G1-RA08"
+      ],
+      "unresolved_owner_decisions": [
+        "Approve the mandatory input subset and whether the candidate contextual links belong to this criterion.",
+        "Confirm adequacy and applicability of supporting documents before disposition."
+      ]
+    },
+    {
+      "criterion_id": "G1-C02",
+      "label": "Intended purpose",
+      "original_inputs": "Relevant PIP-001–006",
+      "original_satisfied_when": "Clinical purpose is explicit and sufficiently specific.",
+      "input_paths": [
+        {
+          "path": "product.PIP-002",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-003",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-004",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-005",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-006",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-006-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-006",
+            "operator": "equals_any",
+            "values": [
+              "Other"
+            ]
+          }
+        }
+      ],
+      "record_roles": [
+        "product_profile"
+      ],
+      "baseline_evidence_ids": [
+        "G1-E02"
+      ],
+      "review_evidence_ids": [
+        "G1-E02"
+      ],
+      "conditional_evidence_ids": [
+        "G1-E08",
+        "G1-E09"
+      ],
+      "version_linkage": "Compare the document edition and its product/software version with the selected assessment snapshot.",
+      "reviewer_confirmation": "Clinical purpose is explicit and sufficiently specific.",
+      "context_links": [
+        {
+          "framework": "Health Canada",
+          "node_id": "HC-D26-01",
+          "requirement_ids": [
+            "HC-CLS-01",
+            "HC-CLS-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "FDA",
+          "node_id": "FDA-D26-01",
+          "requirement_ids": [
+            "FDA-APP-01",
+            "FDA-APP-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "EU MDR",
+          "node_id": "MDR-D26-01",
+          "requirement_ids": [
+            "MDR-QUA-01"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "EU AI Act",
+          "node_id": "AIA-D26-01",
+          "requirement_ids": [
+            "AIA-APP-01"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        }
+      ],
+      "missing_information": "Keep the gap visible and request attributable, versioned support. Do not infer a finding.",
+      "contradiction_handling": "Retain competing evidence and refer the inconsistency to a reviewer.",
+      "manual_review_trigger_ids": [
+        "G1-MR02",
+        "G1-MR08",
+        "G1-MR10",
+        "G1-MR11",
+        "G1-MR12"
+      ],
+      "remediation_action_ids": [
+        "G1-RA02",
+        "G1-RA08"
+      ],
+      "unresolved_owner_decisions": [
+        "Approve the mandatory input subset and whether the candidate contextual links belong to this criterion.",
+        "Confirm adequacy and applicability of supporting documents before disposition."
+      ]
+    },
+    {
+      "criterion_id": "G1-C03",
+      "label": "Intended users",
+      "original_inputs": "PIP-007–010",
+      "original_satisfied_when": "User groups and roles are identified.",
+      "input_paths": [
+        {
+          "path": "product.PIP-007",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-007-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-007",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-008",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-009",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-010",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.TRAINING-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-009",
+            "operator": "equals_any",
+            "values": [
+              "Yes"
+            ]
+          }
+        }
+      ],
+      "record_roles": [
+        "product_profile"
+      ],
+      "baseline_evidence_ids": [
+        "G1-E03"
+      ],
+      "review_evidence_ids": [
+        "G1-E03"
+      ],
+      "conditional_evidence_ids": [
+        "G1-E08",
+        "G1-E09"
+      ],
+      "version_linkage": "Compare the document edition and its product/software version with the selected assessment snapshot.",
+      "reviewer_confirmation": "User groups and roles are identified.",
+      "context_links": [],
+      "missing_information": "Keep the gap visible and request attributable, versioned support. Do not infer a finding.",
+      "contradiction_handling": "Retain competing evidence and refer the inconsistency to a reviewer.",
+      "manual_review_trigger_ids": [
+        "G1-MR03",
+        "G1-MR08",
+        "G1-MR10",
+        "G1-MR11",
+        "G1-MR12"
+      ],
+      "remediation_action_ids": [
+        "G1-RA03",
+        "G1-RA08"
+      ],
+      "unresolved_owner_decisions": [
+        "Approve the mandatory input subset and whether the candidate contextual links belong to this criterion.",
+        "Confirm adequacy and applicability of supporting documents before disposition."
+      ]
+    },
+    {
+      "criterion_id": "G1-C04",
+      "label": "Patient population",
+      "original_inputs": "PIP-011–015",
+      "original_satisfied_when": "Population and relevant indications/limits are described.",
+      "input_paths": [
+        {
+          "path": "product.PIP-011",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-012",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-013",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-014",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-015",
+          "role": "candidate_base_input"
+        }
+      ],
+      "record_roles": [
+        "product_profile"
+      ],
+      "baseline_evidence_ids": [
+        "G1-E04"
+      ],
+      "review_evidence_ids": [
+        "G1-E04"
+      ],
+      "conditional_evidence_ids": [
+        "G1-E08",
+        "G1-E09"
+      ],
+      "version_linkage": "Compare the document edition and its product/software version with the selected assessment snapshot.",
+      "reviewer_confirmation": "Population and relevant indications/limits are described.",
+      "context_links": [],
+      "missing_information": "Keep the gap visible and request attributable, versioned support. Do not infer a finding.",
+      "contradiction_handling": "Retain competing evidence and refer the inconsistency to a reviewer.",
+      "manual_review_trigger_ids": [
+        "G1-MR04",
+        "G1-MR08",
+        "G1-MR10",
+        "G1-MR11",
+        "G1-MR12"
+      ],
+      "remediation_action_ids": [
+        "G1-RA04",
+        "G1-RA08"
+      ],
+      "unresolved_owner_decisions": [
+        "Approve the mandatory input subset and whether the candidate contextual links belong to this criterion.",
+        "Confirm adequacy and applicability of supporting documents before disposition."
+      ]
+    },
+    {
+      "criterion_id": "G1-C05",
+      "label": "Clinical setting",
+      "original_inputs": "Relevant PIP-007–010, 016–019",
+      "original_satisfied_when": "Healthcare context is identified.",
+      "input_paths": [
+        {
+          "path": "product.PIP-016",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-016-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-016",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-017",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-017-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-017",
+            "operator": "equals_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-018",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-019",
+          "role": "candidate_base_input"
+        }
+      ],
+      "record_roles": [
+        "product_profile"
+      ],
+      "baseline_evidence_ids": [
+        "G1-E05"
+      ],
+      "review_evidence_ids": [
+        "G1-E05"
+      ],
+      "conditional_evidence_ids": [
+        "G1-E08",
+        "G1-E09"
+      ],
+      "version_linkage": "Compare the document edition and its product/software version with the selected assessment snapshot.",
+      "reviewer_confirmation": "Healthcare context is identified.",
+      "context_links": [],
+      "missing_information": "Keep the gap visible and request attributable, versioned support. Do not infer a finding.",
+      "contradiction_handling": "Retain competing evidence and refer the inconsistency to a reviewer.",
+      "manual_review_trigger_ids": [
+        "G1-MR05",
+        "G1-MR08",
+        "G1-MR10",
+        "G1-MR11",
+        "G1-MR12"
+      ],
+      "remediation_action_ids": [
+        "G1-RA05",
+        "G1-RA08"
+      ],
+      "unresolved_owner_decisions": [
+        "Approve the mandatory input subset and whether the candidate contextual links belong to this criterion.",
+        "Confirm adequacy and applicability of supporting documents before disposition."
+      ]
+    },
+    {
+      "criterion_id": "G1-C06",
+      "label": "AI functionality",
+      "original_inputs": "Relevant PIP-020–024; AIF-004/006/008",
+      "original_satisfied_when": "Inputs, principal functions and outputs are described.",
+      "input_paths": [
+        {
+          "path": "ai_function.AIF-003",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-003-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-003",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-004",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-005",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-005-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-005",
+            "operator": "equals_any",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-006",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-006-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-006",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-007",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-007-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-007",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-008",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-020",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-021",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-022",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-022-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-022",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-023",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-024",
+          "role": "candidate_base_input"
+        }
+      ],
+      "record_roles": [
+        "product_profile",
+        "ai_function_profile"
+      ],
+      "baseline_evidence_ids": [
+        "G1-E06"
+      ],
+      "review_evidence_ids": [
+        "G1-E06"
+      ],
+      "conditional_evidence_ids": [
+        "G1-E08",
+        "G1-E09"
+      ],
+      "version_linkage": "Compare the document edition and its product/software version with the selected assessment snapshot.",
+      "reviewer_confirmation": "Inputs, principal functions and outputs are described.",
+      "context_links": [
+        {
+          "framework": "Health Canada",
+          "node_id": "HC-D26-01",
+          "requirement_ids": [
+            "HC-CLS-01",
+            "HC-CLS-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "FDA",
+          "node_id": "FDA-D26-01",
+          "requirement_ids": [
+            "FDA-APP-01",
+            "FDA-APP-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "EU MDR",
+          "node_id": "MDR-D26-01",
+          "requirement_ids": [
+            "MDR-QUA-01"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "EU AI Act",
+          "node_id": "AIA-D26-01",
+          "requirement_ids": [
+            "AIA-APP-01"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        }
+      ],
+      "missing_information": "Keep the gap visible and request attributable, versioned support. Do not infer a finding.",
+      "contradiction_handling": "Retain competing evidence and refer the inconsistency to a reviewer.",
+      "manual_review_trigger_ids": [
+        "G1-MR06",
+        "G1-MR08",
+        "G1-MR10",
+        "G1-MR11",
+        "G1-MR12"
+      ],
+      "remediation_action_ids": [
+        "G1-RA06",
+        "G1-RA08"
+      ],
+      "unresolved_owner_decisions": [
+        "Approve the mandatory input subset and whether the candidate contextual links belong to this criterion.",
+        "Confirm adequacy and applicability of supporting documents before disposition."
+      ]
+    },
+    {
+      "criterion_id": "G1-C07",
+      "label": "Clinical workflow",
+      "original_inputs": "Relevant PIP; AIF-012/015/016",
+      "original_satisfied_when": "AI/user interaction and clinical role are described.",
+      "input_paths": [
+        {
+          "path": "ai_function.AIF-012",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-012-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-012",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-014",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-014-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-014",
+            "operator": "equals_any",
+            "values": [
+              "Yes",
+              "Sometimes"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-015",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-016",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-016-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-016",
+            "operator": "equals_any",
+            "values": [
+              "Always",
+              "Sometimes",
+              "Never"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-017",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "ai_function.AIF-017-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-017",
+            "operator": "equals_any",
+            "values": [
+              "Yes",
+              "Partly",
+              "No"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-016",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-016-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-016",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-017",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-017-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-017",
+            "operator": "equals_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-018",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-019",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-020",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-021",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-022",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-022-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-022",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-023",
+          "role": "candidate_base_input"
+        },
+        {
+          "path": "product.PIP-024",
+          "role": "candidate_base_input"
+        }
+      ],
+      "record_roles": [
+        "product_profile",
+        "ai_function_profile"
+      ],
+      "baseline_evidence_ids": [
+        "G1-E07"
+      ],
+      "review_evidence_ids": [
+        "G1-E07"
+      ],
+      "conditional_evidence_ids": [
+        "G1-E08",
+        "G1-E09"
+      ],
+      "version_linkage": "Compare the document edition and its product/software version with the selected assessment snapshot.",
+      "reviewer_confirmation": "AI/user interaction and clinical role are described.",
+      "context_links": [
+        {
+          "framework": "Health Canada",
+          "node_id": "HC-D26-01",
+          "requirement_ids": [
+            "HC-CLS-01",
+            "HC-CLS-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "FDA",
+          "node_id": "FDA-D26-01",
+          "requirement_ids": [
+            "FDA-APP-01",
+            "FDA-APP-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "EU MDR",
+          "node_id": "MDR-D26-01",
+          "requirement_ids": [
+            "MDR-QUA-01"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        }
+      ],
+      "missing_information": "Keep the gap visible and request attributable, versioned support. Do not infer a finding.",
+      "contradiction_handling": "Retain competing evidence and refer the inconsistency to a reviewer.",
+      "manual_review_trigger_ids": [
+        "G1-MR07",
+        "G1-MR08",
+        "G1-MR10",
+        "G1-MR11",
+        "G1-MR12"
+      ],
+      "remediation_action_ids": [
+        "G1-RA07",
+        "G1-RA08"
+      ],
+      "unresolved_owner_decisions": [
+        "Approve the mandatory input subset and whether the candidate contextual links belong to this criterion.",
+        "Confirm adequacy and applicability of supporting documents before disposition."
+      ]
+    },
+    {
+      "criterion_id": "G1-C08",
+      "label": "Information consistency",
+      "original_inputs": "Applicable PIP/AIF",
+      "original_satisfied_when": "No unresolved material contradictions remain.",
+      "input_paths": [
+        {
+          "path": "ai_function.AIF-003",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-003-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-003",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-004",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-005",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-005-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-005",
+            "operator": "equals_any",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-006",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-006-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-006",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-007",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-007-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-007",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-008",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-012",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-012-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-012",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-014",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-014-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-014",
+            "operator": "equals_any",
+            "values": [
+              "Yes",
+              "Sometimes"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-015",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-016",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-016-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-016",
+            "operator": "equals_any",
+            "values": [
+              "Always",
+              "Sometimes",
+              "Never"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-017",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-017-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-017",
+            "operator": "equals_any",
+            "values": [
+              "Yes",
+              "Partly",
+              "No"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-001",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-002",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-003",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-004",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-005",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-006",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-006-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-006",
+            "operator": "equals_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-007",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-007-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-007",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-008",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-009",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-010",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-011",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-012",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-013",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-014",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-015",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-016",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-016-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-016",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-017",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-017-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-017",
+            "operator": "equals_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-018",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-019",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-020",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-021",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-022",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-022-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-022",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-023",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-024",
+          "role": "review_context"
+        },
+        {
+          "path": "product.TRAINING-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-009",
+            "operator": "equals_any",
+            "values": [
+              "Yes"
+            ]
+          }
+        }
+      ],
+      "record_roles": [
+        "product_profile",
+        "ai_function_profile"
+      ],
+      "baseline_evidence_ids": [],
+      "review_evidence_ids": [
+        "G1-E01",
+        "G1-E02",
+        "G1-E03",
+        "G1-E04",
+        "G1-E05",
+        "G1-E06",
+        "G1-E07",
+        "G1-E08",
+        "G1-E09"
+      ],
+      "conditional_evidence_ids": [
+        "G1-E08",
+        "G1-E09"
+      ],
+      "version_linkage": "Compare the document edition and its product/software version with the selected assessment snapshot.",
+      "reviewer_confirmation": "No unresolved material contradictions remain.",
+      "context_links": [
+        {
+          "framework": "Health Canada",
+          "node_id": "HC-D26-01",
+          "requirement_ids": [
+            "HC-CLS-01",
+            "HC-CLS-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "FDA",
+          "node_id": "FDA-D26-01",
+          "requirement_ids": [
+            "FDA-APP-01",
+            "FDA-APP-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "EU MDR",
+          "node_id": "MDR-D26-01",
+          "requirement_ids": [
+            "MDR-QUA-01"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "EU AI Act",
+          "node_id": "AIA-D26-01",
+          "requirement_ids": [
+            "AIA-APP-01"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        }
+      ],
+      "missing_information": "Keep the gap visible and request attributable, versioned support. Do not infer a finding.",
+      "contradiction_handling": "Retain competing evidence and refer the inconsistency to a reviewer.",
+      "manual_review_trigger_ids": [
+        "G1-MR08",
+        "G1-MR10",
+        "G1-MR11",
+        "G1-MR12"
+      ],
+      "remediation_action_ids": [
+        "G1-RA08"
+      ],
+      "unresolved_owner_decisions": [
+        "Approve the mandatory input subset and whether the candidate contextual links belong to this criterion.",
+        "Confirm adequacy and applicability of supporting documents before disposition."
+      ]
+    },
+    {
+      "criterion_id": "G1-C09",
+      "label": "Supporting documentation",
+      "original_inputs": "Applicable PIP/AIF",
+      "original_satisfied_when": "Required information is adequately documented.",
+      "input_paths": [
+        {
+          "path": "ai_function.AIF-003",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-003-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-003",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-004",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-005",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-005-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-005",
+            "operator": "equals_any",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-006",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-006-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-006",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-007",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-007-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-007",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-008",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-012",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-012-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-012",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-014",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-014-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-014",
+            "operator": "equals_any",
+            "values": [
+              "Yes",
+              "Sometimes"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-015",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-016",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-016-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-016",
+            "operator": "equals_any",
+            "values": [
+              "Always",
+              "Sometimes",
+              "Never"
+            ]
+          }
+        },
+        {
+          "path": "ai_function.AIF-017",
+          "role": "review_context"
+        },
+        {
+          "path": "ai_function.AIF-017-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "AIF-017",
+            "operator": "equals_any",
+            "values": [
+              "Yes",
+              "Partly",
+              "No"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-001",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-002",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-003",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-004",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-005",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-006",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-006-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-006",
+            "operator": "equals_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-007",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-007-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-007",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-008",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-009",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-010",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-011",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-012",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-013",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-014",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-015",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-016",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-016-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-016",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-017",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-017-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-017",
+            "operator": "equals_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-018",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-019",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-020",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-021",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-022",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-022-OTHER",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-022",
+            "operator": "contains_any",
+            "values": [
+              "Other"
+            ]
+          }
+        },
+        {
+          "path": "product.PIP-023",
+          "role": "review_context"
+        },
+        {
+          "path": "product.PIP-024",
+          "role": "review_context"
+        },
+        {
+          "path": "product.TRAINING-DETAILS",
+          "role": "conditional_when_active",
+          "activation": {
+            "parent": "PIP-009",
+            "operator": "equals_any",
+            "values": [
+              "Yes"
+            ]
+          }
+        }
+      ],
+      "record_roles": [
+        "product_profile",
+        "ai_function_profile"
+      ],
+      "baseline_evidence_ids": [],
+      "review_evidence_ids": [
+        "G1-E01",
+        "G1-E02",
+        "G1-E03",
+        "G1-E04",
+        "G1-E05",
+        "G1-E06",
+        "G1-E07",
+        "G1-E08",
+        "G1-E09"
+      ],
+      "conditional_evidence_ids": [
+        "G1-E08",
+        "G1-E09"
+      ],
+      "version_linkage": "Compare the document edition and its product/software version with the selected assessment snapshot.",
+      "reviewer_confirmation": "Required information is adequately documented.",
+      "context_links": [
+        {
+          "framework": "Health Canada",
+          "node_id": "HC-D26-01",
+          "requirement_ids": [
+            "HC-CLS-01",
+            "HC-CLS-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "FDA",
+          "node_id": "FDA-D26-01",
+          "requirement_ids": [
+            "FDA-APP-01",
+            "FDA-APP-02"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "EU MDR",
+          "node_id": "MDR-D26-01",
+          "requirement_ids": [
+            "MDR-QUA-01"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        },
+        {
+          "framework": "EU AI Act",
+          "node_id": "AIA-D26-01",
+          "requirement_ids": [
+            "AIA-APP-01"
+          ],
+          "reason": "G1-linked D2.6 node with overlapping candidate input fields."
+        }
+      ],
+      "missing_information": "Keep the gap visible and request attributable, versioned support. Do not infer a finding.",
+      "contradiction_handling": "Retain competing evidence and refer the inconsistency to a reviewer.",
+      "manual_review_trigger_ids": [
+        "G1-MR09",
+        "G1-MR08",
+        "G1-MR10",
+        "G1-MR11",
+        "G1-MR12"
+      ],
+      "remediation_action_ids": [
+        "G1-RA09"
+      ],
+      "unresolved_owner_decisions": [
+        "Approve the mandatory input subset and whether the candidate contextual links belong to this criterion.",
+        "Confirm adequacy and applicability of supporting documents before disposition."
+      ]
+    }
+  ]
+}
