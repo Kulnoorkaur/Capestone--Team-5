@@ -27,6 +27,8 @@ if str(ROOT) not in sys.path:
 
 from app.chatbot.profile_io import ProfileImportError, load_combined_profile, load_confirmed_profile
 from app.chatbot.questionnaire_bridge import QUESTIONNAIRE_FIELDS
+from app.deliverable_2.integration.source_metadata import source_metadata_by_framework
+from reference.catalog.source_catalog import load_source_catalog
 from app.deliverable_2.questionnaires.product_profile import render_product_profile, FIELD_LABELS as PIP_LABELS
 from app.deliverable_2.questionnaires.ai_function import render_ai_function, FIELD_LABELS as AIF_LABELS
 from app.deliverable_2.questionnaires.Dataset_and_evidence import render_dataset_evidence
@@ -742,6 +744,62 @@ st.set_page_config(page_title="Team 5 | Integrated Imaging-AI Profile", layout="
 st.caption("ENGG 501 · TEAM 5 · DELIVERABLE 2.6 · INTEGRATION LEAD: CHANDRIMA")
 st.title("Imaging-AI Product Profile V1 — Integrated")
 st.info(DISCLAIMER)
+def render_source_metadata(records):
+    st.caption("Recorded research metadata. Editions and source attribution require verification.")
+    requirements = []
+    sources = []
+    for requirement_id, record in records.items():
+        row = {"Requirement": requirement_id, "Mapping": record["mapping_status"]}
+        if record["availability"] != "recorded":
+            row["Metadata status"] = {
+                "requirement_not_found": "Requirement Record Unavailable",
+                "framework_mismatch": "Requirement Framework Mismatch",
+            }[record["availability"]]
+            requirements.append(row)
+            continue
+        row.update({
+            "Review": record["review_label"],
+            "Requirement-Level Pinpoint — Source Attribution Not Verified": record["requirement_level_pinpoint"],
+            "Pinpoint status": record["pinpoint_status"].replace("_", " "),
+            "Recorded effective / transition date": record["effective_or_transition_date"],
+            "Date status": record["effective_date_status"].replace("_", " "),
+            "Source link status": record["source_link_status"].replace("_", " "),
+            "Issue references": ", ".join(
+                f"{issue['issue_id']}: {issue['recorded_status'] or 'Status Not Recorded'}"
+                if issue["status"] == "resolved"
+                else f"{issue['issue_id']}: Referenced Issue Record Unavailable"
+                for issue in record["unresolved_questions"]
+            ),
+        })
+        requirements.append(row)
+        for source in record["sources"]:
+            entry = {
+                "Requirement": requirement_id,
+                "Source": source["source_id"],
+                "Link status": source["link_status"].replace("_", " "),
+            }
+            if "title" in source:
+                entry.update({
+                    "Framework": source["framework"],
+                    "Title": source["title"],
+                    "Authority": source["authority"],
+                    "Recorded source type": source["source_type"],
+                    "Recorded edition": source["edition"],
+                    "Edition review": "Edition Not Verified",
+                    "Edition status": source["edition_status"].replace("_", " "),
+                    "Recorded URL": source["official_url"] if source["url_status"] == "recorded_unverified"
+                    else "No Source URL Recorded" if source["url_status"] == "missing"
+                    else source["official_url"],
+                    "URL status": source["url_status"].replace("_", " "),
+                    "Recorded access date": source["date_accessed"],
+                    "Missing metadata": ", ".join(source["missing_metadata"]),
+                })
+            sources.append(entry)
+    st.dataframe(requirements, hide_index=True)
+    if sources:
+        st.dataframe(sources, hide_index=True)
+
+
 requirements, matrix_warnings, matrix_questions = read_matrix()
 if matrix_warnings:
     for warning in matrix_warnings:
@@ -863,6 +921,16 @@ with pages[6]:
         a.metric("Profile data dictionary fields", result["dictionary_count"])
         b.metric("D1.6 requirement records", result["matrix_requirement_count"])
         c.metric("D2.6 tree nodes", sum(len(x["nodes"]) for x in result["frameworks"].values()))
+        requirement_rows = crosswalk(requirements)
+        export_result = result
+        metadata = {}
+        try:
+            catalog = load_source_catalog(MATRIX_PATH)
+        except (ValueError, OSError):
+            st.warning("Regulatory source metadata is unavailable. Assessment findings remain available.")
+        else:
+            metadata = source_metadata_by_framework(result, requirement_rows, catalog)
+            export_result = {**result, "source_metadata": metadata}
         for fw, tree in result["frameworks"].items():
             st.subheader(f"{fw}: {tree['outcome']}")
             for node in tree["nodes"]:
@@ -879,6 +947,9 @@ with pages[6]:
                     st.dataframe(node["sources"], hide_index=True, use_container_width=True)
                     st.write("**Assumptions:**", node["assumptions"])
                     st.write("**Next action:**", node["next_action"])
+            if metadata.get(fw):
+                with st.expander(f"{fw} source metadata"):
+                    render_source_metadata(metadata[fw])
         st.subheader("D2.6 issue log")
         st.dataframe(result["issue_log"], hide_index=True, use_container_width=True)
         if result["matrix_questions_from_d1_6"]:
@@ -888,12 +959,12 @@ with pages[6]:
                            json.dumps(st.session_state["d26-profile"], indent=2, default=str),
                            "D2_6_integrated_profile.json", "application/json")
         st.download_button("Download four decision trees + issues (JSON)",
-                           json.dumps(result, indent=2, default=str),
+                           json.dumps(export_result, indent=2, default=str),
                            "D2_6_decision_trees.json", "application/json")
         st.download_button("Download field dictionary (CSV)", to_csv(data_dictionary()),
                            "D2_6_field_dictionary.csv", "text/csv")
         st.download_button("Download D1.6 traceability crosswalk (CSV)",
-                           to_csv(crosswalk(requirements)),
+                           to_csv(requirement_rows),
                            "D2_6_traceability_crosswalk.csv", "text/csv")
     else:
         st.caption("No data evaluated yet. Fill in the profile and click Evaluate.")
