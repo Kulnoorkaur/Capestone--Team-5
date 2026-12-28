@@ -1,0 +1,338 @@
+[
+  {
+    "from": "G1",
+    "to": "G2",
+    "kind": "progression",
+    "basis": "G1 §8.2 and G2 §1: G1 Go is the specified prerequisite.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G1",
+    "to": "G3",
+    "kind": "supporting",
+    "basis": "G3 §12 evidence handoff from G1.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G2",
+    "to": "G3",
+    "kind": "supporting",
+    "basis": "G3 §12 evidence handoff from G2.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G1",
+    "to": "G4",
+    "kind": "supporting",
+    "basis": "G4 §12 evidence handoff from G1.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G2",
+    "to": "G4",
+    "kind": "supporting",
+    "basis": "G4 §12 evidence handoff from G2.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G3",
+    "to": "G4",
+    "kind": "supporting",
+    "basis": "G4 §12 evidence handoff from G3.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G1",
+    "to": "G5",
+    "kind": "supporting",
+    "basis": "G5 §12 evidence handoff from G1.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G2",
+    "to": "G5",
+    "kind": "supporting",
+    "basis": "G5 §12 evidence handoff from G2.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G3",
+    "to": "G5",
+    "kind": "supporting",
+    "basis": "G5 §12 evidence handoff from G3.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G4",
+    "to": "G5",
+    "kind": "supporting",
+    "basis": "G5 §12 evidence handoff from G4.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G1",
+    "to": "G6",
+    "kind": "supporting",
+    "basis": "G6 §12 evidence handoff from G1.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G2",
+    "to": "G6",
+    "kind": "supporting",
+    "basis": "G6 §12 evidence handoff from G2.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G3",
+    "to": "G6",
+    "kind": "supporting",
+    "basis": "G6 §12 evidence handoff from G3.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G4",
+    "to": "G6",
+    "kind": "supporting",
+    "basis": "G6 §12 evidence handoff from G4.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G5",
+    "to": "G6",
+    "kind": "supporting",
+    "basis": "G6 §12 evidence handoff from G5.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G1",
+    "to": "G7",
+    "kind": "supporting",
+    "basis": "G7 §12 evidence handoff from G1.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G2",
+    "to": "G7",
+    "kind": "supporting",
+    "basis": "G7 §12 evidence handoff from G2.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G3",
+    "to": "G7",
+    "kind": "supporting",
+    "basis": "G7 §12 evidence handoff from G3.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G4",
+    "to": "G7",
+    "kind": "supporting",
+    "basis": "G7 §12 evidence handoff from G4.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G5",
+    "to": "G7",
+    "kind": "supporting",
+    "basis": "G7 §12 evidence handoff from G5.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G6",
+    "to": "G7",
+    "kind": "supporting",
+    "basis": "G7 §12 evidence handoff from G6.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G1",
+    "to": "G8",
+    "kind": "supporting",
+    "basis": "G8 §12 evidence handoff from G1.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G2",
+    "to": "G8",
+    "kind": "supporting",
+    "basis": "G8 §12 evidence handoff from G2.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G3",
+    "to": "G8",
+    "kind": "supporting",
+    "basis": "G8 §12 evidence handoff from G3.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G4",
+    "to": "G8",
+    "kind": "supporting",
+    "basis": "G8 §12 evidence handoff from G4.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G5",
+    "to": "G8",
+    "kind": "supporting",
+    "basis": "G8 §12 evidence handoff from G5.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G6",
+    "to": "G8",
+    "kind": "supporting",
+    "basis": "G8 §12 evidence handoff from G6.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G7",
+    "to": "G8",
+    "kind": "supporting",
+    "basis": "G8 §12 evidence handoff from G7.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G1",
+    "to": "G9",
+    "kind": "supporting",
+    "basis": "G9 §12 evidence handoff from G1.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G2",
+    "to": "G9",
+    "kind": "supporting",
+    "basis": "G9 §12 evidence handoff from G2.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G3",
+    "to": "G9",
+    "kind": "supporting",
+    "basis": "G9 §12 evidence handoff from G3.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G4",
+    "to": "G9",
+    "kind": "supporting",
+    "basis": "G9 §12 evidence handoff from G4.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G5",
+    "to": "G9",
+    "kind": "supporting",
+    "basis": "G9 §12 evidence handoff from G5.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G6",
+    "to": "G9",
+    "kind": "supporting",
+    "basis": "G9 §12 evidence handoff from G6.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G7",
+    "to": "G9",
+    "kind": "supporting",
+    "basis": "G9 §12 evidence handoff from G7.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G8",
+    "to": "G9",
+    "kind": "supporting",
+    "basis": "G9 §12 evidence handoff from G8.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G1",
+    "to": "G10",
+    "kind": "supporting",
+    "basis": "G10 §12 evidence handoff from G1.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G2",
+    "to": "G10",
+    "kind": "supporting",
+    "basis": "G10 §12 evidence handoff from G2.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G4",
+    "to": "G10",
+    "kind": "supporting",
+    "basis": "G10 §12 evidence handoff from G4.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G7",
+    "to": "G10",
+    "kind": "supporting",
+    "basis": "G10 §12 evidence handoff from G7.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G8",
+    "to": "G10",
+    "kind": "supporting",
+    "basis": "G10 §12 evidence handoff from G8.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G9",
+    "to": "G10",
+    "kind": "supporting",
+    "basis": "G10 §12 evidence handoff from G9.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G5",
+    "to": "G4",
+    "kind": "reassessment",
+    "basis": "G5 §12 returns measured risk-control verification to G4.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G6",
+    "to": "G1",
+    "kind": "reassessment",
+    "basis": "G6 §12 sends claim changes to G1.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G6",
+    "to": "G4",
+    "kind": "reassessment",
+    "basis": "G6 §12 returns clinical limitations to G4.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G8",
+    "to": "G1",
+    "kind": "reassessment",
+    "basis": "G8 §12 revisits G1 when product claims change.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G8",
+    "to": "G2",
+    "kind": "reassessment",
+    "basis": "G8 §12 revisits G2 for material modifications.",
+    "approval_status": "proposed"
+  },
+  {
+    "from": "G10",
+    "to": "G8",
+    "kind": "reassessment",
+    "basis": "G10 §12 connects post-market findings to controlled lifecycle changes.",
+    "approval_status": "proposed"
+  }
+]

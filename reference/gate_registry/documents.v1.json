@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "path": "reference/stage_gates/Gate 1 Product Definition and Intended UseConsolidated.docx",
+      "sha256": "3a69e4838693789ece6cf987480fbc590e2bbe93b2a872c6f16ec256bcbf8a68"
+    },
+    {
+      "path": "reference/stage_gates/Gate 2 Regulatory Classification.docx",
+      "sha256": "818d9447b45a8773c232f7d55cd241d72eb21172633bbf4f1d06912e79095b11"
+    },
+    {
+      "path": "reference/stage_gates/Gate 3 DataSet Readiness.docx",
+      "sha256": "8bc5b7af6942c73f15de82cb54d3e7a584697de32a2034368c4fc9e645a26bdb"
+    },
+    {
+      "path": "reference/stage_gates/Gate_4_Risk_and_Hazard_Analysis.docx",
+      "sha256": "acba56941b1d69381b52f5f0a3b9a39916bb31b16d9f3cc5a8fdd399e1bb9660"
+    },
+    {
+      "path": "reference/stage_gates/Gate_5_Technical_Performance_and_Validation.docx",
+      "sha256": "95b30850e4fdf063c6bfb781b4a7810f0e484c36fdba5351b1566f87b68ec7e1"
+    },
+    {
+      "path": "reference/stage_gates/Gate_6_Clinical_Evidence.docx",
+      "sha256": "5532dce84906ab2df3350ac914a69eca6885b7eff9e54f1a5cc5ce83c73e9d6e"
+    },
+    {
+      "path": "reference/stage_gates/Gate_7_Cybersecurity_and_Transparency.docx",
+      "sha256": "307b329390cf9cf232ffbcf687f65c64f35a7d96b0803291ed07686c4d657e9e"
+    },
+    {
+      "path": "reference/stage_gates/Gate_8_Algorithm_Change_Control.docx",
+      "sha256": "a9fdb5fe8365ceac08cd8811c7757fe216e2df3eec348b357ab1c595fe7753d0"
+    },
+    {
+      "path": "reference/stage_gates/Gates_9_and_10_Submission Readiness_and_Post-Market Planning.docx",
+      "sha256": "328f1c0e49f9e8bc5521bff8c9a0df396c376a893d3531dd85d6c5d52e38a0d1"
+    }
+  ]
+}

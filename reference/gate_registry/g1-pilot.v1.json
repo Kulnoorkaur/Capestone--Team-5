@@ -1,0 +1,245 @@
+{
+  "status": "draft_for_reviewer",
+  "field_crosswalk": [
+    {
+      "criterion": "G1-C01",
+      "paths": [
+        "product.PIP-001"
+      ],
+      "evidence_reference": "G1-E01",
+      "binding_status": "proposed_crosswalk"
+    },
+    {
+      "criterion": "G1-C02",
+      "paths": [
+        "product.PIP-002",
+        "product.PIP-003",
+        "product.PIP-004",
+        "product.PIP-005",
+        "product.PIP-006",
+        "product.PIP-006-OTHER"
+      ],
+      "evidence_reference": "G1-E02",
+      "binding_status": "proposed_crosswalk"
+    },
+    {
+      "criterion": "G1-C03",
+      "paths": [
+        "product.PIP-007",
+        "product.PIP-008",
+        "product.PIP-009",
+        "product.PIP-010",
+        "product.PIP-007-OTHER",
+        "product.TRAINING-DETAILS"
+      ],
+      "evidence_reference": "G1-E03",
+      "binding_status": "proposed_crosswalk"
+    },
+    {
+      "criterion": "G1-C04",
+      "paths": [
+        "product.PIP-011",
+        "product.PIP-012",
+        "product.PIP-013",
+        "product.PIP-014",
+        "product.PIP-015"
+      ],
+      "evidence_reference": "G1-E04",
+      "binding_status": "proposed_crosswalk"
+    },
+    {
+      "criterion": "G1-C05",
+      "paths": [
+        "product.PIP-016",
+        "product.PIP-017",
+        "product.PIP-018",
+        "product.PIP-019",
+        "product.PIP-016-OTHER",
+        "product.PIP-017-OTHER"
+      ],
+      "evidence_reference": "G1-E05",
+      "binding_status": "proposed_crosswalk"
+    },
+    {
+      "criterion": "G1-C06",
+      "paths": [
+        "product.PIP-020",
+        "product.PIP-021",
+        "product.PIP-022",
+        "product.PIP-023",
+        "product.PIP-024",
+        "ai_function.AIF-003",
+        "ai_function.AIF-004",
+        "ai_function.AIF-005",
+        "ai_function.AIF-006",
+        "ai_function.AIF-007",
+        "ai_function.AIF-008",
+        "product.PIP-022-OTHER",
+        "ai_function.AIF-003-OTHER",
+        "ai_function.AIF-005-DETAILS",
+        "ai_function.AIF-006-OTHER",
+        "ai_function.AIF-007-OTHER"
+      ],
+      "evidence_reference": "G1-E06",
+      "binding_status": "proposed_crosswalk"
+    },
+    {
+      "criterion": "G1-C07",
+      "paths": [
+        "product.PIP-016",
+        "product.PIP-017",
+        "product.PIP-018",
+        "product.PIP-019",
+        "product.PIP-020",
+        "product.PIP-021",
+        "product.PIP-022",
+        "product.PIP-023",
+        "product.PIP-024",
+        "ai_function.AIF-012",
+        "ai_function.AIF-014",
+        "ai_function.AIF-015",
+        "ai_function.AIF-016",
+        "ai_function.AIF-017",
+        "ai_function.AIF-012-OTHER",
+        "ai_function.AIF-014-DETAILS",
+        "ai_function.AIF-016-DETAILS",
+        "ai_function.AIF-017-DETAILS"
+      ],
+      "evidence_reference": "G1-E07",
+      "binding_status": "proposed_crosswalk"
+    },
+    {
+      "criterion": "G1-C08",
+      "paths": [],
+      "evidence_reference": "G1-E01–E09",
+      "binding_status": "proposed_crosswalk"
+    },
+    {
+      "criterion": "G1-C09",
+      "paths": [],
+      "evidence_reference": "G1-E01–E09",
+      "binding_status": "proposed_crosswalk"
+    }
+  ],
+  "conditions": {
+    "product.PIP-006-OTHER": {
+      "parent": "PIP-006",
+      "operator": "equals_any",
+      "values": [
+        "Other"
+      ]
+    },
+    "product.PIP-007-OTHER": {
+      "parent": "PIP-007",
+      "operator": "contains_any",
+      "values": [
+        "Other"
+      ]
+    },
+    "product.TRAINING-DETAILS": {
+      "parent": "PIP-009",
+      "operator": "equals_any",
+      "values": [
+        "Yes"
+      ]
+    },
+    "product.PIP-016-OTHER": {
+      "parent": "PIP-016",
+      "operator": "contains_any",
+      "values": [
+        "Other"
+      ]
+    },
+    "product.PIP-017-OTHER": {
+      "parent": "PIP-017",
+      "operator": "equals_any",
+      "values": [
+        "Other"
+      ]
+    },
+    "product.PIP-022-OTHER": {
+      "parent": "PIP-022",
+      "operator": "contains_any",
+      "values": [
+        "Other"
+      ]
+    },
+    "ai_function.AIF-003-OTHER": {
+      "parent": "AIF-003",
+      "operator": "contains_any",
+      "values": [
+        "Other"
+      ]
+    },
+    "ai_function.AIF-005-DETAILS": {
+      "parent": "AIF-005",
+      "operator": "equals_any",
+      "values": [
+        "Yes"
+      ]
+    },
+    "ai_function.AIF-006-OTHER": {
+      "parent": "AIF-006",
+      "operator": "contains_any",
+      "values": [
+        "Other"
+      ]
+    },
+    "ai_function.AIF-007-OTHER": {
+      "parent": "AIF-007",
+      "operator": "contains_any",
+      "values": [
+        "Other"
+      ]
+    },
+    "ai_function.AIF-012-OTHER": {
+      "parent": "AIF-012",
+      "operator": "contains_any",
+      "values": [
+        "Other"
+      ]
+    },
+    "ai_function.AIF-014-DETAILS": {
+      "parent": "AIF-014",
+      "operator": "equals_any",
+      "values": [
+        "Yes",
+        "Sometimes"
+      ]
+    },
+    "ai_function.AIF-016-DETAILS": {
+      "parent": "AIF-016",
+      "operator": "equals_any",
+      "values": [
+        "Always",
+        "Sometimes",
+        "Never"
+      ]
+    },
+    "ai_function.AIF-017-DETAILS": {
+      "parent": "AIF-017",
+      "operator": "equals_any",
+      "values": [
+        "Yes",
+        "Partly",
+        "No"
+      ]
+    }
+  },
+  "review_only_criteria": [
+    "G1-C08",
+    "G1-C09"
+  ],
+  "evidence_policy": {
+    "baseline": "See G1-E01–E07. Evidence can share a controlled document.",
+    "conditional": "G1-E08 and G1-E09 remain reviewer-scoped."
+  },
+  "unresolved_owner_decisions": [
+    "Approve the exact mandatory path sets and criterion-specific evidence sufficiency.",
+    "Decide whether to include AIF-001 as an additional direct input for G1-C06.",
+    "Reconcile broad G1-C07 references and the AIF-015/AIF-016 coverage in named input lists.",
+    "Approve when IFU and interface records are required and who can approve exceptions.",
+    "Approve source binding, mixed-case precedence, and the G1 to G2 progression policy.",
+    "Confirm the G1 owner and approve the reviewer workflow."
+  ]
+}
