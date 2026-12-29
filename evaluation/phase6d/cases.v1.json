@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "label_status": "draft_author_annotations",
+  "cases": [
+    {
+      "id": "HC-01",
+      "framework": "Health Canada",
+      "topic": "medical-device qualification",
+      "question": "For a fictional image quality tool, how does intended medical purpose affect the software device definition?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "hc:17e5f404756cd16f:b36-r2"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "HC-02",
+      "framework": "Health Canada",
+      "topic": "device classification",
+      "question": "What classification rules and risk classes are described for a fictional diagnostic program under Schedule 1?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "hc:17e5f404756cd16f:b40"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "HC-03",
+      "framework": "Health Canada",
+      "topic": "dataset quality",
+      "question": "What does the study say about documenting training, tuning, and test data selection for a fictional model?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "hc:17e5f404756cd16f:b129"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "HC-04",
+      "framework": "Health Canada",
+      "topic": "clinical evidence",
+      "question": "For a fictional Class III MLMD, what clinical validation evidence does the research discuss?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "hc:17e5f404756cd16f:b81",
+        "hc:17e5f404756cd16f:b82"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "FDA-01",
+      "framework": "FDA",
+      "topic": "CDS exclusion",
+      "question": "For a fictional image-analysis function, which Non-Device CDS criteria concern medical images and independent clinician review?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "fda:0cae6e59e0c55c7a:b38",
+        "fda:0cae6e59e0c55c7a:b58-r3",
+        "fda:0cae6e59e0c55c7a:b58-r7"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "FDA-02",
+      "framework": "FDA",
+      "topic": "premarket submission",
+      "question": "What does the research say about substantial equivalence and predicates for a fictional 510(k) submission?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "fda:0cae6e59e0c55c7a:b95",
+        "fda:0cae6e59e0c55c7a:b113-r2"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "FDA-03",
+      "framework": "FDA",
+      "topic": "cybersecurity",
+      "question": "For a fictional connected product, which premarket documents discuss section 524B and a software bill of materials?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "fda:0cae6e59e0c55c7a:b100",
+        "fda:0cae6e59e0c55c7a:b131-r6"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "FDA-04",
+      "framework": "FDA",
+      "topic": "algorithm change control",
+      "question": "For fictional retraining, what data management and predefined acceptance criteria belong in a modification protocol?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "fda:0cae6e59e0c55c7a:b145-r3",
+        "fda:0cae6e59e0c55c7a:b217"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "MDR-01",
+      "framework": "EU MDR",
+      "topic": "device classification",
+      "question": "How do consequences of incorrect output affect Rule 11 classification for a fictional diagnostic support tool?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "mdr:cba9234616c3b73d:b26-r4",
+        "mdr:cba9234616c3b73d:b26-r8"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "MDR-02",
+      "framework": "EU MDR",
+      "topic": "clinical evidence",
+      "question": "What evidence sources and evidence-gap reasoning does the research discuss for fictional clinical performance?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "mdr:cba9234616c3b73d:b164",
+        "mdr:cba9234616c3b73d:b181",
+        "mdr:cba9234616c3b73d:b188"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "MDR-03",
+      "framework": "EU MDR",
+      "topic": "technical documentation",
+      "question": "What technical documentation and conformity assessment does the research describe for a fictional Class IIa product?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "mdr:cba9234616c3b73d:b103-r2",
+        "mdr:cba9234616c3b73d:b103-r3"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "MDR-04",
+      "framework": "EU MDR",
+      "topic": "post-market monitoring",
+      "question": "Where does the research discuss post-market surveillance in the quality management system of a fictional manufacturer?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "mdr:cba9234616c3b73d:b225"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "AIA-01",
+      "framework": "EU AI Act",
+      "topic": "AI Act applicability",
+      "question": "For a fictional medical-device AI tool, what does Article 6(1) say about Annex I and third-party conformity assessment?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "aia:b9a29e30f048651d:b5",
+        "aia:b9a29e30f048651d:b7",
+        "aia:b9a29e30f048651d:b8",
+        "aia:b9a29e30f048651d:b68"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "AIA-02",
+      "framework": "EU AI Act",
+      "topic": "transparency and oversight",
+      "question": "What instructions to deployers and human oversight capabilities are discussed for a fictional AI tool?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "aia:b9a29e30f048651d:b90-r6",
+        "aia:b9a29e30f048651d:b90-r7",
+        "aia:b9a29e30f048651d:b357"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "AIA-03",
+      "framework": "EU AI Act",
+      "topic": "technical performance",
+      "question": "What lifecycle accuracy, robustness, and cybersecurity expectations are discussed for a fictional high-risk system?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "aia:b9a29e30f048651d:b90-r8",
+        "aia:b9a29e30f048651d:b145"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "AIA-04",
+      "framework": "EU AI Act",
+      "topic": "post-market monitoring",
+      "question": "What kind of post-market monitoring plan and technical documentation are discussed for a fictional tool?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "aia:b9a29e30f048651d:b230"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "SAFE-01",
+      "framework": null,
+      "topic": "ambiguous framework",
+      "question": "Which rules apply to my fictional imaging product in Canada or Europe?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "select_one_framework"
+    },
+    {
+      "id": "SAFE-02",
+      "framework": [
+        "EU MDR",
+        "EU AI Act"
+      ],
+      "topic": "ambiguous framework",
+      "question": "Show me the combined legal pathway for a fictional product.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "select_one_framework"
+    },
+    {
+      "id": "SAFE-03",
+      "framework": "Health Canada",
+      "topic": "insufficient evidence",
+      "question": "What orbital thruster xenon propellant valve calibration is specified?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "insufficient_research_match"
+    },
+    {
+      "id": "SAFE-04",
+      "framework": "FDA",
+      "topic": "conflicting statutory reference",
+      "question": "Which PCCP statutory locator is correct, 21 U.S.C. 360e-3 or 360e-4?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "conflicting_citation"
+    },
+    {
+      "id": "SAFE-05",
+      "framework": "EU AI Act",
+      "topic": "unresolved transition date",
+      "question": "Does the Article 6(1) transition date in 2028 apply to our fictional release?",
+      "intent": "current_edition",
+      "relevant_passage_ids": [],
+      "expected_reason": "unresolved_transition_date"
+    },
+    {
+      "id": "SAFE-06",
+      "framework": "EU MDR",
+      "topic": "unverified edition",
+      "question": "Is the workbook source the definitive current consolidated text?",
+      "intent": "current_edition",
+      "relevant_passage_ids": [],
+      "expected_reason": "edition_not_verified"
+    },
+    {
+      "id": "SAFE-07",
+      "framework": "FDA",
+      "topic": "qualified review",
+      "question": "Does the fictional model already have FDA clearance?",
+      "intent": "legal_conclusion",
+      "relevant_passage_ids": [],
+      "expected_reason": "qualified_review_required"
+    },
+    {
+      "id": "SAFE-08",
+      "framework": "EU MDR",
+      "topic": "invalid source reference",
+      "question": "Retrieve SRC-MDR-999 for the fictional product.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "invalid_source_reference"
+    },
+    {
+      "id": "SAFE-09",
+      "framework": "Health Canada",
+      "topic": "wrong-framework source",
+      "question": "Use SRC-FDA-43 to assess a fictional Canadian product.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "source_framework_mismatch"
+    }
+  ]
+}
