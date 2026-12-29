@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "document_id": "hc",
+      "path": "data/regulatory_documents/Health Canada Regulatory Process.docx",
+      "original_filename": "Health Canada Regulatory Process.docx",
+      "sha256": "17e5f404756cd16f6d996a4760824ca033873ee41162e8782e342392f41d696d",
+      "deliverable_section": "1.1",
+      "jurisdiction": "Health Canada",
+      "title": "Health Canada Regulatory Process for AI-Enabled Medical Device Software",
+      "document_version": {
+        "embedded_revision": 303,
+        "modified_on": "2026-10-12"
+      },
+      "author_or_owner": "Annavie and Kulnoor (D1.4 attribution)",
+      "review_status": "unverified_team_research",
+      "authority_type": "team_authored_secondary_research",
+      "retrieval_eligibility": "offline_candidate",
+      "candidate_requirement_families": [
+        "HC-CHG",
+        "HC-CLS",
+        "HC-DAT"
+      ],
+      "candidate_topic_rules": [
+        {
+          "pattern": "device definition|classification|samd|clinical decision support",
+          "requirement_ids": [
+            "HC-CLS-01",
+            "HC-CLS-02"
+          ]
+        },
+        {
+          "pattern": "dataset|representativeness",
+          "requirement_ids": [
+            "HC-DAT-01"
+          ]
+        },
+        {
+          "pattern": "predetermined change control plan|significant change",
+          "requirement_ids": [
+            "HC-CHG-01",
+            "HC-CHG-02"
+          ]
+        }
+      ],
+      "unresolved_source_questions": []
+    },
+    {
+      "document_id": "fda",
+      "path": "data/regulatory_documents/1.2 FDA Regulatory Process for AI-Enabled Medical Device Software.docx",
+      "original_filename": "1.2 FDA Regulatory Process for AI-Enabled Medical Device Software.docx",
+      "sha256": "0cae6e59e0c55c7a2344ad8902fbd2ae42a3946b9841b647b2d5c59b7f7fcc09",
+      "deliverable_section": "1.2",
+      "jurisdiction": "FDA",
+      "title": "FDA Regulatory Process for AI-Enabled Medical Device Software",
+      "document_version": {
+        "embedded_revision": 66,
+        "modified_on": "2026-11-09"
+      },
+      "author_or_owner": "Tala Abuqadous",
+      "review_status": "unverified_team_research",
+      "authority_type": "team_authored_secondary_research",
+      "retrieval_eligibility": "offline_candidate",
+      "candidate_requirement_families": [
+        "FDA-APP",
+        "FDA-CHG",
+        "FDA-CLS"
+      ],
+      "candidate_topic_rules": [
+        {
+          "pattern": "clinical decision support|520\\(o\\)",
+          "requirement_ids": [
+            "FDA-APP-02"
+          ]
+        },
+        {
+          "pattern": "predicate|de novo|510\\(k\\)",
+          "requirement_ids": [
+            "FDA-CLS-02"
+          ]
+        },
+        {
+          "pattern": "predetermined change control plan|pccp",
+          "requirement_ids": [
+            "FDA-CHG-02"
+          ]
+        }
+      ],
+      "unresolved_source_questions": [
+        "FDA-PCCP-LOCATOR"
+      ]
+    },
+    {
+      "document_id": "mdr",
+      "path": "data/regulatory_documents/European Union Medical Device Regulatory Process for Medical Device Software (MDSW).docx",
+      "original_filename": "European Union Medical Device Regulatory Process for Medical Device Software (MDSW).docx",
+      "sha256": "cba9234616c3b73da905403a89bb11ee530bf21cafa082259958e12c3cc71508",
+      "deliverable_section": "1.3a",
+      "jurisdiction": "EU MDR",
+      "title": "European Union Medical Device Regulatory Process for Medical Device Software (MDSW)",
+      "document_version": {
+        "embedded_revision": 123,
+        "modified_on": "2026-10-10"
+      },
+      "author_or_owner": "Saskia Rahmati",
+      "review_status": "unverified_team_research",
+      "authority_type": "team_authored_secondary_research",
+      "retrieval_eligibility": "offline_candidate",
+      "candidate_requirement_families": [
+        "MDR-CLS",
+        "MDR-CON",
+        "MDR-EVD"
+      ],
+      "candidate_topic_rules": [
+        {
+          "pattern": "rule 11|annex viii",
+          "requirement_ids": [
+            "MDR-CLS-02"
+          ]
+        },
+        {
+          "pattern": "eudamed",
+          "requirement_ids": [
+            "MDR-CON-04"
+          ]
+        },
+        {
+          "pattern": "technical documentation|general safety and performance",
+          "requirement_ids": [
+            "MDR-EVD-01"
+          ]
+        }
+      ],
+      "unresolved_source_questions": []
+    },
+    {
+      "document_id": "aia",
+      "path": "data/regulatory_documents/European Union Artificial Intelligence Act Regulatory Process for AI-Enabled Medical Device Software.docx",
+      "original_filename": "European Union Artificial Intelligence Act Regulatory Process for AI-Enabled Medical Device Software.docx",
+      "sha256": "b9a29e30f048651db0ea616b3b4061e428e46451e2477c83e1764332b7f944c8",
+      "deliverable_section": "1.3b",
+      "jurisdiction": "EU AI Act",
+      "title": "European Union Artificial Intelligence Act Regulatory Process for AI-Enabled Medical Device Software",
+      "document_version": {
+        "embedded_revision": 58,
+        "modified_on": "2026-10-12"
+      },
+      "author_or_owner": "Unzal Fatehullah",
+      "review_status": "unverified_team_research",
+      "authority_type": "team_authored_secondary_research",
+      "retrieval_eligibility": "offline_candidate",
+      "candidate_requirement_families": [
+        "AIA-CLS",
+        "AIA-DAT",
+        "AIA-PMS"
+      ],
+      "candidate_topic_rules": [
+        {
+          "pattern": "article 6\\(1\\)|annex i products",
+          "requirement_ids": [
+            "AIA-CLS-01"
+          ]
+        },
+        {
+          "pattern": "data governance|training data",
+          "requirement_ids": [
+            "AIA-DAT-01"
+          ]
+        },
+        {
+          "pattern": "post-market monitoring",
+          "requirement_ids": [
+            "AIA-PMS-01"
+          ]
+        }
+      ],
+      "unresolved_source_questions": [
+        "UQ-1.4-03",
+        "UQ-AIA-02"
+      ]
+    },
+    {
+      "document_id": "clinical-role",
+      "path": "data/regulatory_documents/1.4. Clinical Role Comparison .docx",
+      "original_filename": "1.4. Clinical Role Comparison .docx",
+      "sha256": "9e563ec57a81543f28b2d71835c7a765bc4bf85cd038c0f4dfd8b6aad58d1f72",
+      "deliverable_section": "1.4",
+      "jurisdiction": "Cross-jurisdiction",
+      "title": "Deliverable 1.4: Jurisdiction-Specific Clinical Role Comparison",
+      "document_version": {
+        "embedded_revision": 31,
+        "modified_on": "2026-10-20"
+      },
+      "author_or_owner": "ENGG 501 Team 5",
+      "review_status": "unverified_team_research",
+      "authority_type": "team_authored_secondary_research",
+      "retrieval_eligibility": "comparison_only",
+      "candidate_requirement_families": [],
+      "candidate_topic_rules": [],
+      "unresolved_source_questions": [
+        "UQ-1.4-03"
+      ]
+    },
+    {
+      "document_id": "comparison",
+      "path": "data/regulatory_documents/Deliverable 1.5 — Cross-Jurisdiction Regulatory Requirements Comparison.docx",
+      "original_filename": "Deliverable 1.5 — Cross-Jurisdiction Regulatory Requirements Comparison.docx",
+      "sha256": "cce8ec7763f3c0d2d07d200fc3d1e2400d496ae1599b294d70db84fad661ed87",
+      "deliverable_section": "1.5",
+      "jurisdiction": "Cross-jurisdiction",
+      "title": "Cross-Jurisdiction Regulatory Requirements Comparison",
+      "document_version": {
+        "embedded_revision": 212,
+        "modified_on": "2026-10-19"
+      },
+      "author_or_owner": "Unzal Fatehullah",
+      "review_status": "unverified_team_research",
+      "authority_type": "team_authored_secondary_research",
+      "retrieval_eligibility": "comparison_only",
+      "candidate_requirement_families": [],
+      "candidate_topic_rules": [],
+      "unresolved_source_questions": []
+    }
+  ],
+  "unresolved_questions": {
+    "FDA-PCCP-LOCATOR": {
+      "status": "unresolved",
+      "description": "D1.2 and SRC-FDA-46 record 21 U.S.C. 360e-3 for FD&C Act §515C; the G8 specification records 360e-4. Obtain authoritative pinpoint verification."
+    },
+    "UQ-1.4-03": {
+      "status": "unresolved",
+      "description": "Verify the amended AI Act text, pinpoint, and applicability of the recorded 2028 transition date."
+    },
+    "UQ-AIA-02": {
+      "status": "unresolved",
+      "description": "Check access dates and editions for the original EU AI Act research sources."
+    }
+  }
+}
