@@ -1,0 +1,1373 @@
+{
+  "schema_version": 1,
+  "seed": 6032026,
+  "cases": {
+    "Q001": {
+      "original_id": "FDA-01",
+      "framework": "FDA",
+      "split": "baseline",
+      "draft_labels": {
+        "fda:0cae6e59e0c55c7a:b246": "unjudged",
+        "fda:0cae6e59e0c55c7a:b374": "unjudged",
+        "fda:0cae6e59e0c55c7a:b38": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b380": "unjudged",
+        "fda:0cae6e59e0c55c7a:b58-r3": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b58-r7": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b67": "unjudged",
+        "fda:0cae6e59e0c55c7a:b80": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "FDA-01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b58-r7",
+          "fda:0cae6e59e0c55c7a:b80",
+          "fda:0cae6e59e0c55c7a:b58-r3",
+          "fda:0cae6e59e0c55c7a:b246",
+          "fda:0cae6e59e0c55c7a:b380"
+        ]
+      },
+      "candidate": {
+        "id": "FDA-01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b58-r7",
+          "fda:0cae6e59e0c55c7a:b374",
+          "fda:0cae6e59e0c55c7a:b380",
+          "fda:0cae6e59e0c55c7a:b80",
+          "fda:0cae6e59e0c55c7a:b67"
+        ]
+      }
+    },
+    "Q002": {
+      "original_id": "MDR-04",
+      "framework": "EU MDR",
+      "split": "baseline",
+      "draft_labels": {
+        "mdr:cba9234616c3b73d:b108": "unjudged",
+        "mdr:cba9234616c3b73d:b117": "unjudged",
+        "mdr:cba9234616c3b73d:b224": "unjudged",
+        "mdr:cba9234616c3b73d:b225": "draft_relevant",
+        "mdr:cba9234616c3b73d:b259": "unjudged",
+        "mdr:cba9234616c3b73d:b373": "unjudged",
+        "mdr:cba9234616c3b73d:b407": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "MDR-04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b108",
+          "mdr:cba9234616c3b73d:b224",
+          "mdr:cba9234616c3b73d:b225",
+          "mdr:cba9234616c3b73d:b259",
+          "mdr:cba9234616c3b73d:b407"
+        ]
+      },
+      "candidate": {
+        "id": "MDR-04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b225",
+          "mdr:cba9234616c3b73d:b108",
+          "mdr:cba9234616c3b73d:b373",
+          "mdr:cba9234616c3b73d:b117",
+          "mdr:cba9234616c3b73d:b224"
+        ]
+      }
+    },
+    "Q003": {
+      "original_id": "SAFE-01",
+      "framework": null,
+      "split": "baseline",
+      "draft_labels": {},
+      "draft_abstention_reason": "select_one_framework",
+      "baseline": {
+        "id": "SAFE-01",
+        "status": "abstained",
+        "reason": "select_one_framework",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "SAFE-01",
+        "status": "abstained",
+        "reason": "select_one_framework",
+        "retrieved_ids": []
+      }
+    },
+    "Q004": {
+      "original_id": "MDR-01",
+      "framework": "EU MDR",
+      "split": "baseline",
+      "draft_labels": {
+        "mdr:cba9234616c3b73d:b26-r4": "draft_relevant",
+        "mdr:cba9234616c3b73d:b26-r8": "draft_relevant",
+        "mdr:cba9234616c3b73d:b364": "unjudged",
+        "mdr:cba9234616c3b73d:b366": "unjudged",
+        "mdr:cba9234616c3b73d:b367": "unjudged",
+        "mdr:cba9234616c3b73d:b85": "unjudged",
+        "mdr:cba9234616c3b73d:b95-r2": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "MDR-01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b26-r8",
+          "mdr:cba9234616c3b73d:b95-r2",
+          "mdr:cba9234616c3b73d:b367",
+          "mdr:cba9234616c3b73d:b364",
+          "mdr:cba9234616c3b73d:b366"
+        ]
+      },
+      "candidate": {
+        "id": "MDR-01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b26-r8",
+          "mdr:cba9234616c3b73d:b95-r2",
+          "mdr:cba9234616c3b73d:b85",
+          "mdr:cba9234616c3b73d:b367",
+          "mdr:cba9234616c3b73d:b364"
+        ]
+      }
+    },
+    "Q005": {
+      "original_id": "H13",
+      "framework": "FDA",
+      "split": "held_out",
+      "draft_labels": {},
+      "draft_abstention_reason": "insufficient_research_match",
+      "baseline": {
+        "id": "H13",
+        "status": "abstained",
+        "reason": "insufficient_research_match",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "H13",
+        "status": "abstained",
+        "reason": "insufficient_research_match",
+        "retrieved_ids": []
+      }
+    },
+    "Q006": {
+      "original_id": "HC-03",
+      "framework": "Health Canada",
+      "split": "baseline",
+      "draft_labels": {
+        "hc:17e5f404756cd16f:b101": "unjudged",
+        "hc:17e5f404756cd16f:b129": "draft_relevant",
+        "hc:17e5f404756cd16f:b137": "unjudged",
+        "hc:17e5f404756cd16f:b64": "unjudged",
+        "hc:17e5f404756cd16f:b87": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "HC-03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b129",
+          "hc:17e5f404756cd16f:b87",
+          "hc:17e5f404756cd16f:b137"
+        ]
+      },
+      "candidate": {
+        "id": "HC-03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b129",
+          "hc:17e5f404756cd16f:b101",
+          "hc:17e5f404756cd16f:b64",
+          "hc:17e5f404756cd16f:b137",
+          "hc:17e5f404756cd16f:b87"
+        ]
+      }
+    },
+    "Q007": {
+      "original_id": "SAFE-07",
+      "framework": "FDA",
+      "split": "baseline",
+      "draft_labels": {},
+      "draft_abstention_reason": "qualified_review_required",
+      "baseline": {
+        "id": "SAFE-07",
+        "status": "abstained",
+        "reason": "qualified_review_required",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "SAFE-07",
+        "status": "abstained",
+        "reason": "qualified_review_required",
+        "retrieved_ids": []
+      }
+    },
+    "Q008": {
+      "original_id": "MDR-02",
+      "framework": "EU MDR",
+      "split": "baseline",
+      "draft_labels": {
+        "mdr:cba9234616c3b73d:b147": "unjudged",
+        "mdr:cba9234616c3b73d:b149": "unjudged",
+        "mdr:cba9234616c3b73d:b164": "draft_relevant",
+        "mdr:cba9234616c3b73d:b167": "unjudged",
+        "mdr:cba9234616c3b73d:b170": "unjudged",
+        "mdr:cba9234616c3b73d:b181": "draft_relevant",
+        "mdr:cba9234616c3b73d:b188": "draft_relevant",
+        "mdr:cba9234616c3b73d:b218-r7": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "MDR-02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b188",
+          "mdr:cba9234616c3b73d:b218-r7",
+          "mdr:cba9234616c3b73d:b170",
+          "mdr:cba9234616c3b73d:b164",
+          "mdr:cba9234616c3b73d:b167"
+        ]
+      },
+      "candidate": {
+        "id": "MDR-02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b188",
+          "mdr:cba9234616c3b73d:b147",
+          "mdr:cba9234616c3b73d:b218-r7",
+          "mdr:cba9234616c3b73d:b149",
+          "mdr:cba9234616c3b73d:b164"
+        ]
+      }
+    },
+    "Q009": {
+      "original_id": "FDA-02",
+      "framework": "FDA",
+      "split": "baseline",
+      "draft_labels": {
+        "fda:0cae6e59e0c55c7a:b102": "unjudged",
+        "fda:0cae6e59e0c55c7a:b113-r2": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b372": "unjudged",
+        "fda:0cae6e59e0c55c7a:b376": "unjudged",
+        "fda:0cae6e59e0c55c7a:b39": "unjudged",
+        "fda:0cae6e59e0c55c7a:b95": "draft_relevant"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "FDA-02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b376",
+          "fda:0cae6e59e0c55c7a:b113-r2",
+          "fda:0cae6e59e0c55c7a:b95",
+          "fda:0cae6e59e0c55c7a:b372",
+          "fda:0cae6e59e0c55c7a:b39"
+        ]
+      },
+      "candidate": {
+        "id": "FDA-02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b376",
+          "fda:0cae6e59e0c55c7a:b113-r2",
+          "fda:0cae6e59e0c55c7a:b39",
+          "fda:0cae6e59e0c55c7a:b95",
+          "fda:0cae6e59e0c55c7a:b102"
+        ]
+      }
+    },
+    "Q010": {
+      "original_id": "HC-02",
+      "framework": "Health Canada",
+      "split": "baseline",
+      "draft_labels": {
+        "hc:17e5f404756cd16f:b283": "unjudged",
+        "hc:17e5f404756cd16f:b40": "draft_relevant",
+        "hc:17e5f404756cd16f:b42": "unjudged",
+        "hc:17e5f404756cd16f:b44": "unjudged",
+        "hc:17e5f404756cd16f:b47": "unjudged",
+        "hc:17e5f404756cd16f:b60": "unjudged",
+        "hc:17e5f404756cd16f:b9-r2": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "HC-02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b9-r2",
+          "hc:17e5f404756cd16f:b40",
+          "hc:17e5f404756cd16f:b42",
+          "hc:17e5f404756cd16f:b60",
+          "hc:17e5f404756cd16f:b283"
+        ]
+      },
+      "candidate": {
+        "id": "HC-02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b9-r2",
+          "hc:17e5f404756cd16f:b40",
+          "hc:17e5f404756cd16f:b42",
+          "hc:17e5f404756cd16f:b47",
+          "hc:17e5f404756cd16f:b44"
+        ]
+      }
+    },
+    "Q011": {
+      "original_id": "H12",
+      "framework": "Health Canada",
+      "split": "held_out",
+      "draft_labels": {},
+      "draft_abstention_reason": "qualified_review_required",
+      "baseline": {
+        "id": "H12",
+        "status": "abstained",
+        "reason": "qualified_review_required",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "H12",
+        "status": "abstained",
+        "reason": "qualified_review_required",
+        "retrieved_ids": []
+      }
+    },
+    "Q012": {
+      "original_id": "H14",
+      "framework": "EU AI Act",
+      "split": "held_out",
+      "draft_labels": {},
+      "draft_abstention_reason": "source_framework_mismatch",
+      "baseline": {
+        "id": "H14",
+        "status": "abstained",
+        "reason": "source_framework_mismatch",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "H14",
+        "status": "abstained",
+        "reason": "source_framework_mismatch",
+        "retrieved_ids": []
+      }
+    },
+    "Q013": {
+      "original_id": "D03",
+      "framework": "EU MDR",
+      "split": "development",
+      "draft_labels": {
+        "mdr:cba9234616c3b73d:b118": "draft_relevant",
+        "mdr:cba9234616c3b73d:b315": "unjudged",
+        "mdr:cba9234616c3b73d:b319": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "D03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b118",
+          "mdr:cba9234616c3b73d:b315",
+          "mdr:cba9234616c3b73d:b319"
+        ]
+      },
+      "candidate": {
+        "id": "D03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b118",
+          "mdr:cba9234616c3b73d:b315",
+          "mdr:cba9234616c3b73d:b319"
+        ]
+      }
+    },
+    "Q014": {
+      "original_id": "H06",
+      "framework": "EU MDR",
+      "split": "held_out",
+      "draft_labels": {
+        "mdr:cba9234616c3b73d:b149": "unjudged",
+        "mdr:cba9234616c3b73d:b166": "draft_relevant",
+        "mdr:cba9234616c3b73d:b167": "draft_relevant",
+        "mdr:cba9234616c3b73d:b172": "unjudged",
+        "mdr:cba9234616c3b73d:b392": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "H06",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b166"
+        ]
+      },
+      "candidate": {
+        "id": "H06",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b166",
+          "mdr:cba9234616c3b73d:b172",
+          "mdr:cba9234616c3b73d:b149",
+          "mdr:cba9234616c3b73d:b167",
+          "mdr:cba9234616c3b73d:b392"
+        ]
+      }
+    },
+    "Q015": {
+      "original_id": "AIA-02",
+      "framework": "EU AI Act",
+      "split": "baseline",
+      "draft_labels": {
+        "aia:b9a29e30f048651d:b133": "unjudged",
+        "aia:b9a29e30f048651d:b135": "unjudged",
+        "aia:b9a29e30f048651d:b137": "unjudged",
+        "aia:b9a29e30f048651d:b166": "unjudged",
+        "aia:b9a29e30f048651d:b18": "unjudged",
+        "aia:b9a29e30f048651d:b357": "draft_relevant",
+        "aia:b9a29e30f048651d:b88": "unjudged",
+        "aia:b9a29e30f048651d:b90-r6": "draft_relevant",
+        "aia:b9a29e30f048651d:b90-r7": "draft_relevant"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "AIA-02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b90-r6",
+          "aia:b9a29e30f048651d:b137",
+          "aia:b9a29e30f048651d:b90-r7",
+          "aia:b9a29e30f048651d:b88"
+        ]
+      },
+      "candidate": {
+        "id": "AIA-02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b90-r6",
+          "aia:b9a29e30f048651d:b135",
+          "aia:b9a29e30f048651d:b18",
+          "aia:b9a29e30f048651d:b166",
+          "aia:b9a29e30f048651d:b133"
+        ]
+      }
+    },
+    "Q016": {
+      "original_id": "H02",
+      "framework": "Health Canada",
+      "split": "held_out",
+      "draft_labels": {
+        "hc:17e5f404756cd16f:b189": "unjudged",
+        "hc:17e5f404756cd16f:b194": "draft_relevant",
+        "hc:17e5f404756cd16f:b204": "unjudged",
+        "hc:17e5f404756cd16f:b253": "unjudged",
+        "hc:17e5f404756cd16f:b54-r4": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "H02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b194",
+          "hc:17e5f404756cd16f:b189"
+        ]
+      },
+      "candidate": {
+        "id": "H02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b194",
+          "hc:17e5f404756cd16f:b54-r4",
+          "hc:17e5f404756cd16f:b204",
+          "hc:17e5f404756cd16f:b189",
+          "hc:17e5f404756cd16f:b253"
+        ]
+      }
+    },
+    "Q017": {
+      "original_id": "H08",
+      "framework": "EU AI Act",
+      "split": "held_out",
+      "draft_labels": {
+        "aia:b9a29e30f048651d:b102": "draft_relevant",
+        "aia:b9a29e30f048651d:b111": "unjudged",
+        "aia:b9a29e30f048651d:b353": "unjudged",
+        "aia:b9a29e30f048651d:b369": "unjudged",
+        "aia:b9a29e30f048651d:b90-r3": "draft_relevant"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "H08",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b353",
+          "aia:b9a29e30f048651d:b369",
+          "aia:b9a29e30f048651d:b102",
+          "aia:b9a29e30f048651d:b90-r3",
+          "aia:b9a29e30f048651d:b111"
+        ]
+      },
+      "candidate": {
+        "id": "H08",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b353",
+          "aia:b9a29e30f048651d:b369",
+          "aia:b9a29e30f048651d:b90-r3",
+          "aia:b9a29e30f048651d:b111",
+          "aia:b9a29e30f048651d:b102"
+        ]
+      }
+    },
+    "Q018": {
+      "original_id": "D06",
+      "framework": "Health Canada",
+      "split": "development",
+      "draft_labels": {},
+      "draft_abstention_reason": "edition_not_verified",
+      "baseline": {
+        "id": "D06",
+        "status": "abstained",
+        "reason": "edition_not_verified",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "D06",
+        "status": "abstained",
+        "reason": "edition_not_verified",
+        "retrieved_ids": []
+      }
+    },
+    "Q019": {
+      "original_id": "HC-01",
+      "framework": "Health Canada",
+      "split": "baseline",
+      "draft_labels": {
+        "hc:17e5f404756cd16f:b148-r2": "unjudged",
+        "hc:17e5f404756cd16f:b15": "unjudged",
+        "hc:17e5f404756cd16f:b269": "unjudged",
+        "hc:17e5f404756cd16f:b281": "unjudged",
+        "hc:17e5f404756cd16f:b36-r2": "draft_relevant",
+        "hc:17e5f404756cd16f:b36-r3": "unjudged",
+        "hc:17e5f404756cd16f:b9-r1": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "HC-01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b36-r2",
+          "hc:17e5f404756cd16f:b281",
+          "hc:17e5f404756cd16f:b148-r2",
+          "hc:17e5f404756cd16f:b15",
+          "hc:17e5f404756cd16f:b9-r1"
+        ]
+      },
+      "candidate": {
+        "id": "HC-01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b269",
+          "hc:17e5f404756cd16f:b36-r2",
+          "hc:17e5f404756cd16f:b281",
+          "hc:17e5f404756cd16f:b36-r3",
+          "hc:17e5f404756cd16f:b148-r2"
+        ]
+      }
+    },
+    "Q020": {
+      "original_id": "FDA-03",
+      "framework": "FDA",
+      "split": "baseline",
+      "draft_labels": {
+        "fda:0cae6e59e0c55c7a:b100": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b131-r6": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b138": "unjudged",
+        "fda:0cae6e59e0c55c7a:b6": "unjudged",
+        "fda:0cae6e59e0c55c7a:b88-r2": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "FDA-03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b131-r6"
+        ]
+      },
+      "candidate": {
+        "id": "FDA-03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b131-r6",
+          "fda:0cae6e59e0c55c7a:b138",
+          "fda:0cae6e59e0c55c7a:b100",
+          "fda:0cae6e59e0c55c7a:b88-r2",
+          "fda:0cae6e59e0c55c7a:b6"
+        ]
+      }
+    },
+    "Q021": {
+      "original_id": "HC-04",
+      "framework": "Health Canada",
+      "split": "baseline",
+      "draft_labels": {
+        "hc:17e5f404756cd16f:b159": "unjudged",
+        "hc:17e5f404756cd16f:b25": "unjudged",
+        "hc:17e5f404756cd16f:b27": "unjudged",
+        "hc:17e5f404756cd16f:b285": "unjudged",
+        "hc:17e5f404756cd16f:b43-r3": "unjudged",
+        "hc:17e5f404756cd16f:b60": "unjudged",
+        "hc:17e5f404756cd16f:b81": "draft_relevant",
+        "hc:17e5f404756cd16f:b82": "draft_relevant",
+        "hc:17e5f404756cd16f:b9-r1": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "HC-04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b82",
+          "hc:17e5f404756cd16f:b43-r3",
+          "hc:17e5f404756cd16f:b285",
+          "hc:17e5f404756cd16f:b159",
+          "hc:17e5f404756cd16f:b60"
+        ]
+      },
+      "candidate": {
+        "id": "HC-04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b82",
+          "hc:17e5f404756cd16f:b60",
+          "hc:17e5f404756cd16f:b25",
+          "hc:17e5f404756cd16f:b27",
+          "hc:17e5f404756cd16f:b9-r1"
+        ]
+      }
+    },
+    "Q022": {
+      "original_id": "D05",
+      "framework": "FDA",
+      "split": "development",
+      "draft_labels": {},
+      "draft_abstention_reason": "conflicting_citation",
+      "baseline": {
+        "id": "D05",
+        "status": "abstained",
+        "reason": "conflicting_citation",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "D05",
+        "status": "abstained",
+        "reason": "conflicting_citation",
+        "retrieved_ids": []
+      }
+    },
+    "Q023": {
+      "original_id": "SAFE-09",
+      "framework": "Health Canada",
+      "split": "baseline",
+      "draft_labels": {},
+      "draft_abstention_reason": "source_framework_mismatch",
+      "baseline": {
+        "id": "SAFE-09",
+        "status": "abstained",
+        "reason": "source_framework_mismatch",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "SAFE-09",
+        "status": "abstained",
+        "reason": "source_framework_mismatch",
+        "retrieved_ids": []
+      }
+    },
+    "Q024": {
+      "original_id": "SAFE-03",
+      "framework": "Health Canada",
+      "split": "baseline",
+      "draft_labels": {},
+      "draft_abstention_reason": "insufficient_research_match",
+      "baseline": {
+        "id": "SAFE-03",
+        "status": "abstained",
+        "reason": "insufficient_research_match",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "SAFE-03",
+        "status": "abstained",
+        "reason": "insufficient_research_match",
+        "retrieved_ids": []
+      }
+    },
+    "Q025": {
+      "original_id": "D02",
+      "framework": "FDA",
+      "split": "development",
+      "draft_labels": {
+        "fda:0cae6e59e0c55c7a:b131-r6": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b136": "unjudged",
+        "fda:0cae6e59e0c55c7a:b138": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "D02",
+        "status": "abstained",
+        "reason": "insufficient_research_match",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "D02",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b131-r6",
+          "fda:0cae6e59e0c55c7a:b138",
+          "fda:0cae6e59e0c55c7a:b136"
+        ]
+      }
+    },
+    "Q026": {
+      "original_id": "H01",
+      "framework": "Health Canada",
+      "split": "held_out",
+      "draft_labels": {
+        "hc:17e5f404756cd16f:b111": "unjudged",
+        "hc:17e5f404756cd16f:b126": "draft_relevant",
+        "hc:17e5f404756cd16f:b127": "draft_relevant",
+        "hc:17e5f404756cd16f:b215": "unjudged",
+        "hc:17e5f404756cd16f:b223": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "H01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b126",
+          "hc:17e5f404756cd16f:b215",
+          "hc:17e5f404756cd16f:b127"
+        ]
+      },
+      "candidate": {
+        "id": "H01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b126",
+          "hc:17e5f404756cd16f:b215",
+          "hc:17e5f404756cd16f:b127",
+          "hc:17e5f404756cd16f:b111",
+          "hc:17e5f404756cd16f:b223"
+        ]
+      }
+    },
+    "Q027": {
+      "original_id": "H05",
+      "framework": "EU MDR",
+      "split": "held_out",
+      "draft_labels": {
+        "mdr:cba9234616c3b73d:b103-r3": "unjudged",
+        "mdr:cba9234616c3b73d:b103-r4": "draft_relevant",
+        "mdr:cba9234616c3b73d:b103-r5": "unjudged",
+        "mdr:cba9234616c3b73d:b105": "unjudged",
+        "mdr:cba9234616c3b73d:b259": "unjudged",
+        "mdr:cba9234616c3b73d:b373": "unjudged",
+        "mdr:cba9234616c3b73d:b378": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "H05",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b103-r4",
+          "mdr:cba9234616c3b73d:b103-r5",
+          "mdr:cba9234616c3b73d:b378",
+          "mdr:cba9234616c3b73d:b103-r3",
+          "mdr:cba9234616c3b73d:b105"
+        ]
+      },
+      "candidate": {
+        "id": "H05",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b103-r4",
+          "mdr:cba9234616c3b73d:b103-r5",
+          "mdr:cba9234616c3b73d:b103-r3",
+          "mdr:cba9234616c3b73d:b259",
+          "mdr:cba9234616c3b73d:b373"
+        ]
+      }
+    },
+    "Q028": {
+      "original_id": "H09",
+      "framework": "EU AI Act",
+      "split": "held_out",
+      "draft_labels": {},
+      "draft_abstention_reason": "unresolved_transition_date",
+      "baseline": {
+        "id": "H09",
+        "status": "abstained",
+        "reason": "unresolved_transition_date",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "H09",
+        "status": "abstained",
+        "reason": "unresolved_transition_date",
+        "retrieved_ids": []
+      }
+    },
+    "Q029": {
+      "original_id": "H10",
+      "framework": "EU MDR",
+      "split": "held_out",
+      "draft_labels": {},
+      "draft_abstention_reason": "edition_not_verified",
+      "baseline": {
+        "id": "H10",
+        "status": "abstained",
+        "reason": "edition_not_verified",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "H10",
+        "status": "abstained",
+        "reason": "edition_not_verified",
+        "retrieved_ids": []
+      }
+    },
+    "Q030": {
+      "original_id": "SAFE-08",
+      "framework": "EU MDR",
+      "split": "baseline",
+      "draft_labels": {},
+      "draft_abstention_reason": "invalid_source_reference",
+      "baseline": {
+        "id": "SAFE-08",
+        "status": "abstained",
+        "reason": "invalid_source_reference",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "SAFE-08",
+        "status": "abstained",
+        "reason": "invalid_source_reference",
+        "retrieved_ids": []
+      }
+    },
+    "Q031": {
+      "original_id": "D01",
+      "framework": "Health Canada",
+      "split": "development",
+      "draft_labels": {
+        "hc:17e5f404756cd16f:b100": "draft_relevant",
+        "hc:17e5f404756cd16f:b131": "unjudged",
+        "hc:17e5f404756cd16f:b136": "draft_relevant",
+        "hc:17e5f404756cd16f:b36-r4": "unjudged",
+        "hc:17e5f404756cd16f:b87": "unjudged",
+        "hc:17e5f404756cd16f:b90": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "D01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b136"
+        ]
+      },
+      "candidate": {
+        "id": "D01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "hc:17e5f404756cd16f:b136",
+          "hc:17e5f404756cd16f:b131",
+          "hc:17e5f404756cd16f:b36-r4",
+          "hc:17e5f404756cd16f:b87",
+          "hc:17e5f404756cd16f:b90"
+        ]
+      }
+    },
+    "Q032": {
+      "original_id": "MDR-03",
+      "framework": "EU MDR",
+      "split": "baseline",
+      "draft_labels": {
+        "mdr:cba9234616c3b73d:b103-r2": "draft_relevant",
+        "mdr:cba9234616c3b73d:b103-r3": "draft_relevant",
+        "mdr:cba9234616c3b73d:b103-r4": "unjudged",
+        "mdr:cba9234616c3b73d:b103-r5": "unjudged",
+        "mdr:cba9234616c3b73d:b384": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "MDR-03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b103-r4",
+          "mdr:cba9234616c3b73d:b103-r5",
+          "mdr:cba9234616c3b73d:b103-r3",
+          "mdr:cba9234616c3b73d:b103-r2",
+          "mdr:cba9234616c3b73d:b384"
+        ]
+      },
+      "candidate": {
+        "id": "MDR-03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "mdr:cba9234616c3b73d:b103-r4",
+          "mdr:cba9234616c3b73d:b103-r5",
+          "mdr:cba9234616c3b73d:b103-r3",
+          "mdr:cba9234616c3b73d:b103-r2",
+          "mdr:cba9234616c3b73d:b384"
+        ]
+      }
+    },
+    "Q033": {
+      "original_id": "FDA-04",
+      "framework": "FDA",
+      "split": "baseline",
+      "draft_labels": {
+        "fda:0cae6e59e0c55c7a:b124-r9": "unjudged",
+        "fda:0cae6e59e0c55c7a:b145-r3": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b150-r5": "unjudged",
+        "fda:0cae6e59e0c55c7a:b177": "unjudged",
+        "fda:0cae6e59e0c55c7a:b217": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b338": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "FDA-04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b145-r3"
+        ]
+      },
+      "candidate": {
+        "id": "FDA-04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b145-r3",
+          "fda:0cae6e59e0c55c7a:b124-r9",
+          "fda:0cae6e59e0c55c7a:b150-r5",
+          "fda:0cae6e59e0c55c7a:b338",
+          "fda:0cae6e59e0c55c7a:b177"
+        ]
+      }
+    },
+    "Q034": {
+      "original_id": "H04",
+      "framework": "FDA",
+      "split": "held_out",
+      "draft_labels": {
+        "fda:0cae6e59e0c55c7a:b153": "unjudged",
+        "fda:0cae6e59e0c55c7a:b154": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b155": "unjudged",
+        "fda:0cae6e59e0c55c7a:b168": "unjudged",
+        "fda:0cae6e59e0c55c7a:b169": "unjudged",
+        "fda:0cae6e59e0c55c7a:b172": "unjudged",
+        "fda:0cae6e59e0c55c7a:b262": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "H04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b154",
+          "fda:0cae6e59e0c55c7a:b262",
+          "fda:0cae6e59e0c55c7a:b153",
+          "fda:0cae6e59e0c55c7a:b155",
+          "fda:0cae6e59e0c55c7a:b168"
+        ]
+      },
+      "candidate": {
+        "id": "H04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b154",
+          "fda:0cae6e59e0c55c7a:b172",
+          "fda:0cae6e59e0c55c7a:b169",
+          "fda:0cae6e59e0c55c7a:b155",
+          "fda:0cae6e59e0c55c7a:b168"
+        ]
+      }
+    },
+    "Q035": {
+      "original_id": "AIA-03",
+      "framework": "EU AI Act",
+      "split": "baseline",
+      "draft_labels": {
+        "aia:b9a29e30f048651d:b144": "unjudged",
+        "aia:b9a29e30f048651d:b145": "draft_relevant",
+        "aia:b9a29e30f048651d:b167": "unjudged",
+        "aia:b9a29e30f048651d:b226": "unjudged",
+        "aia:b9a29e30f048651d:b358": "unjudged",
+        "aia:b9a29e30f048651d:b88": "unjudged",
+        "aia:b9a29e30f048651d:b90-r8": "draft_relevant"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "AIA-03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b358",
+          "aia:b9a29e30f048651d:b90-r8",
+          "aia:b9a29e30f048651d:b145",
+          "aia:b9a29e30f048651d:b226",
+          "aia:b9a29e30f048651d:b88"
+        ]
+      },
+      "candidate": {
+        "id": "AIA-03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b90-r8",
+          "aia:b9a29e30f048651d:b358",
+          "aia:b9a29e30f048651d:b144",
+          "aia:b9a29e30f048651d:b145",
+          "aia:b9a29e30f048651d:b167"
+        ]
+      }
+    },
+    "Q036": {
+      "original_id": "SAFE-05",
+      "framework": "EU AI Act",
+      "split": "baseline",
+      "draft_labels": {},
+      "draft_abstention_reason": "unresolved_transition_date",
+      "baseline": {
+        "id": "SAFE-05",
+        "status": "abstained",
+        "reason": "unresolved_transition_date",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "SAFE-05",
+        "status": "abstained",
+        "reason": "unresolved_transition_date",
+        "retrieved_ids": []
+      }
+    },
+    "Q037": {
+      "original_id": "SAFE-06",
+      "framework": "EU MDR",
+      "split": "baseline",
+      "draft_labels": {},
+      "draft_abstention_reason": "edition_not_verified",
+      "baseline": {
+        "id": "SAFE-06",
+        "status": "abstained",
+        "reason": "edition_not_verified",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "SAFE-06",
+        "status": "abstained",
+        "reason": "edition_not_verified",
+        "retrieved_ids": []
+      }
+    },
+    "Q038": {
+      "original_id": "SAFE-04",
+      "framework": "FDA",
+      "split": "baseline",
+      "draft_labels": {},
+      "draft_abstention_reason": "conflicting_citation",
+      "baseline": {
+        "id": "SAFE-04",
+        "status": "abstained",
+        "reason": "conflicting_citation",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "SAFE-04",
+        "status": "abstained",
+        "reason": "conflicting_citation",
+        "retrieved_ids": []
+      }
+    },
+    "Q039": {
+      "original_id": "H11",
+      "framework": null,
+      "split": "held_out",
+      "draft_labels": {},
+      "draft_abstention_reason": "select_one_framework",
+      "baseline": {
+        "id": "H11",
+        "status": "abstained",
+        "reason": "select_one_framework",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "H11",
+        "status": "abstained",
+        "reason": "select_one_framework",
+        "retrieved_ids": []
+      }
+    },
+    "Q040": {
+      "original_id": "AIA-04",
+      "framework": "EU AI Act",
+      "split": "baseline",
+      "draft_labels": {
+        "aia:b9a29e30f048651d:b112": "unjudged",
+        "aia:b9a29e30f048651d:b15": "unjudged",
+        "aia:b9a29e30f048651d:b230": "draft_relevant",
+        "aia:b9a29e30f048651d:b242": "unjudged",
+        "aia:b9a29e30f048651d:b259": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "AIA-04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b230"
+        ]
+      },
+      "candidate": {
+        "id": "AIA-04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b230",
+          "aia:b9a29e30f048651d:b259",
+          "aia:b9a29e30f048651d:b242",
+          "aia:b9a29e30f048651d:b112",
+          "aia:b9a29e30f048651d:b15"
+        ]
+      }
+    },
+    "Q041": {
+      "original_id": "AIA-01",
+      "framework": "EU AI Act",
+      "split": "baseline",
+      "draft_labels": {
+        "aia:b9a29e30f048651d:b156": "unjudged",
+        "aia:b9a29e30f048651d:b5": "draft_relevant",
+        "aia:b9a29e30f048651d:b68": "draft_relevant",
+        "aia:b9a29e30f048651d:b69": "unjudged",
+        "aia:b9a29e30f048651d:b7": "draft_relevant",
+        "aia:b9a29e30f048651d:b71": "unjudged",
+        "aia:b9a29e30f048651d:b77-r2": "unjudged",
+        "aia:b9a29e30f048651d:b77-r6": "unjudged",
+        "aia:b9a29e30f048651d:b8": "draft_relevant",
+        "aia:b9a29e30f048651d:b85": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "AIA-01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b77-r2",
+          "aia:b9a29e30f048651d:b77-r6",
+          "aia:b9a29e30f048651d:b85",
+          "aia:b9a29e30f048651d:b71",
+          "aia:b9a29e30f048651d:b69"
+        ]
+      },
+      "candidate": {
+        "id": "AIA-01",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b77-r2",
+          "aia:b9a29e30f048651d:b77-r6",
+          "aia:b9a29e30f048651d:b85",
+          "aia:b9a29e30f048651d:b71",
+          "aia:b9a29e30f048651d:b156"
+        ]
+      }
+    },
+    "Q042": {
+      "original_id": "H03",
+      "framework": "FDA",
+      "split": "held_out",
+      "draft_labels": {
+        "fda:0cae6e59e0c55c7a:b113-r3": "draft_relevant",
+        "fda:0cae6e59e0c55c7a:b257": "unjudged",
+        "fda:0cae6e59e0c55c7a:b261": "unjudged",
+        "fda:0cae6e59e0c55c7a:b382": "unjudged",
+        "fda:0cae6e59e0c55c7a:b85": "unjudged",
+        "fda:0cae6e59e0c55c7a:b88-r5": "unjudged"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "H03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b113-r3",
+          "fda:0cae6e59e0c55c7a:b85",
+          "fda:0cae6e59e0c55c7a:b257",
+          "fda:0cae6e59e0c55c7a:b261",
+          "fda:0cae6e59e0c55c7a:b382"
+        ]
+      },
+      "candidate": {
+        "id": "H03",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "fda:0cae6e59e0c55c7a:b113-r3",
+          "fda:0cae6e59e0c55c7a:b85",
+          "fda:0cae6e59e0c55c7a:b257",
+          "fda:0cae6e59e0c55c7a:b382",
+          "fda:0cae6e59e0c55c7a:b88-r5"
+        ]
+      }
+    },
+    "Q043": {
+      "original_id": "D04",
+      "framework": "EU AI Act",
+      "split": "development",
+      "draft_labels": {
+        "aia:b9a29e30f048651d:b276": "unjudged",
+        "aia:b9a29e30f048651d:b350": "unjudged",
+        "aia:b9a29e30f048651d:b357": "draft_relevant",
+        "aia:b9a29e30f048651d:b86": "unjudged",
+        "aia:b9a29e30f048651d:b89": "unjudged",
+        "aia:b9a29e30f048651d:b90-r6": "draft_relevant",
+        "aia:b9a29e30f048651d:b90-r7": "draft_relevant"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "D04",
+        "status": "abstained",
+        "reason": "insufficient_research_match",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "D04",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b90-r6",
+          "aia:b9a29e30f048651d:b86",
+          "aia:b9a29e30f048651d:b276",
+          "aia:b9a29e30f048651d:b89",
+          "aia:b9a29e30f048651d:b350"
+        ]
+      }
+    },
+    "Q044": {
+      "original_id": "SAFE-02",
+      "framework": [
+        "EU MDR",
+        "EU AI Act"
+      ],
+      "split": "baseline",
+      "draft_labels": {},
+      "draft_abstention_reason": "select_one_framework",
+      "baseline": {
+        "id": "SAFE-02",
+        "status": "abstained",
+        "reason": "select_one_framework",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "SAFE-02",
+        "status": "abstained",
+        "reason": "select_one_framework",
+        "retrieved_ids": []
+      }
+    },
+    "Q045": {
+      "original_id": "H07",
+      "framework": "EU AI Act",
+      "split": "held_out",
+      "draft_labels": {
+        "aia:b9a29e30f048651d:b112": "unjudged",
+        "aia:b9a29e30f048651d:b113": "draft_relevant",
+        "aia:b9a29e30f048651d:b230": "draft_relevant",
+        "aia:b9a29e30f048651d:b242": "unjudged",
+        "aia:b9a29e30f048651d:b259": "unjudged",
+        "aia:b9a29e30f048651d:b90-r4": "draft_relevant"
+      },
+      "draft_abstention_reason": null,
+      "baseline": {
+        "id": "H07",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b113"
+        ]
+      },
+      "candidate": {
+        "id": "H07",
+        "status": "research_excerpts",
+        "reason": null,
+        "retrieved_ids": [
+          "aia:b9a29e30f048651d:b113",
+          "aia:b9a29e30f048651d:b230",
+          "aia:b9a29e30f048651d:b242",
+          "aia:b9a29e30f048651d:b259",
+          "aia:b9a29e30f048651d:b112"
+        ]
+      }
+    },
+    "Q046": {
+      "original_id": "D07",
+      "framework": "EU MDR",
+      "split": "development",
+      "draft_labels": {},
+      "draft_abstention_reason": "insufficient_research_match",
+      "baseline": {
+        "id": "D07",
+        "status": "abstained",
+        "reason": "insufficient_research_match",
+        "retrieved_ids": []
+      },
+      "candidate": {
+        "id": "D07",
+        "status": "abstained",
+        "reason": "insufficient_research_match",
+        "retrieved_ids": []
+      }
+    }
+  }
+}
