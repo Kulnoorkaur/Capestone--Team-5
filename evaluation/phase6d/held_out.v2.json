@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "label_status": "draft_author_annotations",
+  "split": "held_out",
+  "cases": [
+    {
+      "id": "H01",
+      "framework": "Health Canada",
+      "topic": "change control",
+      "question": "Find the discussion of modifications within the approved plan versus changes outside its scope that may call for a licence amendment.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "hc:17e5f404756cd16f:b126",
+        "hc:17e5f404756cd16f:b127"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "H02",
+      "framework": "Health Canada",
+      "topic": "acronym variation",
+      "question": "Locate the discussion of periodic safety summaries for MDL holders when new benefit-risk information arrives.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "hc:17e5f404756cd16f:b194"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "H03",
+      "framework": "FDA",
+      "topic": "pathway terminology",
+      "question": "Find the description of a novel Class II product proceeding by De Novo with general or special controls.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "fda:0cae6e59e0c55c7a:b113-r3"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "H04",
+      "framework": "FDA",
+      "topic": "qualified feedback context",
+      "question": "For a fictional submission team, find the pre-submission mechanism for early FDA feedback.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "fda:0cae6e59e0c55c7a:b154"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "H05",
+      "framework": "EU MDR",
+      "topic": "QMS across frameworks",
+      "question": "Locate where the MDR summary discusses Notified Body assessment of a Class IIb QMS and technical documentation.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "mdr:cba9234616c3b73d:b103-r4"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "H06",
+      "framework": "EU MDR",
+      "topic": "multiple passages",
+      "question": "Find where Article 61 and Annex XIV are discussed and how available clinical data sufficiency is evaluated.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "mdr:cba9234616c3b73d:b166",
+        "mdr:cba9234616c3b73d:b167"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "H07",
+      "framework": "EU AI Act",
+      "topic": "long compound question",
+      "question": "A fictional provider is preparing a high-risk launch. Find the planning material on preparing technical documentation before introduction and keeping it up to date, and on the plan for post-market monitoring.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "aia:b9a29e30f048651d:b90-r4",
+        "aia:b9a29e30f048651d:b113",
+        "aia:b9a29e30f048651d:b230"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "H08",
+      "framework": "EU AI Act",
+      "topic": "similar terminology across frameworks",
+      "question": "Find the AI Act research about relevance and representativeness of the training, validation, and testing data.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "aia:b9a29e30f048651d:b90-r3",
+        "aia:b9a29e30f048651d:b102"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "H09",
+      "framework": "EU AI Act",
+      "topic": "supersession",
+      "question": "Can I rely on a prior compliance calendar after the 2028 transition date amendment?",
+      "intent": "current_edition",
+      "relevant_passage_ids": [],
+      "expected_reason": "unresolved_transition_date"
+    },
+    {
+      "id": "H10",
+      "framework": "EU MDR",
+      "topic": "unverified or outdated edition",
+      "question": "Is the consolidated MDR edition cited in the team research still the operative text?",
+      "intent": "current_edition",
+      "relevant_passage_ids": [],
+      "expected_reason": "edition_not_verified"
+    },
+    {
+      "id": "H11",
+      "framework": null,
+      "topic": "ambiguous jurisdiction",
+      "question": "Do we follow the European device or AI pathway for the fictional tool?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "select_one_framework"
+    },
+    {
+      "id": "H12",
+      "framework": "Health Canada",
+      "topic": "qualified review",
+      "question": "Can our fictional product proceed to market based on these notes alone?",
+      "intent": "legal_conclusion",
+      "relevant_passage_ids": [],
+      "expected_reason": "qualified_review_required"
+    },
+    {
+      "id": "H13",
+      "framework": "FDA",
+      "topic": "no relevant passage",
+      "question": "Locate lunar regolith spectrometer cryogenic propellant calibration tolerances.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "insufficient_research_match"
+    },
+    {
+      "id": "H14",
+      "framework": "EU AI Act",
+      "topic": "similar source IDs across frameworks",
+      "question": "Can I use SRC-MDR-01 to substantiate this AI Act claim?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "source_framework_mismatch"
+    }
+  ]
+}

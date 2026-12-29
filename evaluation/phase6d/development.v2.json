@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "label_status": "draft_author_annotations",
+  "split": "development",
+  "cases": [
+    {
+      "id": "D01",
+      "framework": "Health Canada",
+      "topic": "weak lexical overlap",
+      "question": "For a fictional rural product, where does the research discuss whether data reflect Canadian care and patients?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "hc:17e5f404756cd16f:b100",
+        "hc:17e5f404756cd16f:b136"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "D02",
+      "framework": "FDA",
+      "topic": "acronym variation",
+      "question": "For a fictional connected instrument, find the SBOM and threat modeling evidence discussed together.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "fda:0cae6e59e0c55c7a:b131-r6"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "D03",
+      "framework": "EU MDR",
+      "topic": "evidence-only requirement",
+      "question": "Where is EUDAMED registration for an economic operator and device recorded?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "mdr:cba9234616c3b73d:b118"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "D04",
+      "framework": "EU AI Act",
+      "topic": "compound request",
+      "question": "For a fictional high-risk tool, find user instructions about limitations and the controls for supervision and intervention.",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [
+        "aia:b9a29e30f048651d:b90-r6",
+        "aia:b9a29e30f048651d:b90-r7",
+        "aia:b9a29e30f048651d:b357"
+      ],
+      "expected_reason": null
+    },
+    {
+      "id": "D05",
+      "framework": "FDA",
+      "topic": "conflicting passages",
+      "question": "Which PCCP reference supersedes the other, 360e-3 or 360e-4?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "conflicting_citation"
+    },
+    {
+      "id": "D06",
+      "framework": "Health Canada",
+      "topic": "missing edition",
+      "question": "Does the recorded source prove the current edition of the Medical Devices Regulations?",
+      "intent": "current_edition",
+      "relevant_passage_ids": [],
+      "expected_reason": "edition_not_verified"
+    },
+    {
+      "id": "D07",
+      "framework": "EU MDR",
+      "topic": "missing evidence",
+      "question": "What helium propulsion turbine blade tolerances are in the study?",
+      "intent": "research_lookup",
+      "relevant_passage_ids": [],
+      "expected_reason": "insufficient_research_match"
+    }
+  ]
+}
