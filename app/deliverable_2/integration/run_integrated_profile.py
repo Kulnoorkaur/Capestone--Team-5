@@ -16,6 +16,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from uuid import uuid4
 
 import streamlit as st
 from openpyxl import load_workbook
@@ -27,6 +28,7 @@ if str(ROOT) not in sys.path:
 
 from app.chatbot.profile_io import ProfileImportError, load_combined_profile, load_confirmed_profile
 from app.chatbot.questionnaire_bridge import QUESTIONNAIRE_FIELDS
+from app.deliverable_2.integration.export_manifest import export_manifest
 from app.deliverable_2.integration.source_metadata import source_metadata_by_framework
 from reference.catalog.source_catalog import load_source_catalog
 from app.deliverable_2.questionnaires.product_profile import render_product_profile, FIELD_LABELS as PIP_LABELS
@@ -553,7 +555,7 @@ def render_algorithm_answers():
 def clear_assessment():
     if "d26-results" in st.session_state:
         st.session_state["d26-source-changed"] = True
-    for key in ("d26-profile", "d26-results", "d26-ack-context"):
+    for key in ("d26-profile", "d26-results", "d26-ack-context", "d26-assessment-run-id"):
         st.session_state.pop(key, None)
 
 
@@ -902,6 +904,7 @@ with pages[6]:
         snapshot = deepcopy(profile)
         st.session_state["d26-profile"] = snapshot
         st.session_state["d26-results"] = assess(snapshot, requirements, matrix_warnings, matrix_questions)
+        st.session_state["d26-assessment-run-id"] = str(uuid4())
         st.session_state.pop("d26-source-changed", None)
     result = st.session_state.get("d26-results")
     stale = st.session_state.get("d26-source-changed", False) or (
@@ -955,16 +958,25 @@ with pages[6]:
         if result["matrix_questions_from_d1_6"]:
             with st.expander("Outstanding 1.6 matrix questions (separate research issue log)"):
                 st.dataframe(result["matrix_questions_from_d1_6"], use_container_width=True)
-        st.download_button("Download integrated profile (JSON)",
-                           json.dumps(st.session_state["d26-profile"], indent=2, default=str),
+        profile_json = json.dumps(st.session_state["d26-profile"], indent=2, default=str)
+        assessment_json = json.dumps(export_result, indent=2, default=str)
+        st.download_button("Download integrated profile (JSON)", profile_json,
                            "D2_6_integrated_profile.json", "application/json")
-        st.download_button("Download four decision trees + issues (JSON)",
-                           json.dumps(export_result, indent=2, default=str),
+        st.download_button("Download four decision trees + issues (JSON)", assessment_json,
                            "D2_6_decision_trees.json", "application/json")
         st.download_button("Download field dictionary (CSV)", to_csv(data_dictionary()),
                            "D2_6_field_dictionary.csv", "text/csv")
         st.download_button("Download D1.6 traceability crosswalk (CSV)",
                            to_csv(requirement_rows),
                            "D2_6_traceability_crosswalk.csv", "text/csv")
+        run_id = st.session_state.get("d26-assessment-run-id")
+        if run_id and st.checkbox("Include a Gate 1 handoff manifest"):
+            software_version = st.text_input(
+                "Declare assessed software version (optional)", key=f"d26-export-software-{run_id}"
+            ).strip()
+            manifest = export_manifest(run_id, profile_json.encode("utf-8"), assessment_json.encode("utf-8"),
+                                       software_version=software_version or None)
+            st.download_button("Download assessment export manifest (JSON)", json.dumps(manifest, indent=2),
+                               "D2_6_export_manifest.json", "application/json")
     else:
         st.caption("No data evaluated yet. Fill in the profile and click Evaluate.")
