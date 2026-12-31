@@ -228,6 +228,12 @@ def _render_suggestions(adapter, record_id, active, revision, conversation):
                 st.rerun()
 
 
+def render_d24_history():
+    """Show earlier evidence turns without reopening an editor."""
+    for record_id, conversation in st.session_state.get("d24_conversations", {}).items():
+        _render_record_turns(record_id, conversation)
+
+
 def _next_required_field(active, answers, findings, skipped=()):
     candidates = [field for field in active if field not in answers and field not in skipped]
     for issue in findings:

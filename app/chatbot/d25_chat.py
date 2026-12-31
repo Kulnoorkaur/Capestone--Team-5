@@ -70,11 +70,7 @@ def _render_conversation(adapter, selected, fields, answers, revision):
     product_context = {key: confirmed[key][:500] for key in ("PIP-001", "PIP-002")
                        if isinstance(confirmed.get(key), str)}
     conversation = state.setdefault("d25_conversation", {"turns": [], "pending": {}, "retry": None, "notice": ""})
-    for turn in conversation["turns"]:
-        with st.chat_message("user"):
-            st.text(turn["message"])
-            for field_id, decision in turn.get("decisions", {}).items():
-                st.caption(f"{field_id} · {decision}")
+    render_d25_history()
     if conversation["notice"]:
         st.info(conversation["notice"])
     retry = conversation["retry"]
@@ -141,7 +137,15 @@ def _render_conversation(adapter, selected, fields, answers, revision):
         st.rerun()
 
 
-def render_d25_chat(*, tools):
+def render_d25_history():
+    for turn in st.session_state.get("d25_conversation", {}).get("turns", ()):
+        with st.chat_message("user"):
+            st.text(turn["message"])
+            for field_id, decision in turn.get("decisions", {}).items():
+                st.caption(f"{field_id} · {decision}")
+
+
+def render_d25_chat(*, tools, show_standalone_handoff=True):
     state = st.session_state
     if "d25_adapter" not in state:
         state.d25_adapter = D25AnswerAdapter()
@@ -203,10 +207,11 @@ def render_d25_chat(*, tools):
             st.dataframe(findings, hide_index=True)
         else:
             st.caption("No findings from the shared D2.5 completeness validator.")
-    st.markdown(
-        "**Continue to D2.6**\n\n"
-        "Review and confirm your applicable answers, then download **Profile v3 (D2.1–D2.5)** "
-        "from the sidebar. Open the **D2.6 Preliminary Regulatory Readiness Assessment** app, "
-        "upload the downloaded profile, and review the imported information before generating "
-        "the preliminary assessment."
-    )
+    if show_standalone_handoff:
+        st.markdown(
+            "**Continue to D2.6**\n\n"
+            "Review and confirm your applicable answers, then download **Profile v3 (D2.1–D2.5)** "
+            "from the sidebar. Open the **D2.6 Preliminary Regulatory Readiness Assessment** app, "
+            "upload the downloaded profile, and review the imported information before generating "
+            "the preliminary assessment."
+        )

@@ -20,6 +20,7 @@ if __name__ == "__main__" and str(ROOT) not in sys.path:
 
 from app.chatbot.profile_io import ProfileImportError
 from app.chatbot.questionnaire_bridge import QUESTIONNAIRE_FIELDS
+from app.deliverable_2.integration.scope_fields import SCOPE_FIELDS
 from reference.catalog.source_catalog import load_source_catalog
 from app.unified_platform.services.d26 import (
     D26AssessmentService, assessment_inputs_changed, load_chatbot_import, prepare_snapshot, read_matrix,
@@ -521,20 +522,16 @@ def main():
         st.header("D2.6 — Proposed integration-only questions")
         st.caption("These five fields fill the market/pathway-scope gaps. They are not substitutes "
                    "for the five owner questionnaires; team approval is required.")
-        integration = {
-            "INT-001": st.multiselect("INT-001 — Which target markets?",
-                                      ["Canada", "United States", "European Union", "Unknown"],
-                                      key="d26-INT-001"),
-            "INT-002": st.text_area("INT-002 — Manufacturer/provider/deployer roles, locations, EU use",
-                                    key="d26-INT-002", placeholder="Facts and evidence, or Unknown: reason"),
-            "INT-003": st.selectbox("INT-003 — Product development/deployment stage",
-                                    ["Select an option", "Research only", "Validation/testing", "Premarket",
-                                     "Marketed/clinical deployment", "Unknown"], key="d26-INT-003"),
-            "INT-004": st.text_area("INT-004 — FDA class/product-code/predicate and EU MDR class/NB evidence",
-                                    key="d26-INT-004", placeholder="Reviewer assessment/document ID, or Unknown: reason"),
-            "INT-005": st.text_area("INT-005 — AI Act Art. 6(1) Annex I AND third-party-assessment analysis",
-                                    key="d26-INT-005", placeholder="Two-part test, reviewer, and evidence; or Unknown: reason"),
-        }
+        integration = {}
+        for field in SCOPE_FIELDS:
+            label, key = f"{field.id} — {field.label}", f"d26-{field.id}"
+            if field.kind == "multiselect":
+                value = st.multiselect(label, field.options, key=key)
+            elif field.kind == "select":
+                value = st.selectbox(label, field.options, key=key)
+            else:
+                value = st.text_area(label, key=key, placeholder=field.placeholder)
+            integration[field.id] = value
     with pages[6]:
         st.header("D2.6 — Four framework-specific decision trees")
         st.write("Run only after answering the relevant fields. Unknown/contradictory inputs "

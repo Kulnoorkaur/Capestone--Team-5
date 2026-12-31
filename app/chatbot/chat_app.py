@@ -26,10 +26,12 @@ from app.chatbot.chat_llm import (
 from app.chatbot.chat_navigation import render_section_footer
 from app.chatbot.d23_chat import d23_response_progress, d23_section_gaps, render_d23_chat, render_d23_history, resume_d23
 from app.chatbot.d24_adapter import D24AnswerAdapter
-from app.chatbot.d24_chat import d24_progress_status, d24_response_progress, render_d24_chat
+from app.chatbot.d24_chat import d24_progress_status, d24_response_progress, render_d24_chat, render_d24_history
 from app.chatbot.d24_metadata import D24CompatibilityError
 from app.chatbot.d25_adapter import D25AnswerAdapter
-from app.chatbot.d25_chat import render_d25_chat
+from app.chatbot.d25_chat import render_d25_chat, render_d25_history
+from app.chatbot.d26_scope import scope_enabled
+from app.chatbot.d26_scope_chat import ACTIVE_KEY, clear_scope, current_scope, render_scope_chat
 from app.chatbot.d25_metadata import D25MetadataError
 from app.chatbot.profile_io import (
     CombinedProfile,
@@ -481,6 +483,8 @@ def reject_answer(field_id):
 
 def reset_application():
 
+    clear_scope()
+
     keys = [
         "questionnaire_bridge",
         "unified_messages",
@@ -548,6 +552,7 @@ def invalidate_d25_proposals():
 
 def apply_legacy_profile(candidate):
     """Replace the two legacy sections after validation and explicit confirmation."""
+    clear_scope()
     st.session_state.retryable_turn = None
     st.session_state.carryover = new_carryover_state()
     st.session_state.questionnaire_bridge = candidate
@@ -575,6 +580,7 @@ def apply_legacy_profile(candidate):
 
 def apply_combined_profile(profile: CombinedProfile):
     """Replace confirmed stores only after the entire upload has validated."""
+    clear_scope()
     state = st.session_state
     restored_sections = "D2.1–D2.3" if profile.dataset_evidence is None else "D2.1–D2.4"
     if profile.risk_documentation is not None:
@@ -841,8 +847,12 @@ with manual_tab:
 # the conversation so the next question appears
 # immediately after the final confirmation.
 
+experimental_scope_enabled = scope_enabled()
+scope_active = experimental_scope_enabled and st.session_state.get(ACTIVE_KEY, False)
+
 if (
-    st.session_state.needs_next_question
+    not scope_active
+    and st.session_state.needs_next_question
     and not st.session_state.field_suggestions
     and not st.session_state.get("d23_mode", False)
     and not st.session_state.get("d24_mode", False)
@@ -1157,17 +1167,28 @@ def navigate_to(section):
 
 with chat_tab:
     st.subheader("Product Assessment Conversation")
-    if (not st.session_state.get("d23_mode") and not st.session_state.get("ux_d23_entered")
+    if (not scope_active and not st.session_state.get("d23_mode") and not st.session_state.get("ux_d23_entered")
             and st.session_state.questionnaire_complete and not st.session_state.field_suggestions
             and not d21_d22_gaps()):
         navigate_to("D2.3")
     navigation_revision = st.session_state.get("ux_navigation_revision", 0)
-    if st.session_state.get("d25_mode", False):
+    if scope_active:
+        scope = current_scope(bridge.get_product_profile().get("PIP-001"))
+        if st.button("Return to product conversation"):
+            st.session_state.pop(ACTIVE_KEY, None)
+            scope.turn += 1
+            st.rerun()
+        render_profile_transcript()
+        render_d23_history()
+        render_d24_history()
+        render_d25_history()
+        render_scope_chat(scope, tools=manual_tab)
+    elif st.session_state.get("d25_mode", False):
         with manual_tab:
             if st.button("Back to D2.4", key=f"section-back-d25-{navigation_revision}"):
                 navigate_to("D2.4")
         try:
-            render_d25_chat(tools=manual_tab)
+            render_d25_chat(tools=manual_tab, show_standalone_handoff=not experimental_scope_enabled)
         except D25MetadataError as error:
             st.error(str(error))
     elif st.session_state.get("d24_mode", False):
@@ -1208,6 +1229,13 @@ with chat_tab:
                     resume=resume_d21_d22,
                 ):
                     navigate_to("D2.3")
+    if experimental_scope_enabled and not scope_active:
+        with st.chat_message("assistant"):
+            st.caption("Development preview. You can try the proposed scope questions without finishing product intake.")
+        if st.button("Try experimental D2.6 scope questions"):
+            current_scope(bridge.get_product_profile().get("PIP-001"))
+            st.session_state[ACTIVE_KEY] = True
+            st.rerun()
 
 
 # ============================================================
