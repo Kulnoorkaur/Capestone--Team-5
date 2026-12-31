@@ -1,0 +1,26 @@
+# Fictional Imaging AI 1.0 review rehearsal
+
+**Fictional case only. Reviewer actions below are proposed discussion prompts, with no findings or approvals recorded.**
+
+## Demonstrate the working path
+
+1. **Confirmed profile.** Use the v3 fixture from the [acceptance test](../../../test/test_gate1_handoff.py). It records Fictional Imaging AI 1.0, support for image-quality review, radiologists as intended users, fictional workflow training, adults, hospital use, and standalone software. The AI-function record contains a fictional secondary-inspection description. The D2.4 record references controlled document `FICTIONAL-SPEC-1`. It does not supply an inspected copy. Unanswered fields remain unknown or missing as represented by the source profile.
+2. **D2.6.** Upload and accept the profile, review source selections, enter the five scope inputs, and acknowledge product/version consistency. The test uses fictional premarket scope for Canada, the United States and the European Union, with unresolved classification and Article 6 analysis. Run the preliminary assessment, inspect the four separate frameworks, and export both JSON files plus the optional manifest. The assessment advises review where facts or regulatory sources are unresolved.
+3. **Gate 1 handoff.** Upload the v3 and D2.6 files. Declare `fictional-ai` version `1.0`, `fictional-software` version `1.0.4`, and distinct product and function record IDs. The pilot checks the recorded product name/version and any software-version declaration in the supplied manifest, then shows all nine criteria and allows draft export. Review identity against the actual release records in a future approved workflow.
+4. **Evidence-request preview.** Review candidate-information gaps and baseline evidence requests. The D2.4 reference stays in the profile. There are no supporting document links or reviewer findings in this draft. Conditional document requests and reviewer actions in the following table are tabletop proposals, not buttons in the pilot.
+
+## Rehearse the reviewer conversation
+
+| Criterion | Current facts or gap to discuss | Draft request and reviewer question | Proposed action after approval |
+| --- | --- | --- | --- |
+| G1-C01 Product identification | Combined product label and handoff versions supplied. Controlled release record missing. | `G1-E01`. Which edition identifies this product and software release? | Request the controlled identification section and compare it with the handoff. |
+| G1-C02 Intended purpose | Image-quality review is stated; detailed clinical purpose and limits need clarification. | `G1-E02`. What is the specific purpose and where does the intended-use statement describe its limits? | Inspect the intended-use section and document unresolved claims. |
+| G1-C03 Intended users | Radiologists and training are stated; roles and decision responsibilities need review. | `G1-E03`. Who operates the tool, and who acts on its output? | Compare user roles and training context with the product documentation. |
+| G1-C04 Patient population | Adults are stated; indications or exclusions may still be missing. | `G1-E04`. Which populations, indications and relevant exclusions are in scope? | Compare the supporting population statement to intended use and leave unknown limits open. |
+| G1-C05 Clinical setting | Hospital use is stated; the specific environment and workflow context need detail. | `G1-E05`. Where in the hospital does it run and under what conditions? | Request the setting section and reconcile it with the workflow. |
+| G1-C06 AI functionality | Standalone software is identified; complete functional support is missing. | `G1-E06`. What inputs, processing and outputs belong to software version 1.0.4? | Trace the versioned functional specification and separate unsupported performance claims. |
+| G1-C07 Clinical workflow | A fictional secondary-inspection description is present; review and action paths need support. | `G1-E07`. Who reviews the output, and where is human oversight exercised? | Request a diagram or written workflow and inspect the decision points. |
+| G1-C08 Information consistency | The draft can flag exact differences. It has no verified resolution history. | Applicable `G1-E01`–`G1-E09`; no separate baseline request. What if the D2.6 use description and the controlled document disagree? | Preserve both accounts and route material discrepancies for reconciliation. |
+| G1-C09 Supporting documentation | The controlled-profile reference is present; the contents and edition have not been inspected. | Applicable `G1-E01`–`G1-E09`; no separate baseline request. Can each material assertion be traced to an inspected section? | Verify attributable support or record open requests and limitations. |
+
+For rehearsal, ask whether an IFU is needed under `G1-E08` and whether an interface record is needed under `G1-E09`. Record the rationale as a proposed conditional request. As a second exercise, introduce a fictional version discrepancy and discuss whether to reopen the case or create a linked revision. The supported pilot output remains a draft evidence-request package. Reviewer access, document handling, findings release and progression are decision-register topics.
