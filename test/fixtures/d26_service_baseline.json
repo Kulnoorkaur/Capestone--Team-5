@@ -1,0 +1,73 @@
+{
+  "projection": "af50f8e0cdaf67657a5edd1b7ee0880e19331309ed4d21d2044d7773c1251569",
+  "cases": {
+    "complete_multi_market": {
+      "assessment": "a4df38d0f5901c24a36fc6267c8e9afd6ec6b7c6bdfd1d10d8d75198916c76a0",
+      "frameworks": "03f59e1a83f676c7f7f4a8989cb96e86cab85aec02983bc6a21557945012cea0",
+      "issues": "9603141dd5708d41ead70ccc170a169615009fcf10a1b4d0e185639558aeef4e",
+      "metadata": "6e73b4594b3db3c9b013d43d49716e9fb92ac8e919cafd2ede4e0e92dced3a04",
+      "crosswalk": "edef70948a9de753928a23faa4329889926311566e2c2ef11d53b281481e19b6",
+      "profile_json": "d7f06ee4ed7b95d2d1c15848da25efd1b47f4b84fc544cc6a38c6dd6c0df72c3",
+      "assessment_json": "def72adcf6fd0b076249e7f7a37ff9213ec481066c8a0886c9d5dd57baa37dc9",
+      "no_catalog_json": "e9dc3b4583071cee37253d03e2586eeae8291aa369f82f6efefa9876eaf549e9",
+      "dictionary_csv": "c34f8a39c988158c599190df5c1723a403b39039e666f2fd931e916a45aae4bc",
+      "crosswalk_csv": "4f50e07ff860d95ff14be7641bc41fc0a07698cb32fdf01a85abb7a92122038a",
+      "manifest": "8c3ef93d92b979db62ee453ef4b11ce5b544740af418d882b2dc55564cdf3550"
+    },
+    "incomplete": {
+      "assessment": "6c6b603487790d6fc739cb38014c6fc9b9c66d68d8c45606c995db045ab38aac",
+      "frameworks": "2e6268807b4a355c1e609a347d91fdf40af2a03c2417cf0ff14d5d9837d2cb83",
+      "issues": "8d2ad66df79d2be94dc4028cffd4928428103318fc93dd4bdae28f3d2f7c7074",
+      "metadata": "6e73b4594b3db3c9b013d43d49716e9fb92ac8e919cafd2ede4e0e92dced3a04",
+      "crosswalk": "edef70948a9de753928a23faa4329889926311566e2c2ef11d53b281481e19b6",
+      "profile_json": "da941fd94e8493a0af8378166d6e2463fee476def70e99d267a4ba9678748bb5",
+      "assessment_json": "8fc37626cb52a6ea35c3f3f695ca3d7a8e4270da3ce53b2f2f7e42f2aa1702d1",
+      "no_catalog_json": "4e3650efce92df839bccba9677394ba57e42a7a2d9967b738ed9a779ce45db45",
+      "dictionary_csv": "c34f8a39c988158c599190df5c1723a403b39039e666f2fd931e916a45aae4bc",
+      "crosswalk_csv": "4f50e07ff860d95ff14be7641bc41fc0a07698cb32fdf01a85abb7a92122038a",
+      "manifest": "a03c5f7d14a72aaa167a10f7115615880b3c1e6c5b326e543e73dd83e12f341a"
+    },
+    "unknown_scope": {
+      "assessment": "122348370e6115a5c0730bf2f068ff30ab18c0cbc5ea021cded9270b1179f9ec",
+      "frameworks": "2ea368fd3c19cfeac750050d18bbf337a12af2919e8b0a16c409c043eef2eab5",
+      "issues": "6111353af704d0e2807bea3068a41eda6b917c87eda644f25fecca987cb245eb",
+      "metadata": "6e73b4594b3db3c9b013d43d49716e9fb92ac8e919cafd2ede4e0e92dced3a04",
+      "crosswalk": "edef70948a9de753928a23faa4329889926311566e2c2ef11d53b281481e19b6",
+      "profile_json": "d445bc4aaae56cf9eec7971182595b300b28a750e997755399c2c3fd4ab3ee35",
+      "assessment_json": "e678ae72988e8b76bed658a31dede3d256e80e84c967dc20a2544008599ef452",
+      "no_catalog_json": "d35a8f3d48f01eba26925e0b0425df04b8ba2f0f0dcaa1caa268670a2fc99d91",
+      "dictionary_csv": "c34f8a39c988158c599190df5c1723a403b39039e666f2fd931e916a45aae4bc",
+      "crosswalk_csv": "4f50e07ff860d95ff14be7641bc41fc0a07698cb32fdf01a85abb7a92122038a",
+      "manifest": "ca5c79dc7167f94dea1b084e29a5973d4050d6dcba489824ded64aa4f2c14319"
+    },
+    "inconsistent_records": {
+      "assessment": "14b7ad14218721d3664ff39fcdf6ada71be8b79a636a4d0eae682e8ea7f15687",
+      "frameworks": "4cfde43c2ffe9e8f8aa5c6c62f7c17a2688cccfe8d8160c24d6cb01cc3426e2a",
+      "issues": "581fa3338eba8d3639621227b62e0f03649e3187c33c4a4392cfca03f2bd8ae5",
+      "metadata": "6e73b4594b3db3c9b013d43d49716e9fb92ac8e919cafd2ede4e0e92dced3a04",
+      "crosswalk": "edef70948a9de753928a23faa4329889926311566e2c2ef11d53b281481e19b6",
+      "profile_json": "6749f1f1ed1df8e3762809fdefa8a877b827a3c2484f4de5a79624164f418ac3",
+      "assessment_json": "ea4353d51b028d37e845ad97fbddff2d17389adde112c928df12b12c86e208ca",
+      "no_catalog_json": "ae5f31dcc0f40e21b5186e300229d3a601a4778ca4f17586629bcb4e7c88784d",
+      "dictionary_csv": "c34f8a39c988158c599190df5c1723a403b39039e666f2fd931e916a45aae4bc",
+      "crosswalk_csv": "4f50e07ff860d95ff14be7641bc41fc0a07698cb32fdf01a85abb7a92122038a",
+      "manifest": "974213e35725036e844adeed07aa809f9d809e6b69d6e107302d2c72369b0b5c"
+    },
+    "missing_source": {
+      "assessment": "e818c601230711f281b0452d5a963464110d03fa50c7e63ffa8ec6e8045cb3f7",
+      "frameworks": "fb453bf8f20dfddcb38e4b2d43aff2dc5abbe22f7a7497b01405f2a7f681ebb6",
+      "issues": "31bb2746756ca112e368399f14b18a7fe317ca1fe08d9e6a0078b98ed9f03580",
+      "metadata": "6e73b4594b3db3c9b013d43d49716e9fb92ac8e919cafd2ede4e0e92dced3a04",
+      "crosswalk": "f2827200476db0db3582942957c1e67ce557bde48c7ca5b4e0020d01eca27e3f",
+      "profile_json": "d7f06ee4ed7b95d2d1c15848da25efd1b47f4b84fc544cc6a38c6dd6c0df72c3",
+      "assessment_json": "ce177d68b81aaabddef2466e0b014c8dbf5828eba0f09f2b3f7d91a3c3e228ff",
+      "no_catalog_json": "711d514ef63dfdd1292fc79921f1684f0b0c2a54a6caca14a3a58b0b61d57070",
+      "dictionary_csv": "c34f8a39c988158c599190df5c1723a403b39039e666f2fd931e916a45aae4bc",
+      "crosswalk_csv": "1e6941df7588c40d718a6cbe8482f6f37621fb31545a14a8002e9de1e38e1fa2",
+      "manifest": "e2eae38a6bf3421271ce90c091f18f9437e1a9b2dfd883a6e253e47d7b29031e"
+    }
+  },
+  "malformed": "Invalid JSON at line 1, column 2: Expecting property name enclosed in double quotes.",
+  "invalid_option": "PIP-006: Invalid dropdown option.",
+  "trees_source": "ba63df0c50b479bd4c8c3d6da0f4c8c51519e4fb9d6b634ddd3f62b39cb6ee60"
+}
